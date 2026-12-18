@@ -1,6 +1,10 @@
 # Nâng cấp truyền thông cộng đồng — pctt.avuonghydro.com
 
-Gói v1.6 · 18/12/2026
+Gói v2.0 · 18/12/2026
+
+**v2.0 (V9.15):** tab **An toàn hạ du** thành một ứng dụng nhiều mục: thanh chọn nhanh ở đầu (Tình hình hôm nay · 5 điều cần nhớ · Video · Khi có lũ, làm gì? · Mốc báo động · Hỏi – đáp · Liên hệ khẩn cấp · Lưu & chia sẻ). Bấm mục nào nội dung hiện ngay trong tab, không chuyển trang; thanh chọn dính dưới thanh đầu trang khi cuộn. `nguoidan.html` dùng chung đúng giao diện này (một nguồn, sửa một nơi).
+- **Nội dung chữ** (5 điều, tình huống, mốc báo động, hỏi – đáp, **danh bạ khẩn cấp**) chuyển sang `antoan-noidung.json`. Số điện thoại sửa ở mục `contacts` của file này (không còn ở nguoidan.html).
+- Link mở thẳng từng mục: trang chính `#antoan/hoi-dap`, `#antoan/lien-he`, `#antoan/video-V3`…; trang riêng `nguoidan.html#hoi-dap`… (link cũ vẫn dùng được).
 
 **v1.6 (V9.14):** thêm tab **Video hướng dẫn** ngay sau tab An toàn hạ du (file `video-tab.js`, link `#video`, từng video `#video-V1`…). Video chưa có `src`/`youtube` hiện ô “Sắp có” (V7 – hướng dẫn trang Tổng quan đang thực hiện). Trường mới `group` trong `videos.json` để xếp nhóm. Icon tab An toàn hạ du và Video hướng dẫn đổi sang biểu tượng đơn sắc cho đồng bộ với các tab khác. Sửa tiêu đề, mô tả và ảnh chia sẻ của trang chính (`og-tongquan.jpg`); Zalo lưu bộ nhớ đệm bản xem trước cũ, khi gửi lần đầu nên dùng link `https://pctt.avuonghydro.com/?v=3`.
 

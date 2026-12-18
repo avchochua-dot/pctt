@@ -194,10 +194,14 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
   body{padding-bottom:76px}
 }
 @media print{.hdr,.sticky-call,.share-actions,.faq-tools,#nd-live{display:none!important}details{border:0}details>*{display:block}}
+.hero.hero-sm{padding:22px 0 24px}
+.hero.hero-sm h1{font-size:clamp(24px,3.6vw,34px);margin:10px 0 6px}
+.hero.hero-sm .crumb{margin-bottom:0}
+.app-sec{padding-top:18px}
 </style>
 </head>
 <body>
-<a class="skip" href="#tinh-hinh">Bỏ qua, xem tình hình mực nước</a>
+<a class="skip" href="#nd-live">Bỏ qua, xem tình hình mực nước</a>
 
 <header class="hdr">
   <div class="container">
@@ -209,281 +213,29 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
       <div class="hdr-cta">
         <button class="btn theme" id="themeBtn" type="button" aria-label="Đổi giao diện sáng hoặc tối"></button>
         <a class="btn home" href="./#tongquan" title="Về trang chủ AVC Hydro Monitor">🏠 <span class="t">Trang chủ</span></a>
-        <a class="btn red" href="#lien-he" title="Số điện thoại khẩn cấp">☎️ <span class="t">Khẩn cấp</span></a>
+        <a class="btn red" href="#lien-he" data-goto="lien-he" title="Số điện thoại khẩn cấp">☎️ <span class="t">Khẩn cấp</span></a>
       </div>
     </div>
-    <nav class="nav" aria-label="Mục lục trang">
-      <a href="#tinh-hinh">Tình hình hôm nay</a>
-      <a href="#can-nho">5 điều cần nhớ</a>
-      <a href="#video" id="nav-video" hidden>🎬 Video</a>
-      <a href="#tinh-huong">Khi có lũ, làm gì?</a>
-      <a href="#moc-bao-dong">Mốc báo động</a>
-      <a href="#hoi-dap">Hỏi – đáp</a>
-      <a href="#lien-he">Liên hệ khẩn cấp</a>
-      <a href="#chia-se">Lưu & chia sẻ</a>
-    </nav>
   </div>
 </header>
 
 <main>
-<section class="hero">
+<section class="hero hero-sm">
   <div class="container">
-    <a class="crumb" href="./#tongquan">← Về trang chủ AVC Hydro Monitor</a><br>
-    <span class="eyebrow">An toàn hạ du bắt đầu từ thông tin đúng</span>
+    <a class="crumb" href="./#tongquan">← Về trang chủ AVC Hydro Monitor</a>
     <h1>An toàn hạ du sông Vu Gia</h1>
-    <p>Thông tin phòng, chống lũ cho bà con vùng hạ du: xem nhanh mực nước sông, tình hình xả nước của các hồ thủy điện và cách bảo vệ gia đình khi có lũ. Trang dễ xem trên điện thoại, tự cập nhật, có thể lưu ra màn hình chính.</p>
+    <p>Mực nước sông, thông báo xả lũ và hướng dẫn bảo vệ gia đình khi có lũ – chọn mục bên dưới để xem ngay.</p>
   </div>
 </section>
 
-<section class="sec" id="tinh-hinh" aria-labelledby="h-tinh-hinh">
+<section class="sec app-sec">
   <div class="container">
-    <h2 class="sec-h" id="h-tinh-hinh">Tình hình sông hôm nay</h2>
-    <p class="sec-p">Màu sắc cho biết mức độ: <b style="color:#16a34a">xanh</b> là bình thường, <b style="color:#0284c7">xanh dương</b> là cần theo dõi, <b style="color:#b38600">vàng</b>, <b style="color:#ea580c">cam</b>, <b style="color:#dc2626">đỏ</b> là báo động I, II, III.</p>
-    <div id="nd-live" data-actions="0"><div class="nd-skel" style="padding:30px;text-align:center;color:var(--muted);font-weight:700">Đang tải tình hình mực nước…</div></div>
-    <div id="myhouse-alert" style="margin-top:12px"></div>
-  </div>
-</section>
-
-<section class="sec alt" aria-labelledby="h-quick">
-  <div class="container">
-    <h2 class="sec-h" id="h-quick">Tôi muốn biết</h2>
-    <p class="sec-p">Bấm vào ô bạn cần.</p>
-    <div class="quick">
-      <a href="#tinh-huong"><span>🚨</span>Khi có lũ, làm gì?</a>
-      <a href="#moc-bao-dong"><span>📏</span>Mốc báo động là gì?</a>
-      <a href="#nha-toi"><span>🏠</span>Nhà tôi ngập ở mức nào?</a>
-      <a href="#hoi-dap"><span>❓</span>Vì sao hồ xả lũ?</a>
-      <a href="#lien-he"><span>☎️</span>Gọi khẩn cấp</a>
-      <a href="#video"><span>🎬</span>Xem video hướng dẫn</a>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="can-nho" aria-labelledby="h-nho">
-  <div class="container">
-    <div class="remember">
-      <h2 class="sec-h" id="h-nho">5 điều cần nhớ mùa mưa lũ</h2>
-      <ol>
-        <li>Chỉ tin thông tin chính thống: loa xã, chính quyền địa phương, trang này.</li>
-        <li>Không xuống sông, không đánh bắt cá, vớt củi khi có cảnh báo hoặc thông báo xả lũ.</li>
-        <li>Không đi qua ngầm, tràn, cầu tạm khi nước chảy mạnh – dù nước trông có vẻ cạn.</li>
-        <li>Kê cao tài sản, đưa người già, trẻ nhỏ, gia súc lên chỗ cao trước khi nước lên.</li>
-        <li>Chấp hành ngay hướng dẫn và lệnh sơ tán của chính quyền địa phương.</li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="sec alt" id="video" aria-labelledby="h-video" hidden>
-  <div class="container">
-    <h2 class="sec-h" id="h-video">🎬 Video hướng dẫn</h2>
-    <p class="sec-p">Video ngắn, dễ hiểu do Thủy điện A Vương thực hiện. Bấm để xem ngay trên trang, chia sẻ cho người thân qua Zalo, hoặc tải về máy để xem khi không có mạng.</p>
-    <div id="vfeat"></div>
-    <div class="vgrid" id="vgrid"></div>
-  </div>
-</section>
-
-<section class="sec" id="tinh-huong" aria-labelledby="h-sit">
-  <div class="container">
-    <h2 class="sec-h" id="h-sit">Khi có lũ, làm gì?</h2>
-    <p class="sec-p">Hướng dẫn ngắn cho từng tình huống. Bấm để mở.</p>
-
-    <details class="sit" open>
-      <summary><span class="ic">📣</span>Nghe loa, còi hoặc nhận thông báo hồ xả lũ</summary>
-      <div class="sit-b"><ul class="check">
-        <li>Lên bờ ngay nếu đang ở dưới sông, bãi bồi, cồn cát giữa sông.</li>
-        <li>Báo cho người thân, hàng xóm – nhất là người đang làm rẫy, chăn thả gần sông.</li>
-        <li>Đưa thuyền, lưới, máy bơm, gia súc lên chỗ cao, buộc chắc.</li>
-        <li>Mở trang này để xem mực nước Hội Khách, Ái Nghĩa đang lên hay xuống.</li>
-        <li class="no">Không đứng xem nước ở bờ sông, đầu cầu, bờ kè dễ sạt.</li>
-      </ul></div>
-    </details>
-
-    <details class="sit">
-      <summary><span class="ic">🌧️</span>Mưa lớn kéo dài nhiều giờ</summary>
-      <div class="sit-b"><ul class="check">
-        <li>Theo dõi bản tin thời tiết và loa phát thanh xã mỗi vài giờ.</li>
-        <li>Sạc đầy điện thoại, đèn pin; chuẩn bị túi đồ khẩn cấp (xem bên dưới).</li>
-        <li>Quan sát dấu hiệu sạt lở: nứt đất, cây nghiêng, nước suối đục bất thường, tiếng động lạ trên đồi.</li>
-        <li>Nhà ở chân đồi, ven suối: chủ động sang nhà người thân ở nơi an toàn.</li>
-      </ul></div>
-    </details>
-
-    <details class="sit">
-      <summary><span class="ic">🌊</span>Nước sông lên nhanh, tràn vào đường, vườn</summary>
-      <div class="sit-b"><ul class="check">
-        <li>Ngắt cầu dao điện tầng dưới trước khi nước vào nhà.</li>
-        <li>Đưa lương thực, giấy tờ, thuốc men lên cao hoặc cho vào túi kín nước.</li>
-        <li>Đưa người già, trẻ nhỏ, người khuyết tật đến nơi an toàn trước tiên.</li>
-        <li class="no">Không lội qua dòng nước chảy xiết: chỉ khoảng 15 cm nước chảy mạnh đã có thể làm ngã người, khoảng 30 cm có thể cuốn trôi xe máy.</li>
-      </ul></div>
-    </details>
-
-    <details class="sit">
-      <summary><span class="ic">🎣</span>Đang câu cá, tắm, làm việc gần sông</summary>
-      <div class="sit-b"><ul class="check">
-        <li>Nước sông dưới hồ thủy điện có thể lên nhanh dù tại chỗ không mưa – luôn để ý mặt nước.</li>
-        <li>Thấy nước đục, có rác, củi trôi, nước dâng: lên bờ ngay.</li>
-        <li>Không để trẻ em tắm sông một mình, kể cả mùa khô.</li>
-        <li class="no">Không vớt củi, gỗ trôi khi nước lũ đang lên.</li>
-      </ul></div>
-    </details>
-
-    <details class="sit">
-      <summary><span class="ic">🏃</span>Có lệnh sơ tán</summary>
-      <div class="sit-b"><ul class="check">
-        <li>Đi ngay theo hướng dẫn của cán bộ thôn, xã – không chờ nước vào nhà.</li>
-        <li>Mang theo túi đồ khẩn cấp, giấy tờ, thuốc đang dùng.</li>
-        <li>Tắt bếp, ngắt điện, khóa cửa trước khi đi.</li>
-        <li>Báo cho trưởng thôn biết gia đình đã sơ tán đến đâu.</li>
-        <li class="no">Không quay lại nhà khi chưa có thông báo an toàn.</li>
-      </ul></div>
-    </details>
-
-    <details class="sit">
-      <summary><span class="ic">🎒</span>Chuẩn bị trước mùa lũ – túi đồ khẩn cấp</summary>
-      <div class="sit-b"><ul class="check">
-        <li>Nước uống, lương khô, mì gói đủ 2–3 ngày.</li>
-        <li>Đèn pin, pin dự phòng, sạc dự phòng, áo mưa, áo phao.</li>
-        <li>Thuốc thông dụng và thuốc đang dùng hằng ngày.</li>
-        <li>Giấy tờ quan trọng bỏ trong túi nilon kín.</li>
-        <li>Lưu sẵn số khẩn cấp (mục Liên hệ) và lưu trang này ra màn hình điện thoại.</li>
-      </ul></div>
-    </details>
-  </div>
-</section>
-
-
-
-<section class="sec alt" id="moc-bao-dong" aria-labelledby="h-bd">
-  <div class="container">
-    <h2 class="sec-h" id="h-bd">Mốc báo động lũ là gì?</h2>
-    <p class="sec-p">Mốc báo động là mực nước quy định tại trạm thủy văn để báo mức độ nguy hiểm của lũ. Mực nước càng vượt mốc cao, vùng ngập càng rộng. Trên sông Vu Gia có hai trạm được theo dõi trên trang này:</p>
-    <div class="tbl-wrap"><table class="tbl" id="bd-table">
-      <thead><tr><th>Trạm</th><th><span class="lv lv1">BĐ I</span></th><th><span class="lv lv2">BĐ II</span></th><th><span class="lv lv3">BĐ III</span></th><th>Đỉnh lũ năm 2025</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-    <div class="grid3" style="margin-top:14px">
-      <div class="card"><span class="lv lv1">Báo động I</span><p style="margin:8px 0 0">Lũ bắt đầu có thể gây nguy hiểm. Nước tràn bãi bồi, ngầm, tràn thấp. <b>Không xuống sông, không qua ngầm.</b></p></div>
-      <div class="card"><span class="lv lv2">Báo động II</span><p style="margin:8px 0 0">Lũ nguy hiểm. Ngập vùng trũng, đường giao thông. <b>Kê cao tài sản, chuẩn bị sơ tán.</b></p></div>
-      <div class="card"><span class="lv lv3">Báo động III</span><p style="margin:8px 0 0">Lũ rất nguy hiểm, ngập diện rộng. <b>Sơ tán theo lệnh chính quyền, tuyệt đối không ra sông.</b></p></div>
-    </div>
-
-    <div class="card" id="nha-toi" style="margin-top:18px">
-      <h3 style="margin:0 0 4px">🏠 Nhà tôi ngập ở mức nào?</h3>
-      <p style="margin:0 0 12px;color:var(--muted)">Nếu bạn biết nhà mình bắt đầu ngập khi trạm gần nhà đạt mức bao nhiêu (ví dụ năm 2025 nước vào sân khi Ái Nghĩa ở 9,5 m), hãy ghi vào đây. Điện thoại sẽ nhớ và mỗi lần mở trang sẽ báo còn cách bao xa. Thông tin chỉ lưu trên máy của bạn.</p>
-      <div class="myhouse">
-        <div><label for="mh-st">Trạm gần nhà</label><select id="mh-st"></select></div>
-        <div><label for="mh-lv">Nhà ngập khi trạm đạt (m)</label><input id="mh-lv" type="number" inputmode="decimal" step="0.05" min="0" max="30" placeholder="Ví dụ 9,5"></div>
-        <div style="display:flex;gap:8px"><button class="btn primary" id="mh-save" type="button">Lưu</button><button class="btn" id="mh-clear" type="button">Xóa</button></div>
-      </div>
-      <div class="mh-result" id="mh-result" role="status" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="hoi-dap" aria-labelledby="h-faq">
-  <div class="container">
-    <h2 class="sec-h" id="h-faq">Hỏi – đáp</h2>
-    <p class="sec-p">Những câu hỏi người dân thường quan tâm về hồ thủy điện và lũ hạ du.</p>
-    <div class="faq-tools">
-      <input type="search" id="faq-q" placeholder="Gõ để tìm, ví dụ: ban đêm, xả lũ, mùa khô…" aria-label="Tìm câu hỏi">
-      <div role="group" aria-label="Lọc theo nhóm" style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="chip" type="button" data-cat="" aria-pressed="true">Tất cả</button>
-        <button class="chip" type="button" data-cat="xa" aria-pressed="false">Xả lũ</button>
-        <button class="chip" type="button" data-cat="so" aria-pressed="false">Số liệu</button>
-        <button class="chip" type="button" data-cat="kho" aria-pressed="false">Mùa khô</button>
-        <button class="chip" type="button" data-cat="dan" aria-pressed="false">Cần làm gì</button>
-      </div>
-    </div>
-    <div id="faq-list">
-
-      <details class="qa" data-cat="xa"><summary><span class="qa-cat">Xả lũ</span>Thủy điện có gây ra lũ không?</summary><div class="a">
-        <p>Lũ do mưa lớn trên toàn lưu vực sinh ra. Hồ A Vương chỉ đón nước của phần thượng nguồn sông A Vương; nước từ các sông, suối khác và mưa tại chỗ vẫn đổ thẳng về hạ du mà không qua hồ.</p>
-        <p>Khi còn dung tích trống, hồ giữ lại một phần nước lũ, làm đỉnh lũ hạ du thấp hơn và đến chậm hơn. Khi hồ đã đầy theo quy định, hồ phải xả để bảo đảm an toàn đập. Nguyên tắc của quy trình vận hành liên hồ chứa là không làm tăng lũ hạ du: lượng xả không vượt lượng nước đang chảy vào hồ, trừ trường hợp đặc biệt do cấp có thẩm quyền quyết định.</p></div></details>
-
-      <details class="qa" data-cat="xa"><summary><span class="qa-cat">Xả lũ</span>Vì sao trời đang mưa mà hồ vẫn xả nước?</summary><div class="a">
-        <p>Khi mưa lớn, nước chảy vào hồ tăng rất nhanh. Nếu mực nước hồ đã ở mức quy định, hồ phải xả bớt để giữ an toàn cho đập và để còn chỗ đón các đợt lũ tiếp theo. Việc xả được tính theo lượng nước về, tuân thủ quy trình do Thủ tướng Chính phủ ban hành và có thông báo trước cho chính quyền địa phương.</p></div></details>
-
-      <details class="qa" data-cat="xa"><summary><span class="qa-cat">Xả lũ</span>Có dự báo mưa, sao không xả thật nhiều từ sớm?</summary><div class="a">
-        <p>Quy trình cho phép và yêu cầu hạ mực nước hồ để đón lũ khi có dự báo, nhưng theo mức và thời điểm quy định. Không xả quá nhiều từ sớm vì:</p>
-        <p>• Dự báo mưa luôn có sai số. Nếu xả cạn mà không mưa, hạ du sẽ thiếu nước tưới, nước sinh hoạt trong mùa khô.<br>• Xả lớn khi hạ du đang mưa sẽ làm nước sông lên sớm, gây nguy hiểm cho người đang ở ven sông.</p></div></details>
-
-      <details class="qa" data-cat="xa"><summary><span class="qa-cat">Xả lũ</span>Vì sao có lúc hồ xả vào ban đêm?</summary><div class="a">
-        <p>Lũ không chọn giờ. Khi nước về hồ lớn vào ban đêm, hồ vẫn phải vận hành theo quy trình để bảo đảm an toàn. Trước khi xả, nhà máy thông báo cho cơ quan phòng, chống thiên tai và chính quyền các xã vùng hạ du để kịp thông tin tới người dân.</p></div></details>
-
-      <details class="qa" data-cat="xa"><summary><span class="qa-cat">Xả lũ</span>Nhà máy có xả nước "lén", không báo trước không?</summary><div class="a">
-        <p>Không. Mọi lần mở cửa xả qua đập tràn đều phải thông báo trước bằng văn bản cho cơ quan phòng chống thiên tai và chính quyền địa phương theo quy định. Thông báo cũng được đăng lên trang này (ô thông báo màu ở đầu mục “Tình hình sông hôm nay”).</p>
-        <p><span class="todo-note">Cần bổ sung: cách thông báo cụ thể của A Vương (văn bản, còi, loa, tin nhắn…) và thời gian báo trước.</span></p></div></details>
-
-      <details class="qa" data-cat="xa"><summary><span class="qa-cat">Xả lũ</span>Hồ xả lũ thì hạ du chắc chắn bị ngập?</summary><div class="a">
-        <p>Không nhất thiết. Mực nước hạ du phụ thuộc tổng lượng nước từ nhiều nguồn: mưa tại chỗ, các sông nhánh, nhiều hồ thủy điện khác và cả thủy triều ở vùng cửa sông. Hãy theo dõi mực nước tại trạm Hội Khách, Ái Nghĩa trên trang này để biết nước đang lên hay xuống.</p></div></details>
-
-      <details class="qa" data-cat="xa"><summary><span class="qa-cat">Xả lũ</span>“Xả 500 m³/s” nghĩa là gì?</summary><div class="a">
-        <p>Là mỗi giây có 500 mét khối (500 tấn) nước chảy qua cửa xả. Con số càng lớn, nước về hạ du càng nhiều. Trên trang này, “Tổng xả về hạ du” là nước chạy máy phát điện cộng với nước xả qua đập tràn.</p></div></details>
-
-      <details class="qa" data-cat="so"><summary><span class="qa-cat">Số liệu</span>Số liệu trên trang lấy ở đâu, bao lâu cập nhật một lần?</summary><div class="a">
-        <p>Mực nước trạm Hội Khách, Ái Nghĩa và số liệu các hồ lấy từ hệ thống thông tin của Ban Chỉ huy phòng, chống thiên tai thành phố Đà Nẵng (pctt.danang.gov.vn). Trang tự cập nhật khoảng 2 phút một lần. Các trạm thường gửi số liệu theo giờ.</p></div></details>
-
-      <details class="qa" data-cat="so"><summary><span class="qa-cat">Số liệu</span>Dự báo “4 giờ tới” là gì, có tin được không?</summary><div class="a">
-        <p>Đây là dự báo do mô hình máy học của Công ty tính từ số liệu mưa, lưu lượng các hồ và mực nước hiện tại. Dự báo giúp hình dung xu hướng nước lên hay xuống, <b>chỉ để tham khảo</b>. Bản tin lũ và mức báo động chính thức do cơ quan khí tượng thủy văn công bố.</p></div></details>
-
-      <details class="qa" data-cat="so"><summary><span class="qa-cat">Số liệu</span>Vì sao có lúc trang ghi “số liệu chậm” hoặc “chưa có số liệu”?</summary><div class="a">
-        <p>Khi trạm đo hoặc đường truyền gặp sự cố (thường do mưa bão, mất điện), số liệu không về kịp. Trang sẽ ghi rõ thời điểm đo gần nhất để bạn không nhầm số cũ là số mới. Khi đó hãy theo dõi loa, thông báo của xã.</p></div></details>
-
-      <details class="qa" data-cat="kho"><summary><span class="qa-cat">Mùa khô</span>Mùa khô, hồ có giữ hết nước để phát điện không?</summary><div class="a">
-        <p>Không. Trong mùa cạn, hồ phải vận hành theo quy trình để bảo đảm dòng chảy tối thiểu và cấp nước cho sinh hoạt, sản xuất nông nghiệp, chống hạn và đẩy mặn vùng hạ du, theo các mức mực nước và lưu lượng quy định cho từng thời kỳ.</p></div></details>
-
-      <details class="qa" data-cat="kho"><summary><span class="qa-cat">Mùa khô</span>Phát điện có làm mất nước của sông không?</summary><div class="a">
-        <p>Không. Nước chỉ chảy qua tua bin để quay máy phát rồi được trả lại sông. Lượng nước về hạ du gần như không bị tiêu hao; chỉ thay đổi thời điểm nước chảy về.</p></div></details>
-
-      <details class="qa" data-cat="dan"><summary><span class="qa-cat">Cần làm gì</span>Khi nghe thông báo xả lũ, tôi cần làm gì?</summary><div class="a">
-        <p>Lên bờ ngay nếu đang ở dưới sông; báo cho người thân đang ở ven sông; đưa thuyền, máy bơm, gia súc lên cao; theo dõi trang này và loa xã. Xem thêm mục <a href="#tinh-huong">Khi có lũ, làm gì?</a></p></div></details>
-
-      <details class="qa" data-cat="dan"><summary><span class="qa-cat">Cần làm gì</span>Hồ đang xả, đi đánh cá, vớt củi được không?</summary><div class="a">
-        <p><b>Tuyệt đối không.</b> Khi hồ xả, dòng chảy mạnh và mực nước có thể dâng nhanh trong thời gian ngắn, kể cả ở đoạn sông cách xa hồ. Nhiều vụ tai nạn đáng tiếc đã xảy ra vì chủ quan.</p></div></details>
-
-      <details class="qa" data-cat="dan"><summary><span class="qa-cat">Cần làm gì</span>Làm sao nhận thông báo nhanh nhất?</summary><div class="a">
-        <p>• Lưu trang này ra màn hình chính điện thoại (mục <a href="#chia-se">Lưu & chia sẻ</a>).<br>• Tham gia nhóm Zalo của thôn, xã; cán bộ thôn có thể chia sẻ thông báo từ trang này bằng một nút bấm.<br>• Theo dõi loa phát thanh của xã.</p></div></details>
-
-      <details class="qa" data-cat="dan"><summary><span class="qa-cat">Cần làm gì</span>Làm sao biết nhà tôi có bị ngập không?</summary><div class="a">
-        <p>Mỗi nhà ngập ở một mức khác nhau tùy độ cao nền. Hãy nhớ lại các trận lũ trước (ví dụ lũ cuối tháng 10/2025) nước vào nhà khi trạm gần nhà ở mức nào, rồi ghi vào công cụ <a href="#nha-toi">Nhà tôi ngập ở mức nào?</a>. Trang sẽ báo còn cách bao nhiêu mét.</p></div></details>
-    </div>
-    <div class="faq-empty" id="faq-empty">Không tìm thấy câu hỏi phù hợp. Bạn có thể gọi số của nhà máy ở mục Liên hệ.</div>
-  </div>
-</section>
-
-<section class="sec alt" id="lien-he" aria-labelledby="h-ct">
-  <div class="container">
-    <h2 class="sec-h" id="h-ct">Liên hệ khẩn cấp</h2>
-    <p class="sec-p">Bấm vào số để gọi ngay.</p>
-    <div class="contacts" id="contacts"></div>
-  </div>
-</section>
-
-<section class="sec" id="chia-se" aria-labelledby="h-share">
-  <div class="container">
-    <h2 class="sec-h" id="h-share">Lưu trang về điện thoại & chia sẻ</h2>
-    <div class="share-box">
-      <img src="qr-nguoidan.png" alt="Mã QR mở trang An toàn hạ du" width="170" height="170">
-      <div>
-        <p style="margin:0">Quét mã QR hoặc gửi đường dẫn <b>pctt.avuonghydro.com/nguoidan.html</b> cho người thân. Bấm <b>“Thêm vào màn hình chính”</b> để mở trang như một ứng dụng, xem được cả khi mạng yếu.</p>
-        <div class="share-actions">
-          <button class="btn primary" id="btn-install" type="button" hidden>📲 Cài vào màn hình chính</button>
-          <button class="btn" id="btn-share-page" type="button">↗ Chia sẻ trang này</button>
-          <a class="btn" href="poster.html" target="_blank" rel="noopener">🖨️ In tờ rơi có mã QR</a>
-        </div>
-        <div class="toast" id="share-toast" role="status" aria-live="polite"></div>
-        <p id="ios-tip" style="display:none;font-size:14.5px;color:var(--muted);margin:4px 0 0">Trên iPhone: mở bằng Safari → bấm nút Chia sẻ (ô vuông có mũi tên) → “Thêm vào MH chính”.</p>
-      </div>
-    </div>
+    <div id="nd-live" data-actions="0"><div style="padding:30px;text-align:center;color:var(--muted);font-weight:700">Đang tải…</div></div>
   </div>
 </section>
 </main>
 
-<div class="container back-home"><a class="btn primary" href="./#tongquan">🏠 Về trang chủ AVC Hydro Monitor</a></div>
-
-<nav class="sticky-call" aria-label="Thao tác nhanh"><a class="btn home" href="./#tongquan">🏠 Trang chủ</a><a class="btn red" href="#lien-he">☎️ Gọi khẩn cấp</a></nav>
+<nav class="sticky-call" aria-label="Thao tác nhanh"><a class="btn home" href="./#tongquan">🏠 Trang chủ</a><a class="btn red" href="#lien-he" data-goto="lien-he">☎️ Gọi khẩn cấp</a></nav>
 
 <footer>
   <div class="container fgrid">
@@ -495,33 +247,17 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
     <div>
       <a href="./#tongquan">🏠 Trang chủ – số liệu chuyên sâu</a><br>
       <a href="https://pctt.danang.gov.vn/" target="_blank" rel="noopener">Ban Chỉ huy PCTT Đà Nẵng</a><br>
-      <a href="#hoi-dap">Hỏi – đáp</a> · <a href="#lien-he">Liên hệ</a>
-      <p style="margin:8px 0 0;opacity:.75">© 2026 A Vuong Hydropower JSC · Trang An toàn hạ du v1.5</p>
+      <a href="#hoi-dap" data-goto="hoi-dap">Hỏi – đáp</a> · <a href="#lien-he" data-goto="lien-he">Liên hệ</a>
+      <p style="margin:8px 0 0;opacity:.75">© 2026 A Vuong Hydropower JSC · Trang An toàn hạ du v2.0</p>
     </div>
   </div>
 </footer>
 
 <script>
-/* ===== DANH BẠ KHẨN CẤP – anh sửa tại đây =====
-   tel: số gọi (chỉ chữ số, có thể có dấu +). Để trống tel nếu chưa có → hiện “Đang cập nhật”. */
-window.ND_CONTACTS = [
-  { ic: '🏭', name: 'Trực ca Nhà máy Thủy điện A Vương', note: 'Thông tin vận hành, xả lũ (24/24)', tel: '' },
-  { ic: '🛡️', name: 'Ban Chỉ huy PCTT & TKCN thành phố Đà Nẵng', note: 'Thường trực phòng chống thiên tai', tel: '' },
-  { ic: '🏛️', name: 'UBND / Ban Chỉ huy PCTT xã vùng hạ du', note: 'Sơ tán, hỗ trợ tại chỗ', tel: '' },
-  { ic: '🆘', name: 'Tìm kiếm cứu nạn', note: 'Gọi khi có người gặp nạn', tel: '112', urgent: true },
-  { ic: '🚑', name: 'Cấp cứu y tế', note: 'Người bị thương, đuối nước', tel: '115', urgent: true },
-  { ic: '🚒', name: 'Cứu hỏa – cứu nạn cứu hộ', note: 'Cháy nổ, cứu hộ', tel: '114', urgent: true }
-];
-</script>
-<script src="nguoidan.js?v=1.4.0" defer></script>
-<script>
 (function(){
   'use strict';
   var $ = function(s){ return document.querySelector(s); };
-  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-  function fm(x){ return Number(x).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
-
-  /* Giao diện sáng / tối */
+  /* Giao diện sáng / tối (mặc định tối, nhớ lựa chọn) */
   function applyTheme(t){
     document.documentElement.setAttribute('data-theme', t);
     var live = document.getElementById('nd-live'); if (live) live.setAttribute('data-theme', t);
@@ -535,164 +271,16 @@ window.ND_CONTACTS = [
     try{ localStorage.setItem('avc_theme', t); }catch(e){}
     applyTheme(t);
   });
-
-  /* Danh bạ */
-  function telFmt(t){ return t.length > 6 ? t.replace(/(\d{3,4})(\d{3})(\d{3,4})$/,'$1 $2 $3') : t; }
-  $('#contacts').innerHTML = (window.ND_CONTACTS||[]).map(function(c){
-    var has = c.tel && c.tel.replace(/[^\d+]/g,'').length >= 3;
-    var tag = has ? 'a' : 'div';
-    return '<'+tag+' class="ct'+(c.urgent?' urgent':'')+(has?'':' todo')+'"'+(has?' href="tel:'+esc(c.tel.replace(/[^\d+]/g,''))+'"':'')+'>' +
-      '<span class="ic" aria-hidden="true">'+c.ic+'</span><span><b>'+esc(c.name)+'</b><span class="n">'+(has?esc(telFmt(c.tel)):'Đang cập nhật')+'</span><small>'+esc(c.note||'')+'</small></span></'+tag+'>';
-  }).join('');
-
-  /* Bảng mốc báo động + công cụ nhà tôi (đợi nguoidan.js nạp cấu hình) */
-  function whenCfg(cb){ if (window.ND_CONFIG && window.NguoiDan) cb(window.ND_CONFIG); else setTimeout(function(){ whenCfg(cb); }, 80); }
-  whenCfg(function(CFG){
-    $('#bd-table tbody').innerHTML = CFG.stations.map(function(s){
-      return '<tr><td><b>'+esc(s.name)+'</b><br><small style="color:var(--muted)">'+esc(s.area)+'</small></td><td class="num">'+fm(s.a1)+' m</td><td class="num">'+fm(s.a2)+' m</td><td class="num">'+fm(s.a3)+' m</td><td class="num">'+fm(s.peak)+' m<br><small style="font-weight:600;color:var(--muted)">'+esc(s.peakTime)+'</small></td></tr>';
-    }).join('');
-    $('#mh-st').innerHTML = CFG.stations.map(function(s){ return '<option value="'+s.code+'">'+esc(s.name)+'</option>'; }).join('');
-    var KEY='nd_myhouse_v1', saved=null;
-    try{ saved = JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
-    if (saved){ $('#mh-st').value = saved.code; $('#mh-lv').value = saved.level; }
-    function evalHouse(){
-      var res = $('#mh-result'), top = $('#myhouse-alert');
-      var s = saved && CFG.stations.filter(function(x){return x.code===saved.code;})[0];
-      if (!s){ res.className='mh-result'; top.innerHTML=''; return; }
-      var st = window.NguoiDan.state(), o = st.obs && st.obs[s.code];
-      var msg, cls;
-      if (!o){ msg='Đã lưu: nhà ngập khi trạm '+s.name+' đạt '+fm(saved.level)+' m. Đang chờ số liệu trạm.'; cls='mh-result show'; }
-      else {
-        var gap = saved.level - o.level;
-        if (gap <= 0){ msg='⚠ Mực nước trạm '+s.name+' ('+fm(o.level)+' m) đã ĐẠT mức nhà bạn bắt đầu ngập ('+fm(saved.level)+' m). Hãy di chuyển người và tài sản lên cao ngay.'; cls='mh-result show danger'; }
-        else if (gap < 1){ msg='Còn '+fm(gap)+' m nữa là tới mức nhà bạn bắt đầu ngập (trạm '+s.name+' đang '+fm(o.level)+' m). Hãy chuẩn bị kê cao đồ đạc.'; cls='mh-result show warn'; }
-        else { msg='Nhà bạn: còn cách mức ngập '+fm(gap)+' m (trạm '+s.name+' đang '+fm(o.level)+' m, nhà ngập khi đạt '+fm(saved.level)+' m).'; cls='mh-result show ok'; }
-      }
-      res.className = cls; res.textContent = msg;
-      top.innerHTML = '<div class="'+cls.replace('mh-result','mh-result')+'" style="display:block">🏠 '+esc(msg)+' <a href="#nha-toi">Sửa</a></div>';
-    }
-    $('#mh-save').addEventListener('click', function(){
-      var v = parseFloat(String($('#mh-lv').value).replace(',','.'));
-      if (!isFinite(v) || v <= 0){ $('#mh-result').className='mh-result show warn'; $('#mh-result').textContent='Vui lòng nhập mực nước hợp lệ, ví dụ 9,5'; return; }
-      saved = { code: $('#mh-st').value, level: v };
-      try{ localStorage.setItem(KEY, JSON.stringify(saved)); }catch(e){}
-      evalHouse();
-    });
-    $('#mh-clear').addEventListener('click', function(){
-      saved = null; try{ localStorage.removeItem(KEY); }catch(e){}
-      $('#mh-lv').value=''; evalHouse();
-    });
-    evalHouse();
-    setInterval(evalHouse, 30000);
+  /* Nút ngoài khung (đầu trang, chân trang): mở mục tương ứng ngay trên trang */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-goto]');
+    if (a && window.NguoiDan){ e.preventDefault(); window.NguoiDan.go(a.getAttribute('data-goto')); }
   });
-
-  /* Hỏi – đáp: tìm kiếm + lọc nhóm */
-  var cat = '';
-  function norm(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase(); }
-  function filterFaq(){
-    var q = norm($('#faq-q').value.trim()), shown = 0;
-    document.querySelectorAll('#faq-list details.qa').forEach(function(d){
-      var ok = (!cat || d.dataset.cat === cat) && (!q || norm(d.textContent).indexOf(q) > -1);
-      d.style.display = ok ? '' : 'none';
-      if (ok) shown++;
-      if (q && ok) d.open = true;
-    });
-    $('#faq-empty').style.display = shown ? 'none' : 'block';
-  }
-  $('#faq-q').addEventListener('input', filterFaq);
-  document.querySelectorAll('.chip').forEach(function(b){
-    b.addEventListener('click', function(){
-      cat = b.dataset.cat;
-      document.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
-      filterFaq();
-    });
-  });
-
-  /* Video hướng dẫn: đọc videos.json; video nổi bật (featured) hiện to, các video khác xếp lưới */
-  function ytId(v){ var m = String(v||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(v||'') ? v : ''); }
-  fetch('videos.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
-    var list = ((j && j.videos) || []).filter(function(v){ return v.src || ytId(v.youtube); });
-    if (!list.length) return;
-    $('#video').hidden = false; $('#nav-video').hidden = false;
-    var byId = {}; list.forEach(function(v, i){ v._i = i; byId[v.id] = v; });
-    var feat = list.filter(function(v){ return v.featured; })[0];
-    function poster(v){ var yt = ytId(v.youtube); return v.poster || (yt ? 'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg' : ''); }
-    function box(v){
-      var p = poster(v);
-      return '<div class="vbox"><button type="button" class="vplay" data-id="'+esc(v.id)+'" aria-label="Xem video: '+esc(v.title)+'"'+(p?' style="background-image:url(\''+esc(p)+'\')"':'')+'><b>'+esc(v.id)+'</b><span>▶ Xem video</span>'+(v.duration?'<i>'+esc(v.duration)+'</i>':'')+'</button></div>';
-    }
-    function acts(v){
-      return '<div class="vact"><button type="button" class="btn" data-vshare="'+esc(v.id)+'">↗ Chia sẻ</button>' +
-        (v.src ? '<a class="btn" href="'+esc(v.src)+'" download="'+esc(v.id)+' - '+esc(v.title)+'.mp4">⬇ Tải về'+(v.sizeMB?' ('+String(v.sizeMB).replace('.',',')+' MB)':'')+'</a>' : '') + '</div>';
-    }
-    if (feat){
-      $('#vfeat').innerHTML = '<article class="vfeat" id="video-'+esc(feat.id)+'">'+box(feat)+'<div class="vbody"><span class="vtag">Xem trước tiên</span><h3>'+esc(feat.title)+'</h3><div class="vmeta">'+esc(feat.id)+' · '+esc(feat.duration||'')+'</div><p>'+esc(feat.desc||'')+'</p>'+acts(feat)+'</div></article>';
-    }
-    $('#vgrid').innerHTML = list.filter(function(v){ return v !== feat; }).map(function(v){
-      return '<article class="vcard" id="video-'+esc(v.id)+'">'+box(v)+'<div class="vbody"><h3>'+esc(v.title)+'</h3><p>'+esc(v.desc||'')+'</p>'+acts(v)+'</div></article>';
-    }).join('');
-
-    function play(v, autoplay){
-      document.querySelectorAll('#video video').forEach(function(x){ x.pause(); });
-      var art = document.getElementById('video-'+v.id), bx = art.querySelector('.vbox'), yt = ytId(v.youtube);
-      if (yt){ bx.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0" title="'+esc(v.title)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; return; }
-      bx.innerHTML = '<video src="'+esc(v.src)+'" controls playsinline preload="metadata"'+(v.poster?' poster="'+esc(v.poster)+'"':'')+(autoplay?' autoplay':'')+'></video>';
-      var el = bx.querySelector('video');
-      el.addEventListener('play', function(){ document.querySelectorAll('#video video').forEach(function(x){ if (x !== el) x.pause(); }); });
-      el.addEventListener('ended', function(){
-        var nx = list[(v._i + 1) % list.length]; if (nx === v) return;
-        var ov = document.createElement('div'); ov.className = 'vnext';
-        ov.innerHTML = '<div><div style="font-weight:800;opacity:.85">Xem tiếp</div><div style="font-size:18px;font-weight:900;margin-top:4px">'+esc(nx.id)+' · '+esc(nx.title)+'</div><button type="button" class="btn primary">▶ Phát</button> <button type="button" class="btn">Xem lại</button></div>';
-        bx.appendChild(ov);
-        var bs = ov.querySelectorAll('button');
-        bs[0].addEventListener('click', function(){ ov.remove(); document.getElementById('video-'+nx.id).scrollIntoView({ block: 'center' }); play(nx, true); });
-        bs[1].addEventListener('click', function(){ ov.remove(); el.currentTime = 0; el.play(); });
-      });
-    }
-    $('#video').addEventListener('click', function(e){
-      var pl = e.target.closest('.vplay'), sh = e.target.closest('[data-vshare]');
-      if (pl) play(byId[pl.dataset.id], true);
-      if (sh){
-        var vv = byId[sh.dataset.vshare], link = pageUrl + '#video-' + vv.id, text = vv.title + ' – Thủy điện A Vương';
-        var done = function(m){ var o = sh.textContent; sh.textContent = m; setTimeout(function(){ sh.textContent = o; }, 2500); };
-        if (navigator.share) navigator.share({ title: text, text: text, url: link }).catch(function(){});
-        else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + link).then(function(){ done('✓ Đã sao chép link'); });
-      }
-    });
-    if (/^#video-/.test(location.hash)){ var t = document.getElementById(location.hash.slice(1)); if (t){ t.classList.add('hl'); setTimeout(function(){ t.scrollIntoView({ block: 'center' }); }, 300); } }
-    else if (location.hash === '#video'){ setTimeout(function(){ $('#video').scrollIntoView(); }, 300); }
-  }).catch(function(){});
-
-  /* Đánh dấu mục đang xem trên thanh menu */
-  if ('IntersectionObserver' in window){
-    var links = {}; document.querySelectorAll('.nav a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting && links[e.target.id]){
-        Object.keys(links).forEach(function(k){ links[k].classList.toggle('on', k === e.target.id); });
-        var a = links[e.target.id]; if (a.scrollIntoView) a.parentNode.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' });
-      }});
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    Object.keys(links).forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
-  }
-
-  /* Chia sẻ trang */
-  var pageUrl = 'https://pctt.avuonghydro.com/nguoidan.html';
-  $('#btn-share-page').addEventListener('click', function(){
-    var t = $('#share-toast'), data = { title: 'Thông tin lũ sông Vu Gia – Thủy điện A Vương', text: 'Xem mực nước sông Vu Gia, thông báo xả lũ và hướng dẫn an toàn:', url: pageUrl };
-    var say = function(m){ t.textContent = m; setTimeout(function(){ t.textContent=''; }, 2800); };
-    if (navigator.share) navigator.share(data).then(function(){ say('Đã chia sẻ'); }, function(){});
-    else if (navigator.clipboard) navigator.clipboard.writeText(data.text+' '+pageUrl).then(function(){ say('Đã sao chép đường dẫn – dán vào Zalo'); });
-  });
-
-  /* Cài PWA */
-  var deferred = null;
-  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; $('#btn-install').hidden = false; });
-  $('#btn-install').addEventListener('click', function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; $('#btn-install').hidden = true; }); });
-  if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone) $('#ios-tip').style.display = 'block';
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(e){ console.warn('SW', e); }); });
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
 })();
 </script>
+<script src="nguoidan.js?v=2.0.0" defer></script>
 </body>
 </html>

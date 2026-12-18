@@ -1,15 +1,18 @@
 /*!
  * nguoidan.js — Tab "An toàn hạ du" · AVC Hydro Monitor
- * Phiên bản 1.5.0 · 12/2026 · Công ty CP Thủy điện A Vương
+ * Phiên bản 2.0.0 · 12/2026 · Công ty CP Thủy điện A Vương
  *
- * Cách dùng:
- *  1) Trên trang chính (index.html): thêm trước </body>
- *       <script src="nguoidan.js?v=1.0.0" defer></script>
- *     → tự chèn tab "🛟 An toàn hạ du" ở cuối thanh tab (link: #antoan).
- *  2) Trên trang nguoidan.html: có sẵn <div id="nd-live" data-theme="light"></div>
- *     → module vẽ khối "Tình hình sông hôm nay" vào đó.
+ * Một thanh chọn nhanh ở đầu (Tình hình hôm nay · 5 điều cần nhớ · Video · Khi có lũ ·
+ * Mốc báo động · Hỏi – đáp · Liên hệ khẩn cấp · Lưu & chia sẻ). Bấm mục nào, nội dung
+ * hiện ngay bên dưới, không chuyển trang.
  *
- * Mọi thông số có thể ghi đè bằng window.ND_CONFIG = {...} đặt TRƯỚC thẻ script này.
+ *  1) Trang chính (index.html): <script src="nguoidan.js?v=2.0.0" defer></script>
+ *     → tự chèn tab "An toàn hạ du" cuối thanh tab. Link: #antoan, #antoan/hoi-dap,
+ *       #antoan/lien-he, #antoan/video-V3 …
+ *  2) nguoidan.html: <div id="nd-live"></div> → vẽ cùng giao diện. Link: #hoi-dap, #video-V3 …
+ *
+ * Nội dung chữ (5 điều, tình huống, hỏi – đáp, danh bạ) nằm trong antoan-noidung.json;
+ * danh sách video trong videos.json. Ghi đè cấu hình bằng window.ND_CONFIG = {...}.
  * Module chỉ ĐỌC dữ liệu công khai (khóa publishable của Supabase), không ghi gì.
  */
 (function () {
@@ -19,7 +22,9 @@
 
   /* ===================== 1. CẤU HÌNH ===================== */
   var DEFAULTS = {
-    version: '1.5.0',
+    version: '2.0.0',
+    contentUrl: 'antoan-noidung.json', // nội dung 5 điều, tình huống, hỏi–đáp, danh bạ
+    videosUrl: 'videos.json',
     logoUrl: 'logo-avc.png',
     supabaseUrl: 'https://ycthhachfxczwkburnfa.supabase.co',
     supabaseKey: 'sb_publishable_Q0KbTLPBE4owO72Mz-GN6A_khF9z_Ss',
@@ -70,8 +75,6 @@
   var CACHE_KEY = 'nd_cache_v1';
   // Biểu tượng phao cứu sinh đơn sắc (SVG) cho đồng bộ với ▦ ▤ ▥ ◈ ⌖ ☁ của các tab khác
   var TAB_LABEL = '<svg class="nd-tab-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.6 3.6l2.6 2.6M12.4 3.6L9.8 6.2M3.6 12.4l2.6-2.6M12.4 12.4L9.8 9.8" stroke="currentColor" stroke-width="2.2"/></svg>An toàn hạ du';
-  // #antoan là link chính; #nguoidan giữ lại để link cũ vẫn dùng được
-  function isOurHash() { return location.hash === '#antoan' || location.hash === '#nguoidan'; }
   var SEEN_KEY = 'nd_seen_v1';
   var TZ = 'Asia/Ho_Chi_Minh';
 
@@ -320,6 +323,98 @@
     '.nd-skel{padding:30px;text-align:center;color:var(--nd-muted);font-weight:700}',
     '@media(max-width:820px){.nd-grid2{grid-template-columns:1fr}.nd-res{grid-template-columns:repeat(2,minmax(0,1fr))}.nd-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.nd-actions .nd-btn.primary{grid-column:span 2}.nd-head-r{text-align:left}}',
     '@media(max-width:380px){.nd-level b{font-size:38px}}',
+    /* ===== Ứng dụng nhiều mục (v2) ===== */
+    '.nd-root{--nd-btn:#0b5fa5;--nd-field:#fff;--nd-chk:#e7f2ff;--nd-no:#ffe9e9;--nd-ok-bg:#e9f9ef;--nd-ok-ink:#0b4a24;--nd-warn-bg:#fff4dc;--nd-warn-ink:#5a3b00;--nd-bad-bg:#ffe9e9;--nd-bad-ink:#7f1010;--nd-rem:linear-gradient(135deg,#fff8e1,#fff);--nd-sticky:rgba(247,250,252,.96)}',
+    '.nd-root[data-theme=dark]{--nd-btn:#2a66cf;--nd-field:#0b2841;--nd-chk:#173f5f;--nd-no:#4a2230;--nd-ok-bg:#123a2a;--nd-ok-ink:#cbf5dc;--nd-warn-bg:#3a2d16;--nd-warn-ink:#ffe2a8;--nd-bad-bg:#43202a;--nd-bad-ink:#ffd0d6;--nd-rem:linear-gradient(135deg,#3a2f12,#14324a);--nd-sticky:rgba(7,27,45,.95)}',
+    '.nd-app{display:grid;gap:14px}',
+    '.nd-mh-alert:empty{display:none}',
+    '.nd-sub{position:sticky;top:var(--nd-top,0px);z-index:30;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:7px;border:1px solid var(--nd-edge);border-radius:16px;background:var(--nd-sticky);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 22px rgba(0,0,0,.12)}',
+    '.nd-sub::-webkit-scrollbar{display:none}',
+    '.nd-sub button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 14px;border-radius:11px;border:1px solid transparent;background:transparent;color:var(--nd-muted);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;white-space:nowrap}',
+    '.nd-sub button:hover{color:var(--nd-text);background:var(--nd-soft)}',
+    '.nd-sub button:focus-visible{outline:3px solid #60a5fa;outline-offset:1px}',
+    '.nd-sub button[aria-selected=true]{background:var(--nd-btn);border-color:var(--nd-btn);color:#fff;box-shadow:0 4px 12px rgba(11,95,165,.3)}',
+    '.nd-sub button[hidden]{display:none}',
+    '.nd-sub svg{width:17px;height:17px;flex:none}',
+    '.nd-panel{display:grid;gap:14px;animation:ndIn .2s ease}',
+    '.nd-panel[hidden]{display:none!important}',
+    '@keyframes ndIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}',
+    '.nd-ph h2{margin:0;font-size:clamp(20px,2.3vw,26px);letter-spacing:-.02em;line-height:1.2}',
+    '.nd-ph p{margin:5px 0 0;color:var(--nd-muted);max-width:1000px}',
+    '.nd-root a{color:var(--nd-accent)}',
+    '.nd-rem{background:var(--nd-rem);border:2px solid #f2b705;border-radius:18px;padding:18px 24px}',
+    '.nd-rem ol{margin:0;padding-left:26px;font-size:17.5px;font-weight:700}.nd-rem li{margin:9px 0}',
+    '.nd-sits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}',
+    'details.nd-sit,details.nd-qa{background:var(--nd-card);border:1px solid var(--nd-edge);border-radius:16px;overflow:hidden}',
+    'details.nd-sit summary,details.nd-qa summary{list-style:none;cursor:pointer;position:relative}',
+    'details.nd-sit summary::-webkit-details-marker,details.nd-qa summary::-webkit-details-marker{display:none}',
+    'details.nd-sit summary{display:flex;gap:12px;align-items:center;padding:15px 48px 15px 16px;font-weight:850;font-size:17px}',
+    'details.nd-sit summary:after,details.nd-qa summary:after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--nd-accent);font-weight:700}',
+    'details.nd-sit[open] summary:after,details.nd-qa[open] summary:after{content:"–"}',
+    'details.nd-sit[open] summary{background:var(--nd-soft);border-bottom:1px solid var(--nd-edge)}',
+    '.nd-sit-ic{font-size:25px;flex:none}',
+    '.nd-check{list-style:none;padding:6px 18px 14px;margin:0}',
+    '.nd-check li{position:relative;padding:7px 0 7px 34px;border-bottom:1px dashed var(--nd-edge)}.nd-check li:last-child{border-bottom:0}',
+    '.nd-check li:before{content:"✓";position:absolute;left:2px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--nd-chk);color:var(--nd-accent);display:grid;place-items:center;font-weight:900;font-size:13px}',
+    '.nd-check li.no:before{content:"✕";background:var(--nd-no);color:#e04b4b}',
+    '.nd-tbl-wrap{overflow-x:auto;border:1px solid var(--nd-edge);border-radius:14px}',
+    'table.nd-tbl{width:100%;border-collapse:collapse;background:var(--nd-card);font-size:15.5px}',
+    '.nd-tbl th,.nd-tbl td{padding:11px 13px;border-bottom:1px solid var(--nd-edge);text-align:left;vertical-align:top}',
+    '.nd-tbl tr:last-child td{border-bottom:0}',
+    '.nd-tbl th{background:var(--nd-soft);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--nd-muted)}',
+    '.nd-tbl td.num{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}.nd-tbl small{color:var(--nd-muted);font-weight:600}',
+    '.nd-lv{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:900;font-size:13px;white-space:nowrap}',
+    '.nd-lv.lv1{background:#eab308;color:#1f1600}.nd-lv.lv2{background:#ea580c;color:#fff}.nd-lv.lv3{background:#dc2626;color:#fff}',
+    '.nd-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}',
+    '.nd-grid3 .nd-card p{margin:8px 0 0}',
+    '.nd-mh{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}',
+    '.nd-mh label{display:block;font-size:14px;font-weight:800;margin-bottom:4px}',
+    '.nd-root select,.nd-root input[type=number],.nd-root input[type=search]{width:100%;min-height:46px;border:1px solid var(--nd-edge);border-radius:12px;padding:8px 12px;font:inherit;font-size:16px;background:var(--nd-field);color:var(--nd-text)}',
+    '.nd-mh-res{margin-top:12px;padding:13px 15px;border-radius:14px;font-weight:700;background:var(--nd-soft)}',
+    '.nd-mh-res.ok{background:var(--nd-ok-bg);color:var(--nd-ok-ink)}.nd-mh-res.warn{background:var(--nd-warn-bg);color:var(--nd-warn-ink)}.nd-mh-res.bad{background:var(--nd-bad-bg);color:var(--nd-bad-ink)}',
+    '.nd-faq-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.nd-faq-tools input{flex:1;min-width:220px;width:auto}',
+    '.nd-chips{display:flex;gap:6px;flex-wrap:wrap}',
+    '.nd-chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--nd-edge);background:var(--nd-field);color:var(--nd-text);font:inherit;font-weight:750;cursor:pointer}',
+    '.nd-chip[aria-pressed=true]{background:var(--nd-btn);border-color:var(--nd-btn);color:#fff}',
+    '.nd-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:start}',
+    'details.nd-qa summary{padding:14px 48px 14px 16px;font-weight:800}',
+    '.nd-qa-cat{display:block;font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--nd-accent);margin-bottom:2px}',
+    '.nd-qa-a{padding:0 16px 14px;opacity:.94}.nd-qa-a p{margin:6px 0}',
+    '.nd-root .todo-note{background:var(--nd-warn-bg);color:var(--nd-warn-ink);border:1px dashed #d39a2c;border-radius:10px;padding:2px 8px;font-size:13px;font-weight:700}',
+    '.nd-empty{padding:16px;color:var(--nd-muted)}',
+    '.nd-cts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}',
+    '.nd-ct{display:flex;gap:12px;align-items:center;background:var(--nd-card);border:1px solid var(--nd-edge);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--nd-text)!important;min-height:84px}',
+    'a.nd-ct:hover{border-color:var(--nd-accent)}',
+    '.nd-ct .ic{font-size:28px;flex:none}.nd-ct b{display:block;font-size:15.5px;line-height:1.3}',
+    '.nd-ct .n{display:block;font-size:21px;font-weight:950;color:var(--nd-accent)}.nd-ct.urgent .n{color:#e23b3b}.nd-root[data-theme=dark] .nd-ct.urgent .n{color:#ff8b98}',
+    '.nd-ct.todo .n{color:var(--nd-muted);font-size:15px;font-weight:700}.nd-ct small{display:block;color:var(--nd-muted);font-size:13px}',
+    '.nd-share{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}',
+    '.nd-share img{width:176px;height:176px;border-radius:14px;background:#fff;padding:8px;border:1px solid var(--nd-edge)}',
+    '.nd-share-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}',
+    '.nd-vfeat{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);background:var(--nd-card);border:1px solid var(--nd-edge);border-radius:20px;overflow:hidden}',
+    '.nd-vfeat .nd-vbody{padding:22px 24px;justify-content:center}.nd-vfeat .nd-vbody h3{font-size:clamp(20px,2vw,26px)}.nd-vfeat .nd-vbody p{flex:0;font-size:16px}',
+    '.nd-vtag{align-self:flex-start;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#1f1600;background:#f2b705;border-radius:999px;padding:4px 10px}',
+    '.nd-vmeta{font-size:13.5px;color:var(--nd-muted);font-weight:700}',
+    '.nd-vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}',
+    '.nd-vcard{background:var(--nd-card);border:1px solid var(--nd-edge);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}',
+    '.nd-vcard:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.18)}',
+    '.nd-vcard.hl,.nd-vfeat.hl{outline:3px solid #f2b705;outline-offset:2px}',
+    '.nd-vbox{position:relative;aspect-ratio:16/9;background:#072c4f}',
+    '.nd-vbox video,.nd-vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}',
+    '.nd-vplay{position:absolute;inset:0;width:100%;border:0;padding:0 0 12px 12px;cursor:pointer;background:#072c4f center/cover no-repeat;display:flex;align-items:flex-end;justify-content:flex-start;font:inherit}',
+    '.nd-vplay:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}',
+    '.nd-vplay span{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 12px;border-radius:999px;background:#d62828;color:#fff;font-size:15px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.4);transition:transform .15s}',
+    '.nd-vfeat .nd-vplay span{height:52px;font-size:18px;padding:0 22px 0 16px}.nd-vplay:hover span{transform:scale(1.06)}',
+    '.nd-vplay b{position:absolute;z-index:1;left:12px;top:10px;background:rgba(11,95,165,.92);color:#fff;border-radius:8px;padding:2px 9px;font-size:13px}',
+    '.nd-vplay i{position:absolute;z-index:1;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;border-radius:6px;padding:1px 7px;font-size:12.5px;font-style:normal;font-weight:800}',
+    '.nd-vnext{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:rgba(4,17,30,.84);color:#fff;text-align:center;padding:16px}.nd-vnext .nd-btn{margin:10px 4px 0}',
+    '.nd-vbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}',
+    '.nd-vbody h3{margin:0;font-size:17px;line-height:1.3}.nd-vbody p{margin:0;color:var(--nd-muted);font-size:14.5px;flex:1}',
+    '.nd-vact{display:flex;gap:8px;flex-wrap:wrap}.nd-vact .nd-btn{min-height:40px;padding:6px 12px;font-size:14px}',
+    '@media(min-width:1100px){.nd-rem ol{columns:2;column-gap:44px}.nd-rem li{break-inside:avoid}}',
+    '@media(min-width:1500px){.nd-vgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}',
+    '@media(max-width:900px){.nd-sits,.nd-faq,.nd-grid3{grid-template-columns:1fr}.nd-cts{grid-template-columns:1fr 1fr}.nd-vfeat{grid-template-columns:1fr}}',
+    '@media(max-width:640px){.nd-cts{grid-template-columns:1fr}.nd-mh{grid-template-columns:1fr}.nd-share{grid-template-columns:1fr;justify-items:center;text-align:center}.nd-share-acts{justify-content:center}.nd-sub button{min-height:40px;padding:7px 11px;font-size:14px}.nd-rem{padding:16px 18px}.nd-rem ol{font-size:16.5px}}',
     /* tích hợp trang chính */
     '#view-nguoidan{margin-top:12px}',
     '.site-tab#tabNguoiDan{font-weight:900}',
@@ -436,47 +531,330 @@
       '<div style="margin-top:8px"><button type="button" class="nd-btn sm" data-nd-share="status">↗ Chia sẻ tình hình</button><span class="nd-toast" data-nd-toast="status" role="status"></span></div></div></section>';
   }
 
-  function topBarHTML() {
-    return '<div class="nd-top"><div class="nd-top-l">' +
-      (CFG.logoUrl && !document.querySelector('.brand-logo') ? '<img class="nd-logo" src="' + esc(CFG.logoUrl) + '" alt="EVNGENCO2 – Công ty Cổ phần Thủy điện A Vương" width="288" height="73">' : '<span aria-hidden="true" style="font-size:28px">🛟</span>') +
-      '<div class="nd-top-txt"><div class="nd-top-t">An toàn hạ du – tình hình sông và hướng dẫn</div><div class="nd-top-s">Tình hình sông, thông báo xả lũ, hướng dẫn an toàn</div></div></div>' +
-      '<a class="nd-btn sm primary" href="' + esc(CFG.guideUrl) + '">📖 Hướng dẫn đầy đủ</a></div>';
-  }
-  function actionsHTML(isGuidePage) {
-    var g = isGuidePage ? '' : CFG.guideUrl;
-    return '<nav class="nd-actions" aria-label="Hướng dẫn an toàn hạ du">' +
-      '<a class="nd-btn" href="' + g + '#tinh-huong"><span>🚨</span>Khi có lũ, làm gì?</a>' +
-      '<a class="nd-btn" href="' + g + '#moc-bao-dong"><span>📏</span>Mốc báo động là gì?</a>' +
-      '<a class="nd-btn" href="' + g + '#hoi-dap"><span>❓</span>Hỏi – đáp</a>' +
-      '<a class="nd-btn" href="#video"><span>🎬</span>Video hướng dẫn</a>' +
-      '<a class="nd-btn primary" href="' + g + '#lien-he"><span>☎️</span>Số điện thoại khẩn cấp</a></nav>';
+  /* ===================== 6. ỨNG DỤNG NHIỀU MỤC (v2) =====================
+   * Một thanh chọn nhanh ở đầu; bấm mục nào thì nội dung mục đó hiện ngay bên dưới,
+   * không chuyển trang. Dùng chung cho tab "An toàn hạ du" (trang chính) và nguoidan.html.
+   */
+  function ico(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>'; }
+  var PANELS = [
+    { id: 'tinh-hinh', label: 'Tình hình hôm nay', icon: ico('<path d="M3 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2"/><path d="M3 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 3 2"/><path d="M12 3v4"/>') },
+    { id: 'can-nho', label: '5 điều cần nhớ', icon: ico('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>') },
+    { id: 'video', label: 'Video', icon: ico('<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>') },
+    { id: 'tinh-huong', label: 'Khi có lũ, làm gì?', icon: ico('<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.5"/>') },
+    { id: 'moc-bao-dong', label: 'Mốc báo động', icon: ico('<path d="M5 21V3"/><path d="M5 6h4M5 10h6M5 14h4M5 18h6"/><path d="M14 21v-6l3-3 3 3v6z"/>') },
+    { id: 'hoi-dap', label: 'Hỏi – đáp', icon: ico('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/>') },
+    { id: 'lien-he', label: 'Liên hệ khẩn cấp', icon: ico('<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>') },
+    { id: 'chia-se', label: 'Lưu & chia sẻ', icon: ico('<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.6-4.6M8.2 13.1l7.6 4.6"/>') }
+  ];
+  var ALIAS = { 'nha-toi': 'moc-bao-dong', 'tinhhinh': 'tinh-hinh', 'tong-quan': 'tinh-hinh' };
+  function panelOf(key) {
+    if (!key) return null;
+    if (/^video-/.test(key)) return 'video';
+    key = ALIAS[key] || key;
+    for (var i = 0; i < PANELS.length; i++) if (PANELS[i].id === key) return key;
+    return null;
   }
 
-  /* ===================== 6. TRẠNG THÁI & VẼ ===================== */
   var state = { obs: null, rf: null, res: null, notice: null, savedAt: null };
-  var roots = [];
+  var content = null, videos = null;
+  var apps = [];            // mỗi app: { root, main (bool), panel, els }
+  var MH_KEY = 'nd_myhouse_v1';
 
-  function renderAll(isStale) {
-    roots.forEach(function (r) { renderInto(r, isStale); });
-  }
-  function renderInto(root, isStale) {
-    if (!state.obs && !state.res) {
-      root.innerHTML = '<div class="nd-skel">Đang tải tình hình mực nước…</div>';
-      return;
-    }
-    var isGuide = root.getAttribute('data-guide') === '1';
-    root.innerHTML = '<div class="nd-wrap">' +
-      (isGuide ? '' : topBarHTML()) +
-      noticeHTML(state.notice) +
-      headHTML(state, isStale) +
-      '<div class="nd-grid2">' + CFG.stations.map(function (st) { return stationHTML(st, state.obs, state.rf, isStale); }).join('') + '</div>' +
-      resHTML(state.res) +
-      (root.getAttribute('data-actions') === '0' ? '' : actionsHTML(isGuide)) +
-      '<p class="nd-foot">Số liệu quan trắc lấy từ hệ thống của Ban Chỉ huy PCTT Đà Nẵng (pctt.danang.gov.vn), tự động cập nhật mỗi ' + Math.round(CFG.refreshMs / 60000) +
-      ' phút. Dự báo do mô hình máy học của Công ty CPTĐ A Vương tính, <b>chỉ để tham khảo</b>. Mức báo động và lệnh sơ tán chính thức do cơ quan khí tượng thủy văn và chính quyền địa phương công bố.</p>' +
+  function buildApp(root, isMain) {
+    root.innerHTML =
+      '<div class="nd-app">' +
+        '<div class="nd-notice-slot"></div>' +
+        '<nav class="nd-sub" role="tablist" aria-label="Các mục An toàn hạ du">' +
+          PANELS.map(function (p) {
+            return '<button type="button" role="tab" id="nd-t-' + p.id + (isMain ? '-m' : '') + '" data-p="' + p.id + '" aria-selected="false"' + (p.id === 'video' ? ' hidden' : '') + '>' + p.icon + '<span>' + esc(p.label) + '</span></button>';
+          }).join('') +
+        '</nav>' +
+        PANELS.map(function (p) {
+          return '<section class="nd-panel" data-panel="' + p.id + '" role="tabpanel" hidden></section>';
+        }).join('') +
       '</div>';
+    var app = { root: root, main: isMain, panel: null, ready: {} };
+    app.q = function (s) { return root.querySelector(s); };
+    app.p = function (id) { return root.querySelector('[data-panel="' + id + '"]'); };
+    // Khung tĩnh cho mục Tình hình
+    app.p('tinh-hinh').innerHTML = '<div class="nd-live-slot"><div class="nd-skel">Đang tải tình hình mực nước…</div></div>';
+    root.addEventListener('click', function (e) { onClick(app, e); });
+    root.addEventListener('input', function (e) { if (e.target.classList.contains('nd-faq-q')) filterFaq(app); });
+    root.addEventListener('keydown', function (e) {
+      var b = e.target.closest ? e.target.closest('.nd-sub button') : null;
+      if (!b || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      var all = Array.prototype.slice.call(root.querySelectorAll('.nd-sub button:not([hidden])'));
+      var i = all.indexOf(b), n = all.length, nx = all[(i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n];
+      e.preventDefault(); nx.focus(); go(app, nx.dataset.p, true);
+    });
+    apps.push(app);
+    return app;
   }
 
+  // Chuyển mục: chỉ ẩn/hiện, không tải lại trang
+  function go(app, id, userAction, focusId) {
+    id = panelOf(id) || 'tinh-hinh';
+    if (id === 'video' && !(videos && videos.length)) id = 'tinh-hinh';
+    app.panel = id;
+    var btns = app.root.querySelectorAll('.nd-sub button');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].dataset.p === id;
+      btns[i].setAttribute('aria-selected', String(on));
+      btns[i].tabIndex = on ? 0 : -1;
+      if (on && btns[i].parentNode.scrollWidth > btns[i].parentNode.clientWidth) {
+        btns[i].parentNode.scrollLeft = btns[i].offsetLeft - 40;
+      }
+    }
+    var panels = app.root.querySelectorAll('.nd-panel');
+    for (var k = 0; k < panels.length; k++) panels[k].hidden = panels[k].dataset.panel !== id;
+    if (id !== 'video') pauseVideos(app);
+    renderPanel(app, id);
+    if (userAction) {
+      setHash(app, focusId || id);
+      var sub = app.q('.nd-sub'), top = sub.getBoundingClientRect().top;
+      var stickTop = parseFloat(getComputedStyle(sub).top) || 0;
+      if (top < stickTop - 1 || top > window.innerHeight * 0.6) {
+        window.scrollTo({ top: window.pageYOffset + app.q('.nd-app').getBoundingClientRect().top - stickTop - 8, behavior: 'smooth' });
+      }
+    }
+    if (focusId && /^video-/.test(focusId)) highlightVideo(app, focusId);
+    if (focusId === 'nha-toi') { var mh = app.q('.nd-mh-box'); if (mh) setTimeout(function () { mh.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 120); }
+  }
+  function setHash(app, id) {
+    var h = app.main ? '#antoan' + (id && id !== 'tinh-hinh' ? '/' + id : '') : (id && id !== 'tinh-hinh' ? '#' + id : '');
+    try { history.replaceState(null, '', h || (location.pathname + location.search)); } catch (_) { }
+  }
+  function keyFromHash(isMain) {
+    var h = location.hash.replace(/^#/, '');
+    if (isMain) {
+      if (h === 'antoan' || h === 'nguoidan') return 'tinh-hinh';
+      var m = h.match(/^(?:antoan|nguoidan)\/(.+)$/);
+      return m ? m[1] : null;
+    }
+    return h || null;
+  }
+
+  function onClick(app, e) {
+    var t = e.target;
+    var tab = t.closest('.nd-sub button');
+    if (tab) { go(app, tab.dataset.p, true); return; }
+    var g = t.closest('[data-go]');
+    if (g) { e.preventDefault(); go(app, g.getAttribute('data-go'), true, g.getAttribute('data-go')); return; }
+    var sh = t.closest('[data-nd-share]');
+    if (sh) { e.preventDefault(); share(sh.getAttribute('data-nd-share'), sh); return; }
+    var chip = t.closest('.nd-chip');
+    if (chip) { app.faqCat = chip.dataset.cat; app.root.querySelectorAll('.nd-chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); }); filterFaq(app); return; }
+    if (t.closest('.nd-mh-save')) { saveHouse(app); return; }
+    if (t.closest('.nd-mh-clear')) { try { localStorage.removeItem(MH_KEY); } catch (_) { } var inp = app.q('.nd-mh-lv'); if (inp) inp.value = ''; updateHouse(); return; }
+    var pl = t.closest('.nd-vplay');
+    if (pl) { playVideo(app, pl.dataset.id, true); return; }
+    var vs = t.closest('[data-vshare]');
+    if (vs) { shareVideo(app, vs.getAttribute('data-vshare'), vs); return; }
+    if (t.closest('.nd-install')) { installApp(); return; }
+    if (t.closest('.nd-share-page')) { sharePage(app, t.closest('.nd-share-page')); return; }
+  }
+
+  /* ---------- Vẽ từng mục (chỉ vẽ một lần, trừ mục Tình hình) ---------- */
+  function renderPanel(app, id) {
+    if (id === 'tinh-hinh') return; // cập nhật qua renderLive
+    if (app.ready[id]) return;
+    if (id !== 'video' && id !== 'moc-bao-dong' && !content) return; // chờ nội dung
+    var el = app.p(id), h = '';
+    var C = content || {};
+    if (id === 'can-nho') {
+      h = ph('5 điều cần nhớ mùa mưa lũ', 'Nhớ kỹ, nhắc người thân cùng làm.') +
+        '<div class="nd-rem"><ol>' + (C.remember || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
+        '<div><button type="button" class="nd-btn" data-go="tinh-huong">Xem hướng dẫn từng tình huống →</button></div>';
+    } else if (id === 'tinh-huong') {
+      h = ph('Khi có lũ, làm gì?', 'Hướng dẫn ngắn cho từng tình huống. Bấm để mở.') +
+        '<div class="nd-sits">' + (C.situations || []).map(function (s, i) {
+          return '<details class="nd-sit"' + (i === 0 ? ' open' : '') + '><summary><span class="nd-sit-ic">' + s.icon + '</span>' + esc(s.title) + '</summary><ul class="nd-check">' +
+            s.items.map(function (it) { return '<li' + (it.no ? ' class="no"' : '') + '>' + esc(it.text) + '</li>'; }).join('') + '</ul></details>';
+        }).join('') + '</div>';
+    } else if (id === 'moc-bao-dong') {
+      h = ph('Mốc báo động lũ là gì?', 'Mốc báo động là mực nước quy định tại trạm thủy văn để báo mức độ nguy hiểm của lũ. Mực nước vượt mốc càng cao, vùng ngập càng rộng.') +
+        '<div class="nd-tbl-wrap"><table class="nd-tbl"><thead><tr><th>Trạm</th><th><span class="nd-lv lv1">BĐ I</span></th><th><span class="nd-lv lv2">BĐ II</span></th><th><span class="nd-lv lv3">BĐ III</span></th><th>Đỉnh lũ năm 2025</th></tr></thead><tbody>' +
+        CFG.stations.map(function (s) {
+          return '<tr><td><b>' + esc(s.name) + '</b><br><small>' + esc(s.area) + '</small></td><td class="num">' + fm(s.a1) + ' m</td><td class="num">' + fm(s.a2) + ' m</td><td class="num">' + fm(s.a3) + ' m</td><td class="num">' + fm(s.peak) + ' m<br><small>' + esc(s.peakTime) + '</small></td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<div class="nd-grid3">' + ((C.levels && C.levels.length) ? C.levels : []).map(function (l) {
+          return '<div class="nd-card"><span class="nd-lv ' + esc(l.cls) + '">' + esc(l.label) + '</span><p>' + l.html + '</p></div>';
+        }).join('') + '</div>' +
+        '<div class="nd-card nd-mh-box"><h3 style="margin:0 0 4px">🏠 Nhà tôi ngập ở mức nào?</h3>' +
+        '<p style="margin:0 0 12px;color:var(--nd-muted)">Nếu biết nhà mình bắt đầu ngập khi trạm gần nhà đạt mức bao nhiêu (ví dụ năm 2025 nước vào sân khi Ái Nghĩa ở 9,5 m), hãy ghi vào đây. Điện thoại sẽ nhớ và mục <b>Tình hình hôm nay</b> sẽ báo còn cách bao xa. Thông tin chỉ lưu trên máy của bạn.</p>' +
+        '<div class="nd-mh"><div><label>Trạm gần nhà<select class="nd-mh-st">' + CFG.stations.map(function (s) { return '<option value="' + s.code + '">' + esc(s.name) + '</option>'; }).join('') + '</select></label></div>' +
+        '<div><label>Nhà ngập khi trạm đạt (m)<input class="nd-mh-lv" type="number" inputmode="decimal" step="0.05" min="0" max="30" placeholder="Ví dụ 9,5"></label></div>' +
+        '<div style="display:flex;gap:8px"><button type="button" class="nd-btn primary nd-mh-save">Lưu</button><button type="button" class="nd-btn nd-mh-clear">Xóa</button></div></div>' +
+        '<div class="nd-mh-res" role="status" aria-live="polite" hidden></div></div>';
+    } else if (id === 'hoi-dap') {
+      var cats = C.faqCats || {};
+      h = ph('Hỏi – đáp', 'Những câu hỏi bà con thường quan tâm về hồ thủy điện và lũ hạ du.') +
+        '<div class="nd-faq-tools"><input type="search" class="nd-faq-q" placeholder="Gõ để tìm, ví dụ: ban đêm, xả lũ, mùa khô…" aria-label="Tìm câu hỏi">' +
+        '<div class="nd-chips" role="group" aria-label="Lọc theo nhóm"><button type="button" class="nd-chip" data-cat="" aria-pressed="true">Tất cả</button>' +
+        Object.keys(cats).map(function (k) { return '<button type="button" class="nd-chip" data-cat="' + k + '" aria-pressed="false">' + esc(cats[k]) + '</button>'; }).join('') + '</div></div>' +
+        '<div class="nd-faq">' + (C.faq || []).map(function (f) {
+          return '<details class="nd-qa" data-cat="' + esc(f.cat) + '"><summary><span class="nd-qa-cat">' + esc(cats[f.cat] || '') + '</span>' + esc(f.q) + '</summary><div class="nd-qa-a">' + f.a + '</div></details>';
+        }).join('') + '</div><div class="nd-empty" hidden>Không tìm thấy câu hỏi phù hợp. Bà con có thể gọi số của nhà máy ở mục Liên hệ khẩn cấp.</div>';
+    } else if (id === 'lien-he') {
+      var cts = window.ND_CONTACTS || C.contacts || [];
+      h = ph('Liên hệ khẩn cấp', 'Bấm vào số để gọi ngay.') +
+        '<div class="nd-cts">' + cts.map(function (c) {
+          var tel = String(c.tel || '').replace(/[^\d+]/g, ''), has = tel.length >= 3, tag = has ? 'a' : 'div';
+          var shown = tel.length > 6 ? tel.replace(/(\d{3,4})(\d{3})(\d{3,4})$/, '$1 $2 $3') : tel;
+          return '<' + tag + ' class="nd-ct' + (c.urgent ? ' urgent' : '') + (has ? '' : ' todo') + '"' + (has ? ' href="tel:' + esc(tel) + '"' : '') + '>' +
+            '<span class="ic" aria-hidden="true">' + esc(c.icon || c.ic || '☎️') + '</span><span><b>' + esc(c.name) + '</b><span class="n">' + (has ? esc(shown) : 'Đang cập nhật') + '</span><small>' + esc(c.note || '') + '</small></span></' + tag + '>';
+        }).join('') + '</div>';
+    } else if (id === 'chia-se') {
+      var guide = CFG.siteUrl + CFG.guideUrl;
+      h = ph('Lưu trang về điện thoại & chia sẻ', '') +
+        '<div class="nd-card nd-share"><img src="qr-nguoidan.png" alt="Mã QR mở trang An toàn hạ du" width="176" height="176"><div>' +
+        '<p style="margin:0">Quét mã QR hoặc gửi đường dẫn <b>' + esc(guide.replace(/^https?:\/\//, '')) + '</b> cho người thân. Bấm <b>“Thêm vào màn hình chính”</b> để mở trang như một ứng dụng, xem được cả khi mạng yếu.</p>' +
+        '<div class="nd-share-acts"><button type="button" class="nd-btn primary nd-install"' + (deferredPrompt ? '' : ' hidden') + '>📲 Cài vào màn hình chính</button>' +
+        '<button type="button" class="nd-btn nd-share-page">↗ Chia sẻ trang</button><a class="nd-btn" href="poster.html" target="_blank" rel="noopener">🖨️ In tờ rơi có mã QR</a></div>' +
+        '<div class="nd-toast" role="status" aria-live="polite" style="margin:8px 0 0"></div>' +
+        (/iphone|ipad|ipod/i.test(navigator.userAgent) ? '<p style="font-size:14.5px;color:var(--nd-muted);margin:6px 0 0">Trên iPhone: mở bằng Safari → bấm nút Chia sẻ → “Thêm vào MH chính”.</p>' : '') +
+        '</div></div>';
+    } else if (id === 'video') {
+      if (!videos) return;
+      var feat = videos.filter(function (v) { return v.featured; })[0];
+      h = ph('Video hướng dẫn', 'Video ngắn, dễ hiểu do Thủy điện A Vương thực hiện. Xem ngay tại đây, chia sẻ qua Zalo hoặc tải về máy để xem khi không có mạng.') +
+        (feat ? '<article class="nd-vfeat" data-vid="' + esc(feat.id) + '">' + vbox(feat) + '<div class="nd-vbody"><span class="nd-vtag">Xem trước tiên</span><h3>' + esc(feat.title) + '</h3><div class="nd-vmeta">' + esc(feat.id) + (feat.duration ? ' · ' + esc(feat.duration) : '') + '</div><p>' + esc(feat.desc || '') + '</p>' + vacts(feat) + '</div></article>' : '') +
+        '<div class="nd-vgrid">' + videos.filter(function (v) { return v !== feat; }).map(function (v) {
+          return '<article class="nd-vcard" data-vid="' + esc(v.id) + '">' + vbox(v) + '<div class="nd-vbody"><h3>' + esc(v.title) + '</h3><p>' + esc(v.desc || '') + '</p>' + vacts(v) + '</div></article>';
+        }).join('') + '</div>';
+    }
+    el.innerHTML = h;
+    app.ready[id] = true;
+    if (id === 'moc-bao-dong') { var sv = lsGet(MH_KEY); if (sv) { app.q('.nd-mh-st').value = sv.code; app.q('.nd-mh-lv').value = sv.level; } updateHouse(); }
+  }
+  function ph(t, p) { return '<div class="nd-ph"><h2>' + esc(t) + '</h2>' + (p ? '<p>' + esc(p) + '</p>' : '') + '</div>'; }
+
+  /* ---------- Mục Tình hình: vẽ lại khi có số liệu mới ---------- */
+  function renderLive(isStale) {
+    apps.forEach(function (app) {
+      var slot = app.q('.nd-notice-slot');
+      if (slot) slot.innerHTML = noticeHTML(state.notice);
+      var live = app.q('.nd-live-slot');
+      if (!live) return;
+      if (!state.obs && !state.res) { live.innerHTML = '<div class="nd-skel">Đang tải tình hình mực nước…</div>'; return; }
+      live.innerHTML = '<div class="nd-app" style="gap:14px">' + headHTML(state, isStale) +
+        '<div class="nd-mh-alert"></div>' +
+        '<div class="nd-grid2">' + CFG.stations.map(function (st) { return stationHTML(st, state.obs, state.rf, isStale); }).join('') + '</div>' +
+        resHTML(state.res) +
+        '<p class="nd-foot">Số liệu quan trắc lấy từ hệ thống của Ban Chỉ huy PCTT Đà Nẵng (pctt.danang.gov.vn), tự động cập nhật mỗi ' + Math.round(CFG.refreshMs / 60000) +
+        ' phút. Dự báo do mô hình máy học của Công ty CPTĐ A Vương tính, <b>chỉ để tham khảo</b>. Mức báo động và lệnh sơ tán chính thức do cơ quan khí tượng thủy văn và chính quyền địa phương công bố.</p></div>';
+    });
+    updateHouse();
+  }
+
+  /* ---------- Nhà tôi ngập ở mức nào ---------- */
+  function saveHouse(app) {
+    var st = app.q('.nd-mh-st').value, v = parseFloat(String(app.q('.nd-mh-lv').value).replace(',', '.'));
+    var res = app.q('.nd-mh-box .nd-mh-res');
+    if (!isFinite(v) || v <= 0) { res.hidden = false; res.className = 'nd-mh-res warn'; res.textContent = 'Vui lòng nhập mực nước hợp lệ, ví dụ 9,5'; return; }
+    lsSet(MH_KEY, { code: st, level: v });
+    updateHouse();
+  }
+  function houseMsg() {
+    var sv = lsGet(MH_KEY); if (!sv) return null;
+    var s = CFG.stations.filter(function (x) { return x.code === sv.code; })[0]; if (!s) return null;
+    var o = state.obs && state.obs[s.code];
+    if (!o) return { cls: '', text: 'Đã lưu: nhà ngập khi trạm ' + s.name + ' đạt ' + fm(sv.level) + ' m. Đang chờ số liệu trạm.' };
+    var gap = sv.level - o.level;
+    if (gap <= 0) return { cls: 'bad', text: '⚠ Mực nước trạm ' + s.name + ' (' + fm(o.level) + ' m) đã ĐẠT mức nhà bạn bắt đầu ngập (' + fm(sv.level) + ' m). Hãy đưa người và tài sản lên cao ngay.' };
+    if (gap < 1) return { cls: 'warn', text: 'Còn ' + fm(gap) + ' m nữa là tới mức nhà bạn bắt đầu ngập (trạm ' + s.name + ' đang ' + fm(o.level) + ' m). Hãy chuẩn bị kê cao đồ đạc.' };
+    return { cls: 'ok', text: 'Nhà bạn: còn cách mức ngập ' + fm(gap) + ' m (trạm ' + s.name + ' đang ' + fm(o.level) + ' m, nhà ngập khi đạt ' + fm(sv.level) + ' m).' };
+  }
+  function updateHouse() {
+    var m = houseMsg();
+    apps.forEach(function (app) {
+      var r = app.q('.nd-mh-box .nd-mh-res'), a = app.q('.nd-mh-alert');
+      if (r) { r.hidden = !m; if (m) { r.className = 'nd-mh-res ' + m.cls; r.textContent = m.text; } }
+      if (a) a.innerHTML = m ? '<div class="nd-mh-res ' + m.cls + '">🏠 ' + esc(m.text) + ' <a href="#" data-go="nha-toi">Sửa</a></div>' : '';
+    });
+  }
+
+  /* ---------- Hỏi – đáp ---------- */
+  function norm(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); }
+  function filterFaq(app) {
+    var qi = app.q('.nd-faq-q'); if (!qi) return;
+    var q = norm(qi.value.trim()), cat = app.faqCat || '', shown = 0;
+    app.root.querySelectorAll('details.nd-qa').forEach(function (d) {
+      var ok = (!cat || d.dataset.cat === cat) && (!q || norm(d.textContent).indexOf(q) > -1);
+      d.style.display = ok ? '' : 'none'; if (ok) shown++;
+      if (q && ok) d.open = true;
+    });
+    var em = app.q('.nd-empty'); if (em) em.hidden = !!shown;
+  }
+
+  /* ---------- Video ---------- */
+  function ytId(v) { var m = String(v || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(v || '') ? v : ''); }
+  function vposter(v) { var y = ytId(v.youtube); return v.poster || (y ? 'https://i.ytimg.com/vi/' + y + '/hqdefault.jpg' : ''); }
+  function vbox(v) {
+    var p = vposter(v);
+    return '<div class="nd-vbox"><button type="button" class="nd-vplay" data-id="' + esc(v.id) + '" aria-label="Xem video: ' + esc(v.title) + '"' + (p ? ' style="background-image:url(\'' + esc(p) + '\')"' : '') + '><b>' + esc(v.id) + '</b><span>▶ Xem video</span>' + (v.duration ? '<i>' + esc(v.duration) + '</i>' : '') + '</button></div>';
+  }
+  function vacts(v) {
+    return '<div class="nd-vact"><button type="button" class="nd-btn" data-vshare="' + esc(v.id) + '">↗ Chia sẻ</button>' +
+      (v.src ? '<a class="nd-btn" href="' + esc(v.src) + '" download="' + esc(v.id) + ' - ' + esc(v.title) + '.mp4">⬇ Tải về' + (v.sizeMB ? ' (' + String(v.sizeMB).replace('.', ',') + ' MB)' : '') + '</a>' : '') + '</div>';
+  }
+  function vById(id) { return (videos || []).filter(function (v) { return v.id === id; })[0]; }
+  function pauseVideos(app) { app.root.querySelectorAll('video').forEach(function (x) { try { x.pause(); } catch (_) { } }); }
+  function playVideo(app, id, autoplay) {
+    var v = vById(id); if (!v) return;
+    pauseVideos(app);
+    var art = app.root.querySelector('[data-vid="' + id + '"]'), bx = art && art.querySelector('.nd-vbox'); if (!bx) return;
+    var y = ytId(v.youtube);
+    if (y) { bx.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + y + '?autoplay=1&rel=0" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; return; }
+    bx.innerHTML = '<video src="' + esc(v.src) + '" controls playsinline preload="metadata"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') + '></video>';
+    var el = bx.querySelector('video');
+    el.addEventListener('play', function () { app.root.querySelectorAll('video').forEach(function (x) { if (x !== el) x.pause(); }); });
+    el.addEventListener('ended', function () {
+      var i = videos.indexOf(v), nx = videos[(i + 1) % videos.length]; if (nx === v) return;
+      var ov = document.createElement('div'); ov.className = 'nd-vnext';
+      ov.innerHTML = '<div><div style="font-weight:800;opacity:.85">Xem tiếp</div><div style="font-size:18px;font-weight:900;margin-top:4px">' + esc(nx.id) + ' · ' + esc(nx.title) + '</div><button type="button" class="nd-btn primary">▶ Phát</button><button type="button" class="nd-btn">Xem lại</button></div>';
+      bx.appendChild(ov);
+      var bs = ov.querySelectorAll('button');
+      bs[0].addEventListener('click', function (e) { e.stopPropagation(); ov.remove(); var a2 = app.root.querySelector('[data-vid="' + nx.id + '"]'); if (a2) a2.scrollIntoView({ block: 'center', behavior: 'smooth' }); playVideo(app, nx.id, true); });
+      bs[1].addEventListener('click', function (e) { e.stopPropagation(); ov.remove(); el.currentTime = 0; el.play(); });
+    });
+    if (autoplay) { var pr = el.play(); if (pr && pr.catch) pr.catch(function () { }); }
+  }
+  function highlightVideo(app, key) {
+    var id = key.replace(/^video-/, ''), a = app.root.querySelector('[data-vid="' + id + '"]'); if (!a) return;
+    a.classList.add('hl'); setTimeout(function () { a.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 150);
+    setTimeout(function () { a.classList.remove('hl'); }, 4500);
+  }
+  function linkFor(app, key) {
+    return app.main ? CFG.siteUrl + '#antoan' + (key ? '/' + key : '') : CFG.siteUrl + CFG.guideUrl + (key ? '#' + key : '');
+  }
+  function shareVideo(app, id, btn) {
+    var v = vById(id); if (!v) return;
+    var text = v.title + ' – Thủy điện A Vương', url = linkFor(app, 'video-' + id);
+    if (navigator.share) navigator.share({ title: text, text: text, url: url }).catch(function () { });
+    else copy(text + ' ' + url, function (m) { var o = btn.textContent; btn.textContent = '✓ ' + m; setTimeout(function () { btn.textContent = o; }, 2500); });
+  }
+
+  /* ---------- Chia sẻ trang, cài ứng dụng ---------- */
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferredPrompt = e;
+    document.querySelectorAll('.nd-install').forEach(function (b) { b.hidden = false; });
+  });
+  function installApp() {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function () { deferredPrompt = null; document.querySelectorAll('.nd-install').forEach(function (b) { b.hidden = true; }); });
+  }
+  function sharePage(app, btn) {
+    var url = CFG.siteUrl + CFG.guideUrl, title = 'An toàn hạ du sông Vu Gia – Thủy điện A Vương';
+    var toast = app.q('.nd-share .nd-toast');
+    var say = function (m) { if (toast) { toast.textContent = m; setTimeout(function () { toast.textContent = ''; }, 2600); } };
+    if (navigator.share) navigator.share({ title: title, text: 'Xem mực nước sông Vu Gia, thông báo xả lũ và hướng dẫn an toàn:', url: url }).then(function () { say('Đã chia sẻ'); }, function () { });
+    else copy(title + ' ' + url, say);
+  }
+
+  /* ---------- Tóm tắt để chia sẻ ---------- */
   function summaryText() {
     var lines = ['TÌNH HÌNH SÔNG VU GIA – ' + fTime(overall(state.obs).newest || Date.now())];
     CFG.stations.forEach(function (st) {
@@ -521,6 +899,7 @@
     document.body.removeChild(ta);
   }
 
+  /* ---------- Tải dữ liệu ---------- */
   var busy = false;
   function refresh() {
     if (busy) return Promise.resolve();
@@ -535,21 +914,38 @@
       busy = false;
       state.savedAt = Date.now();
       lsSet(CACHE_KEY, state);
-      renderAll(false);
+      renderLive(false);
       maybeAlertNotice();
     });
   }
   function warn(what) { return function (e) { if (window.console) console.warn('[nguoidan] Lỗi tải ' + what + ':', e && e.message ? e.message : e); }; }
-
   function refreshNoticeOnly() {
     return loadNotice().then(function (v) {
       var changed = JSON.stringify(v) !== JSON.stringify(state.notice);
       state.notice = v;
-      if (changed) { lsSet(CACHE_KEY, state); renderAll(false); maybeAlertNotice(); }
+      if (changed) { lsSet(CACHE_KEY, state); renderLive(false); maybeAlertNotice(); }
     }, function () { });
   }
+  function loadContent() {
+    return getJSON(CFG.contentUrl, { timeout: 15000 }).then(function (j) { content = j; }, warn('nội dung')).then(function () {
+      apps.forEach(function (app) { if (app.panel) renderPanel(app, app.panel); });
+    });
+  }
+  function loadVideos() {
+    return getJSON(CFG.videosUrl, { timeout: 15000 }).then(function (j) {
+      videos = ((j && j.videos) || []).filter(function (v) { return v.src || ytId(v.youtube); });
+    }, function () { videos = []; }).then(function () {
+      apps.forEach(function (app) {
+        var b = app.root.querySelector('.nd-sub button[data-p="video"]');
+        if (b) b.hidden = !videos.length;
+        var want = keyFromHash(app.main);
+        if (want && panelOf(want) === 'video' && videos.length) go(app, 'video', false, want);
+        else if (app.panel === 'video') renderPanel(app, 'video');
+      });
+    });
+  }
 
-  // Đánh dấu tab có thông báo mới (chấm đỏ) để người xem đang ở tab khác biết
+  /* ---------- Chấm báo trên tab trang chính ---------- */
   function maybeAlertNotice() {
     var tab = document.getElementById('tabNguoiDan');
     if (!tab) return;
@@ -561,9 +957,7 @@
       return ' <span aria-label="' + label + '" title="' + label + '" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:' + c + ';box-shadow:0 0 8px ' + c + ';vertical-align:1px"></span>';
     };
     tab.setAttribute('data-new', on ? '1' : '0');
-    tab.innerHTML = TAB_LABEL +
-      (lv.rank >= 1 ? dot(lv.color, 'Tình hình: ' + lv.label) : '') +
-      (on ? dot('#ff4d5e', 'Có thông báo mới') : '');
+    tab.innerHTML = TAB_LABEL + (lv.rank >= 1 ? dot(lv.color, 'Tình hình: ' + lv.label) : '') + (on ? dot('#ff4d5e', 'Có thông báo mới') : '');
   }
   function markSeen() {
     if (state.notice) lsSet(SEEN_KEY, state.notice.message + '|' + state.notice.ms);
@@ -577,60 +971,40 @@
     if (!tablist || !firstView || document.getElementById('view-nguoidan')) return null;
 
     var btn = document.createElement('button');
-    btn.className = 'site-tab';
-    btn.type = 'button';
-    btn.id = 'tabNguoiDan';
-    btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-controls', 'view-nguoidan');
-    btn.setAttribute('aria-selected', 'false');
-    btn.tabIndex = -1;
-    btn.dataset.view = 'nguoidan';
-    btn.innerHTML = TAB_LABEL;
+    btn.className = 'site-tab'; btn.type = 'button'; btn.id = 'tabNguoiDan';
+    btn.setAttribute('role', 'tab'); btn.setAttribute('aria-controls', 'view-nguoidan'); btn.setAttribute('aria-selected', 'false');
+    btn.tabIndex = -1; btn.dataset.view = 'nguoidan'; btn.innerHTML = TAB_LABEL;
     tablist.appendChild(btn);
 
     var view = document.createElement('section');
-    view.className = 'site-view';
-    view.id = 'view-nguoidan';
-    view.setAttribute('role', 'tabpanel');
-    view.setAttribute('aria-labelledby', 'tabNguoiDan');
-    view.hidden = true;
+    view.className = 'site-view'; view.id = 'view-nguoidan';
+    view.setAttribute('role', 'tabpanel'); view.setAttribute('aria-labelledby', 'tabNguoiDan'); view.hidden = true;
     var root = document.createElement('div');
-    root.className = 'nd-root';
-    root.setAttribute('data-theme', 'dark');
+    root.className = 'nd-root'; root.setAttribute('data-theme', 'dark');
     view.appendChild(root);
     firstView.parentNode.insertBefore(view, firstView);
 
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation(); // không để bộ xử lý tab gốc đổi sang "Tổng quan"
-      showOurTab(true);
-    });
-    // Phím mũi tên của mã gốc có thể chuyển focus vào tab này rồi gọi activateTab('nguoidan')
-    // (mã gốc không biết tab này nên mở "Tổng quan"). Bắt lại để mở đúng tab An toàn hạ du.
+    btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); showOurTab(true); });
     btn.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       var all = Array.prototype.slice.call(tablist.querySelectorAll('.site-tab'));
-      var i = all.indexOf(btn), n = all.length;
-      var next = all[(i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n];
+      var i = all.indexOf(btn), n = all.length, next = all[(i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n];
       if (!next) return;
-      e.preventDefault(); e.stopPropagation();
-      next.focus(); next.click();
+      e.preventDefault(); e.stopPropagation(); next.focus(); next.click();
     });
+    // Phím mũi tên của mã gốc có thể focus vào tab này rồi mở "Tổng quan"; bắt lại để mở đúng tab.
     btn.addEventListener('focus', function () {
-      setTimeout(function () {
-        if (document.activeElement === btn && btn.getAttribute('aria-selected') !== 'true') showOurTab(true);
-      }, 0);
+      setTimeout(function () { if (document.activeElement === btn && btn.getAttribute('aria-selected') !== 'true') showOurTab(true); }, 0);
     });
-    // Khi bấm tab khác, mã gốc tự ẩn mọi .site-view khác; chỉ cần bỏ hash.
     tablist.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.site-tab') : null;
-      if (b && b !== btn && isOurHash()) {
-        try { history.replaceState(null, '', location.pathname + location.search); } catch (_) { }
+      if (b && b !== btn) {
+        apps.forEach(function (a) { if (a.main) pauseVideos(a); });
+        if (isOurHash()) { try { history.replaceState(null, '', location.pathname + location.search); } catch (_) { } }
       }
     });
     return root;
   }
-
   function showOurTab(setHash) {
     var view = document.getElementById('view-nguoidan');
     if (!view) return;
@@ -639,13 +1013,23 @@
     var tabs = document.querySelectorAll('.site-tab');
     for (var j = 0; j < tabs.length; j++) {
       var on = tabs[j].id === 'tabNguoiDan';
-      tabs[j].setAttribute('aria-selected', String(on));
-      tabs[j].tabIndex = on ? 0 : -1;
+      tabs[j].setAttribute('aria-selected', String(on)); tabs[j].tabIndex = on ? 0 : -1;
     }
-    if (setHash) { try { history.replaceState(null, '', '#antoan'); } catch (_) { } }
+    var app = apps.filter(function (a) { return a.main; })[0];
+    if (setHash && app) { try { history.replaceState(null, '', '#antoan' + (app.panel && app.panel !== 'tinh-hinh' ? '/' + app.panel : '')); } catch (_) { } }
     var me = document.getElementById('tabNguoiDan'), bar = me && me.parentNode;
     if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = me.offsetLeft - bar.offsetLeft - 12;
+    stickyTop();
     markSeen();
+  }
+  function isOurHash() { return /^#(antoan|nguoidan)(\/|$)/.test(location.hash); }
+
+  // Thanh chọn nhanh dính ngay dưới thanh đầu trang (trang chính hoặc nguoidan.html)
+  function stickyTop() {
+    var hdr = document.querySelector('.v9-shell-header') || document.querySelector('.hdr');
+    var h = 0;
+    if (hdr) { var cs = getComputedStyle(hdr); if (cs.position === 'sticky' || cs.position === 'fixed') h = hdr.getBoundingClientRect().height + (parseFloat(cs.top) || 0); }
+    document.documentElement.style.setProperty('--nd-top', (h + 6) + 'px');
   }
 
   /* ===================== 8. KHỞI ĐỘNG ===================== */
@@ -655,41 +1039,51 @@
     if (guideRoot) {
       guideRoot.classList.add('nd-root');
       if (!guideRoot.getAttribute('data-theme')) guideRoot.setAttribute('data-theme', 'light');
-      guideRoot.setAttribute('data-guide', '1');
-      roots.push(guideRoot);
+      buildApp(guideRoot, false);
     }
     var mainRoot = mountInMainSite();
-    if (mainRoot) roots.push(mainRoot);
-    if (!roots.length) return;
+    if (mainRoot) buildApp(mainRoot, true);
+    if (!apps.length) return;
 
     var cached = lsGet(CACHE_KEY);
-    if (cached && cached.savedAt && Date.now() - cached.savedAt < 7 * 24 * 3600000) {
-      state = cached;
-      renderAll(true);
-    } else renderAll(false);
+    if (cached && cached.savedAt && Date.now() - cached.savedAt < 7 * 24 * 3600000) { state = cached; renderLive(true); }
+    else renderLive(false);
 
+    apps.forEach(function (app) {
+      var k = keyFromHash(app.main);
+      go(app, k || 'tinh-hinh', false, k);
+    });
     if (mainRoot) {
       var wantOurs = isOurHash() ||
         (CFG.openOnMobile && window.matchMedia && window.matchMedia('(max-width: 760px)').matches && !location.hash);
-      if (wantOurs) setTimeout(function () { showOurTab(isOurHash()); }, 50);
+      if (wantOurs) setTimeout(function () { showOurTab(false); }, 50);
       maybeAlertNotice();
     }
+    stickyTop();
+    window.addEventListener('resize', stickyTop);
 
+    loadContent();
+    loadVideos();
     refresh();
     setInterval(function () { if (!document.hidden) refresh(); }, CFG.refreshMs);
     if (CFG.noticeUrl) setInterval(function () { if (!document.hidden) refreshNoticeOnly(); }, CFG.noticeRefreshMs);
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden && state.savedAt && Date.now() - state.savedAt > 60000) refresh();
     });
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('[data-nd-share]') : null;
-      if (b) { e.preventDefault(); share(b.getAttribute('data-nd-share'), b); }
+    window.addEventListener('hashchange', function () {
+      apps.forEach(function (app) {
+        var k = keyFromHash(app.main);
+        if (app.main && isOurHash()) showOurTab(false);
+        if (k) go(app, k, false, k);
+      });
     });
-    window.addEventListener('hashchange', function () { if (isOurHash()) showOurTab(false); });
   }
 
   // API nhỏ để kiểm thử / gỡ lỗi từ Console
-  window.NguoiDan = { refresh: refresh, state: function () { return state; }, classify: classify, summaryText: summaryText, config: CFG };
+  window.NguoiDan = {
+    refresh: refresh, state: function () { return state; }, classify: classify, summaryText: summaryText, config: CFG,
+    go: function (id) { apps.forEach(function (a) { go(a, id, true, id); }); }
+  };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

@@ -1,0 +1,305 @@
+{
+  "_huong_dan": "Nội dung tab An toàn hạ du (dùng chung cho trang chính và nguoidan.html). Sửa chữ ở đây rồi commit. contacts.tel: chỉ chữ số; để trống sẽ hiện 'Đang cập nhật'. Trong câu trả lời hỏi–đáp có thể dùng <b>, <br>, và link nội bộ dạng <a href=\"#lien-he\" data-go=\"lien-he\">.",
+  "remember": [
+    "Chỉ tin thông tin chính thống: loa xã, chính quyền địa phương, trang này.",
+    "Không xuống sông, không đánh bắt cá, vớt củi khi có cảnh báo hoặc thông báo xả lũ.",
+    "Không đi qua ngầm, tràn, cầu tạm khi nước chảy mạnh – dù nước trông có vẻ cạn.",
+    "Kê cao tài sản, đưa người già, trẻ nhỏ, gia súc lên chỗ cao trước khi nước lên.",
+    "Chấp hành ngay hướng dẫn và lệnh sơ tán của chính quyền địa phương."
+  ],
+  "situations": [
+    {
+      "icon": "📣",
+      "title": "Nghe loa, còi hoặc nhận thông báo hồ xả lũ",
+      "items": [
+        {
+          "text": "Lên bờ ngay nếu đang ở dưới sông, bãi bồi, cồn cát giữa sông.",
+          "no": false
+        },
+        {
+          "text": "Báo cho người thân, hàng xóm – nhất là người đang làm rẫy, chăn thả gần sông.",
+          "no": false
+        },
+        {
+          "text": "Đưa thuyền, lưới, máy bơm, gia súc lên chỗ cao, buộc chắc.",
+          "no": false
+        },
+        {
+          "text": "Mở trang này để xem mực nước Hội Khách, Ái Nghĩa đang lên hay xuống.",
+          "no": false
+        },
+        {
+          "text": "Không đứng xem nước ở bờ sông, đầu cầu, bờ kè dễ sạt.",
+          "no": true
+        }
+      ]
+    },
+    {
+      "icon": "🌧️",
+      "title": "Mưa lớn kéo dài nhiều giờ",
+      "items": [
+        {
+          "text": "Theo dõi bản tin thời tiết và loa phát thanh xã mỗi vài giờ.",
+          "no": false
+        },
+        {
+          "text": "Sạc đầy điện thoại, đèn pin; chuẩn bị túi đồ khẩn cấp (xem bên dưới).",
+          "no": false
+        },
+        {
+          "text": "Quan sát dấu hiệu sạt lở: nứt đất, cây nghiêng, nước suối đục bất thường, tiếng động lạ trên đồi.",
+          "no": false
+        },
+        {
+          "text": "Nhà ở chân đồi, ven suối: chủ động sang nhà người thân ở nơi an toàn.",
+          "no": false
+        }
+      ]
+    },
+    {
+      "icon": "🌊",
+      "title": "Nước sông lên nhanh, tràn vào đường, vườn",
+      "items": [
+        {
+          "text": "Ngắt cầu dao điện tầng dưới trước khi nước vào nhà.",
+          "no": false
+        },
+        {
+          "text": "Đưa lương thực, giấy tờ, thuốc men lên cao hoặc cho vào túi kín nước.",
+          "no": false
+        },
+        {
+          "text": "Đưa người già, trẻ nhỏ, người khuyết tật đến nơi an toàn trước tiên.",
+          "no": false
+        },
+        {
+          "text": "Không lội qua dòng nước chảy xiết: chỉ khoảng 15 cm nước chảy mạnh đã có thể làm ngã người, khoảng 30 cm có thể cuốn trôi xe máy.",
+          "no": true
+        }
+      ]
+    },
+    {
+      "icon": "🎣",
+      "title": "Đang câu cá, tắm, làm việc gần sông",
+      "items": [
+        {
+          "text": "Nước sông dưới hồ thủy điện có thể lên nhanh dù tại chỗ không mưa – luôn để ý mặt nước.",
+          "no": false
+        },
+        {
+          "text": "Thấy nước đục, có rác, củi trôi, nước dâng: lên bờ ngay.",
+          "no": false
+        },
+        {
+          "text": "Không để trẻ em tắm sông một mình, kể cả mùa khô.",
+          "no": false
+        },
+        {
+          "text": "Không vớt củi, gỗ trôi khi nước lũ đang lên.",
+          "no": true
+        }
+      ]
+    },
+    {
+      "icon": "🏃",
+      "title": "Có lệnh sơ tán",
+      "items": [
+        {
+          "text": "Đi ngay theo hướng dẫn của cán bộ thôn, xã – không chờ nước vào nhà.",
+          "no": false
+        },
+        {
+          "text": "Mang theo túi đồ khẩn cấp, giấy tờ, thuốc đang dùng.",
+          "no": false
+        },
+        {
+          "text": "Tắt bếp, ngắt điện, khóa cửa trước khi đi.",
+          "no": false
+        },
+        {
+          "text": "Báo cho trưởng thôn biết gia đình đã sơ tán đến đâu.",
+          "no": false
+        },
+        {
+          "text": "Không quay lại nhà khi chưa có thông báo an toàn.",
+          "no": true
+        }
+      ]
+    },
+    {
+      "icon": "🎒",
+      "title": "Chuẩn bị trước mùa lũ – túi đồ khẩn cấp",
+      "items": [
+        {
+          "text": "Nước uống, lương khô, mì gói đủ 2–3 ngày.",
+          "no": false
+        },
+        {
+          "text": "Đèn pin, pin dự phòng, sạc dự phòng, áo mưa, áo phao.",
+          "no": false
+        },
+        {
+          "text": "Thuốc thông dụng và thuốc đang dùng hằng ngày.",
+          "no": false
+        },
+        {
+          "text": "Giấy tờ quan trọng bỏ trong túi nilon kín.",
+          "no": false
+        },
+        {
+          "text": "Lưu sẵn số khẩn cấp (mục Liên hệ) và lưu trang này ra màn hình điện thoại.",
+          "no": false
+        }
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "cls": "lv1",
+      "label": "Báo động I",
+      "html": "Lũ bắt đầu có thể gây nguy hiểm. Nước tràn bãi bồi, ngầm, tràn thấp. <b>Không xuống sông, không qua ngầm.</b>"
+    },
+    {
+      "cls": "lv2",
+      "label": "Báo động II",
+      "html": "Lũ nguy hiểm. Ngập vùng trũng, đường giao thông. <b>Kê cao tài sản, chuẩn bị sơ tán.</b>"
+    },
+    {
+      "cls": "lv3",
+      "label": "Báo động III",
+      "html": "Lũ rất nguy hiểm, ngập diện rộng. <b>Sơ tán theo lệnh chính quyền, tuyệt đối không ra sông.</b>"
+    }
+  ],
+  "faqCats": {
+    "xa": "Xả lũ",
+    "so": "Số liệu",
+    "kho": "Mùa khô",
+    "dan": "Cần làm gì"
+  },
+  "faq": [
+    {
+      "cat": "xa",
+      "q": "Thủy điện có gây ra lũ không?",
+      "a": "<p>Lũ do mưa lớn trên toàn lưu vực sinh ra. Hồ A Vương chỉ đón nước của phần thượng nguồn sông A Vương; nước từ các sông, suối khác và mưa tại chỗ vẫn đổ thẳng về hạ du mà không qua hồ.</p>\n<p>Khi còn dung tích trống, hồ giữ lại một phần nước lũ, làm đỉnh lũ hạ du thấp hơn và đến chậm hơn. Khi hồ đã đầy theo quy định, hồ phải xả để bảo đảm an toàn đập. Nguyên tắc của quy trình vận hành liên hồ chứa là không làm tăng lũ hạ du: lượng xả không vượt lượng nước đang chảy vào hồ, trừ trường hợp đặc biệt do cấp có thẩm quyền quyết định.</p>"
+    },
+    {
+      "cat": "xa",
+      "q": "Vì sao trời đang mưa mà hồ vẫn xả nước?",
+      "a": "<p>Khi mưa lớn, nước chảy vào hồ tăng rất nhanh. Nếu mực nước hồ đã ở mức quy định, hồ phải xả bớt để giữ an toàn cho đập và để còn chỗ đón các đợt lũ tiếp theo. Việc xả được tính theo lượng nước về, tuân thủ quy trình do Thủ tướng Chính phủ ban hành và có thông báo trước cho chính quyền địa phương.</p>"
+    },
+    {
+      "cat": "xa",
+      "q": "Có dự báo mưa, sao không xả thật nhiều từ sớm?",
+      "a": "<p>Quy trình cho phép và yêu cầu hạ mực nước hồ để đón lũ khi có dự báo, nhưng theo mức và thời điểm quy định. Không xả quá nhiều từ sớm vì:</p>\n<p>• Dự báo mưa luôn có sai số. Nếu xả cạn mà không mưa, hạ du sẽ thiếu nước tưới, nước sinh hoạt trong mùa khô.<br/>• Xả lớn khi hạ du đang mưa sẽ làm nước sông lên sớm, gây nguy hiểm cho người đang ở ven sông.</p>"
+    },
+    {
+      "cat": "xa",
+      "q": "Vì sao có lúc hồ xả vào ban đêm?",
+      "a": "<p>Lũ không chọn giờ. Khi nước về hồ lớn vào ban đêm, hồ vẫn phải vận hành theo quy trình để bảo đảm an toàn. Trước khi xả, nhà máy thông báo cho cơ quan phòng, chống thiên tai và chính quyền các xã vùng hạ du để kịp thông tin tới người dân.</p>"
+    },
+    {
+      "cat": "xa",
+      "q": "Nhà máy có xả nước \"lén\", không báo trước không?",
+      "a": "<p>Không. Mọi lần mở cửa xả qua đập tràn đều phải thông báo trước bằng văn bản cho cơ quan phòng chống thiên tai và chính quyền địa phương theo quy định. Thông báo cũng được đăng lên trang này (ô thông báo màu ở đầu mục “Tình hình sông hôm nay”).</p>\n<p><span class=\"todo-note\">Cần bổ sung: cách thông báo cụ thể của A Vương (văn bản, còi, loa, tin nhắn…) và thời gian báo trước.</span></p>"
+    },
+    {
+      "cat": "xa",
+      "q": "Hồ xả lũ thì hạ du chắc chắn bị ngập?",
+      "a": "<p>Không nhất thiết. Mực nước hạ du phụ thuộc tổng lượng nước từ nhiều nguồn: mưa tại chỗ, các sông nhánh, nhiều hồ thủy điện khác và cả thủy triều ở vùng cửa sông. Hãy theo dõi mực nước tại trạm Hội Khách, Ái Nghĩa trên trang này để biết nước đang lên hay xuống.</p>"
+    },
+    {
+      "cat": "xa",
+      "q": "“Xả 500 m³/s” nghĩa là gì?",
+      "a": "<p>Là mỗi giây có 500 mét khối (500 tấn) nước chảy qua cửa xả. Con số càng lớn, nước về hạ du càng nhiều. Trên trang này, “Tổng xả về hạ du” là nước chạy máy phát điện cộng với nước xả qua đập tràn.</p>"
+    },
+    {
+      "cat": "so",
+      "q": "Số liệu trên trang lấy ở đâu, bao lâu cập nhật một lần?",
+      "a": "<p>Mực nước trạm Hội Khách, Ái Nghĩa và số liệu các hồ lấy từ hệ thống thông tin của Ban Chỉ huy phòng, chống thiên tai thành phố Đà Nẵng (pctt.danang.gov.vn). Trang tự cập nhật khoảng 2 phút một lần. Các trạm thường gửi số liệu theo giờ.</p>"
+    },
+    {
+      "cat": "so",
+      "q": "Dự báo “4 giờ tới” là gì, có tin được không?",
+      "a": "<p>Đây là dự báo do mô hình máy học của Công ty tính từ số liệu mưa, lưu lượng các hồ và mực nước hiện tại. Dự báo giúp hình dung xu hướng nước lên hay xuống, <b>chỉ để tham khảo</b>. Bản tin lũ và mức báo động chính thức do cơ quan khí tượng thủy văn công bố.</p>"
+    },
+    {
+      "cat": "so",
+      "q": "Vì sao có lúc trang ghi “số liệu chậm” hoặc “chưa có số liệu”?",
+      "a": "<p>Khi trạm đo hoặc đường truyền gặp sự cố (thường do mưa bão, mất điện), số liệu không về kịp. Trang sẽ ghi rõ thời điểm đo gần nhất để bạn không nhầm số cũ là số mới. Khi đó hãy theo dõi loa, thông báo của xã.</p>"
+    },
+    {
+      "cat": "kho",
+      "q": "Mùa khô, hồ có giữ hết nước để phát điện không?",
+      "a": "<p>Không. Trong mùa cạn, hồ phải vận hành theo quy trình để bảo đảm dòng chảy tối thiểu và cấp nước cho sinh hoạt, sản xuất nông nghiệp, chống hạn và đẩy mặn vùng hạ du, theo các mức mực nước và lưu lượng quy định cho từng thời kỳ.</p>"
+    },
+    {
+      "cat": "kho",
+      "q": "Phát điện có làm mất nước của sông không?",
+      "a": "<p>Không. Nước chỉ chảy qua tua bin để quay máy phát rồi được trả lại sông. Lượng nước về hạ du gần như không bị tiêu hao; chỉ thay đổi thời điểm nước chảy về.</p>"
+    },
+    {
+      "cat": "dan",
+      "q": "Khi nghe thông báo xả lũ, tôi cần làm gì?",
+      "a": "<p>Lên bờ ngay nếu đang ở dưới sông; báo cho người thân đang ở ven sông; đưa thuyền, máy bơm, gia súc lên cao; theo dõi trang này và loa xã. Xem thêm mục <a href=\"#tinh-huong\" data-go=\"tinh-huong\">Khi có lũ, làm gì?</a></p>"
+    },
+    {
+      "cat": "dan",
+      "q": "Hồ đang xả, đi đánh cá, vớt củi được không?",
+      "a": "<p><b>Tuyệt đối không.</b> Khi hồ xả, dòng chảy mạnh và mực nước có thể dâng nhanh trong thời gian ngắn, kể cả ở đoạn sông cách xa hồ. Nhiều vụ tai nạn đáng tiếc đã xảy ra vì chủ quan.</p>"
+    },
+    {
+      "cat": "dan",
+      "q": "Làm sao nhận thông báo nhanh nhất?",
+      "a": "<p>• Lưu trang này ra màn hình chính điện thoại (mục <a href=\"#chia-se\" data-go=\"chia-se\">Lưu &amp; chia sẻ</a>).<br/>• Tham gia nhóm Zalo của thôn, xã; cán bộ thôn có thể chia sẻ thông báo từ trang này bằng một nút bấm.<br/>• Theo dõi loa phát thanh của xã.</p>"
+    },
+    {
+      "cat": "dan",
+      "q": "Làm sao biết nhà tôi có bị ngập không?",
+      "a": "<p>Mỗi nhà ngập ở một mức khác nhau tùy độ cao nền. Hãy nhớ lại các trận lũ trước (ví dụ lũ cuối tháng 10/2025) nước vào nhà khi trạm gần nhà ở mức nào, rồi ghi vào công cụ <a href=\"#nha-toi\" data-go=\"nha-toi\">Nhà tôi ngập ở mức nào?</a>. Trang sẽ báo còn cách bao nhiêu mét.</p>"
+    }
+  ],
+  "contacts": [
+    {
+      "icon": "🏭",
+      "name": "Trực ca Nhà máy Thủy điện A Vương",
+      "note": "Thông tin vận hành, xả lũ (24/24)",
+      "tel": "",
+      "urgent": false
+    },
+    {
+      "icon": "🛡️",
+      "name": "Ban Chỉ huy PCTT & TKCN thành phố Đà Nẵng",
+      "note": "Thường trực phòng chống thiên tai",
+      "tel": "",
+      "urgent": false
+    },
+    {
+      "icon": "🏛️",
+      "name": "UBND / Ban Chỉ huy PCTT xã vùng hạ du",
+      "note": "Sơ tán, hỗ trợ tại chỗ",
+      "tel": "",
+      "urgent": false
+    },
+    {
+      "icon": "🆘",
+      "name": "Tìm kiếm cứu nạn",
+      "note": "Gọi khi có người gặp nạn",
+      "tel": "112",
+      "urgent": true
+    },
+    {
+      "icon": "🚑",
+      "name": "Cấp cứu y tế",
+      "note": "Người bị thương, đuối nước",
+      "tel": "115",
+      "urgent": true
+    },
+    {
+      "icon": "🚒",
+      "name": "Cứu hỏa – cứu nạn cứu hộ",
+      "note": "Cháy nổ, cứu hộ",
+      "tel": "114",
+      "urgent": true
+    }
+  ]
+}
