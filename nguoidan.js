@@ -1,6 +1,6 @@
 /*!
  * nguoidan.js — Tab "An toàn hạ du" · AVC Hydro Monitor
- * Phiên bản 1.2.0 · 12/2026 · Công ty CP Thủy điện A Vương
+ * Phiên bản 1.3.0 · 12/2026 · Công ty CP Thủy điện A Vương
  *
  * Cách dùng:
  *  1) Trên trang chính (index.html): thêm trước </body>
@@ -19,7 +19,7 @@
 
   /* ===================== 1. CẤU HÌNH ===================== */
   var DEFAULTS = {
-    version: '1.2.0',
+    version: '1.3.0',
     logoUrl: 'logo-avc.png',
     supabaseUrl: 'https://ycthhachfxczwkburnfa.supabase.co',
     supabaseKey: 'sb_publishable_Q0KbTLPBE4owO72Mz-GN6A_khF9z_Ss',
@@ -262,7 +262,7 @@
     'font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--nd-text);line-height:1.5;font-size:16px}',
     '.nd-root[data-theme=dark]{--nd-bg:transparent;--nd-card:linear-gradient(155deg,#123751,#0b253c);--nd-soft:#0e2f48;--nd-text:#effaff;--nd-muted:#a9c8dc;--nd-edge:#2e5570;--nd-accent:#75c6ff}',
     '.nd-root *{box-sizing:border-box}',
-    '.nd-wrap{display:grid;gap:14px;max-width:1180px;margin:0 auto}',
+    '.nd-wrap{display:grid;gap:14px;margin:0 auto}',
     '.nd-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--nd-edge);border-radius:18px;background:var(--nd-soft)}',
     '.nd-top-l{display:flex;align-items:center;gap:12px;min-width:0}',
     '.nd-logo{display:block;height:46px;width:auto;padding:5px 10px;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.18)}',

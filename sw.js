@@ -5,7 +5,7 @@
  *   (nguoidan.js tự giữ bản số liệu gần nhất trong máy).
  * Khi sửa file này, tăng VERSION để điện thoại người dân nhận bản mới.
  */
-const VERSION = 'avc-nd-v1.3.0';
+const VERSION = 'avc-nd-v1.4.0';
 const SHELL = ['./nguoidan.html', './nguoidan.js', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './qr-nguoidan.png', './logo-avc.png'];
 
 self.addEventListener('install', (e) => {
