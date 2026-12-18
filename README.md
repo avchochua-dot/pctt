@@ -1,0 +1,89 @@
+# Nâng cấp truyền thông cộng đồng — pctt.avuonghydro.com
+
+Gói v1.0 · 18/12/2026 · Thủy điện A Vương
+
+Mục tiêu: giữ nguyên trang số liệu chuyên sâu (AVC Hydro Monitor V9.10). Bổ sung thêm một **lớp dành cho người dân**: dễ hiểu, xem tốt trên điện thoại, chia sẻ được qua Zalo, có hướng dẫn an toàn. Cách làm học theo trang cộng đồng của Thủy điện Bản Vẽ, nhưng có thêm số liệu thời gian thực.
+
+**Không sửa mã gốc 258 KB của `index.html`.** Chỉ thêm 2 khối nhỏ (xem Bước 2).
+
+---
+
+## 1. Danh sách file
+
+| File | Công dụng |
+|---|---|
+| `nguoidan.js` | Module chính. Tự chèn tab **🏠 Người dân** vào đầu thanh tab của trang hiện có, đồng thời vẽ khối "Tình hình sông hôm nay" trên `nguoidan.html`. |
+| `nguoidan.html` | Trang người dân: tình hình sông, 5 điều cần nhớ, xử lý 6 tình huống, mốc báo động, công cụ "Nhà tôi ngập ở mức nào?", hỏi – đáp 16 câu (có ô tìm kiếm), danh bạ khẩn cấp, mã QR, nút cài ứng dụng. |
+| `thongbao.json` | Thông báo vận hành dạng file tĩnh (cách A, đơn giản nhất). |
+| `thongbao-google-sheet/Code.gs` | Thông báo vận hành từ Google Sheet (cách B, nên dùng mùa lũ). |
+| `manifest.json`, `sw.js`, `icons/` | PWA: cài ra màn hình chính, mở được khi mạng yếu. |
+| `og-image.jpg` | Ảnh xem trước khi gửi link qua Zalo, Facebook. |
+| `qr-nguoidan.png`, `poster.html` | Mã QR và tờ rơi A4 để in, dán ở nhà văn hóa thôn, đầu cầu, ngầm tràn. |
+| `them-vao-index.html` | 2 khối mã cần thêm vào `index.html`. |
+
+## 2. Triển khai (khoảng 15 phút)
+
+> **Đã thực hiện ngày 18/12/2026 (V9.11):** các file đã có trong repo, `index.html` đã được sửa sẵn Phần 1 và Phần 2. Chỉ còn commit và push.
+
+1. **Upload các file** lên thư mục gốc của repo GitHub Pages đang chạy `pctt.avuonghydro.com`, cùng cấp với `index.html`. Giữ nguyên thư mục `icons/`.
+2. **Sửa `index.html`** theo `them-vao-index.html`:
+   - *Phần 1:* thay dòng `<title>…</title>` bằng khối title, meta mô tả, Open Graph và manifest.
+   - *Phần 2:* dán ngay trước `</body>` cuối cùng.
+3. Commit, đợi GitHub Pages build xong (1–2 phút). Sau đó kiểm tra:
+   - `https://pctt.avuonghydro.com/` → có tab **🏠 Người dân** đứng đầu. Trên điện thoại, trang tự mở tab này.
+   - `https://pctt.avuonghydro.com/#nguoidan` → mở thẳng tab Người dân. Dùng link này khi gửi cho người dân.
+   - `https://pctt.avuonghydro.com/nguoidan.html` → trang hướng dẫn đầy đủ.
+   - Dán link vào Zalo để xem có hiện ảnh `og-image.jpg` không. Zalo lưu bộ nhớ đệm, nếu chưa hiện thì thêm `?v=2` vào cuối link.
+4. Muốn mở tab "Tổng quan" như cũ trên điện thoại: đặt `openOnMobile: false` trong `ND_CONFIG`.
+
+## 3. Đăng thông báo vận hành (xả lũ)
+
+**Cách A — file `thongbao.json`** (không cần cài gì):
+sửa file trên GitHub (nút ✏️), đổi `"active": true`, ghi `message`, `noticeTime`, `ref`, rồi Commit.
+GitHub Pages lưu bộ nhớ đệm tối đa khoảng 10 phút, nên thông báo có thể hiện chậm.
+
+**Cách B — Google Sheet** (khuyến nghị cho mùa lũ, hiện sau khoảng 1 phút):
+1. Làm theo hướng dẫn ở đầu file `thongbao-google-sheet/Code.gs`: tạo Sheet, dán mã, chạy `caiDat()`, triển khai Ứng dụng web.
+2. Trong `index.html` (Phần 2) và `nguoidan.html` (thêm `window.ND_CONFIG = { noticeUrl: '…/exec' }` trước dòng nạp `nguoidan.js`), thay `noticeUrl` bằng URL `…/exec`.
+3. Người trực chỉ cần thêm dòng mới ở dòng 2 của Sheet, rồi đánh dấu ô "Hiển thị".
+
+Trang tự hỏi thông báo mỗi 60 giây. Có thông báo mới thì tab Người dân hiện **chấm đỏ**. Nút **Chia sẻ** gửi nội dung thông báo kèm link sang Zalo bằng một chạm.
+
+> ⚠ Nên ban hành quy định nội bộ: ai soạn, ai duyệt, nội dung phải khớp văn bản gửi cơ quan PCTT.
+
+## 4. Những phần cần anh bổ sung (đang để trống)
+
+- [ ] **Danh bạ khẩn cấp** trong `nguoidan.html`: khối `window.ND_CONTACTS` (số trực ca nhà máy, BCH PCTT thành phố, UBND/BCH xã hạ du). Số nào để trống sẽ hiện "Đang cập nhật". Nhớ điền cả trên `poster.html`.
+- [ ] **Câu hỏi "Nhà máy có xả lén không?"**: ghi rõ cách A Vương thông báo (văn bản, còi, loa, tin nhắn…) và thời gian báo trước. Chỗ này đang đánh dấu vàng.
+- [ ] **Rà soát hỏi – đáp** về chuyên môn, đặc biệt câu nguyên tắc "không làm tăng lũ hạ du". Nếu muốn, điền số hiệu quyết định của quy trình liên hồ hiện hành.
+- [ ] Logo chính thức của Công ty, nếu muốn thay biểu tượng giọt nước trong `icons/` và `og-image.jpg`.
+- [ ] Ảnh và video thực tế (đập tràn, hạ du, tập huấn) cho giai đoạn sau.
+- [ ] Nếu vùng hạ du có đồng bào Cơ Tu: bản dịch hoặc ghi âm "5 điều cần nhớ".
+
+## 5. Việc nên làm thêm trong `index.html` (không bắt buộc)
+
+- Tên trang ghi "AI +4h", nhưng chú thích biểu đồ ghi "Dự báo +4h (mô hình cũ)". Nên thống nhất cách gọi.
+- **Dự báo RF V2 đang trễ:** lúc kiểm tra (09:45 ngày 18/12), bản dự báo mới nhất trong Supabase phát hành lúc 00:00 (17:00 UTC), tức đã gần 10 giờ. Tab Người dân tự ẩn dự báo cũ hơn 3 giờ, nên hiện không hiển thị dòng "Tham khảo". Nên kiểm tra workflow `rf-downstream-v2-shadow`.
+- **Số liệu hồ A Vương** trên API PCTT bị trống lúc 08:00–09:00. Tab Người dân tự lấy giá trị gần nhất (07:00) và ghi rõ giờ.
+
+## 6. Thông số chỉnh được (`window.ND_CONFIG`)
+
+| Khóa | Mặc định | Ý nghĩa |
+|---|---|---|
+| `noticeUrl` | `thongbao.json` | Nguồn thông báo (file hoặc URL Apps Script). Để `''` thì tắt. |
+| `openOnMobile` | `true` | Điện thoại mở trang sẽ vào tab Người dân. |
+| `refreshMs` | `120000` | Chu kỳ làm mới số liệu (ms). |
+| `staleMs` | 3 giờ | Số đo cũ hơn mức này bị ghi "số liệu chậm". |
+| `watchMarginM` | `0.5` | Cách BĐ I dưới 0,5 m thì chuyển sang "Cần theo dõi". |
+| `rfMaxAgeMs`, `rfMaxHorizon` | 3 giờ, 4 | Chỉ hiện dự báo còn mới, tối đa +4 giờ. |
+| `bigSpillM3s` | `50` | Xả tràn từ mức này trở lên thì tô cảnh báo. |
+| `stations` | Hội Khách, Ái Nghĩa | Mốc BĐ I–III và đỉnh lũ 2025, lấy từ cấu hình hiện tại của trang. |
+
+Mỗi lần sửa `nguoidan.js`: tăng `?v=` ở thẻ script. Nếu sửa `sw.js` thì tăng `VERSION` để điện thoại người dân nhận bản mới.
+
+## 7. Nguồn dữ liệu (chỉ đọc, giống trang chính)
+
+- Trạm hạ du: Supabase `downstream_manual_observations` (khóa publishable).
+- Dự báo: Supabase `rf_downstream_shadow_forecasts`, model `RF_DOWNSTREAM_V2_SEQ6_20261020_R1`.
+- 4 hồ: `av-monitor-reservoir.vercel.app/api/qt1865-compliance?mode=pctt-hydro`.
+- Số liệu gần nhất được lưu trong máy người xem, nên khi mất mạng trang vẫn hiện số cũ, kèm dòng ghi rõ là số lưu lần trước.

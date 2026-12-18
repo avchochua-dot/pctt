@@ -1,0 +1,20 @@
+{
+  "name": "Lũ sông Vu Gia – Thủy điện A Vương",
+  "short_name": "Lũ Vu Gia",
+  "description": "Mực nước sông Vu Gia, thông báo xả lũ các hồ thủy điện và hướng dẫn an toàn cho người dân vùng hạ du.",
+  "lang": "vi",
+  "start_url": "./nguoidan.html?src=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7fafc",
+  "theme_color": "#0b5fa5",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Số liệu chuyên sâu", "url": "./", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Số điện thoại khẩn cấp", "url": "./nguoidan.html#lien-he", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

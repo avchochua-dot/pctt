@@ -1,0 +1,11 @@
+{
+  "active": false,
+  "type": "start",
+  "title": "",
+  "message": "Hồ thủy điện A Vương thông báo: bắt đầu xả nước qua đập tràn từ 14 giờ 00 ngày 18/12/2026, lưu lượng xả dự kiến từ 200 đến 500 m³/s. Đề nghị người dân vùng hạ du không xuống sông, không đánh bắt cá, chủ động phòng tránh.",
+  "noticeTime": "2026-12-18T13:00:00+07:00",
+  "ref": "…/TB-AVC",
+  "expiresAt": "",
+  "issuer": "Công ty CP Thủy điện A Vương",
+  "_huong_dan": "active=true để hiện. type: start (bắt đầu xả) | change (thay đổi lưu lượng) | end (kết thúc xả) | other (thông tin khác). noticeTime theo dạng 2026-12-18T13:00:00+07:00. expiresAt (không bắt buộc): quá giờ này tự ẩn."
+}

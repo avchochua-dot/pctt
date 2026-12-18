@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tờ rơi QR – Thông tin lũ sông Vu Gia | Thủy điện A Vương</title>
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#e8eef3;font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:#0f2133}
+.bar{max-width:210mm;margin:14px auto;display:flex;gap:10px;justify-content:flex-end}
+.bar button{min-height:42px;padding:8px 16px;border-radius:10px;border:0;background:#0b5fa5;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.page{width:210mm;height:297mm;margin:0 auto 20px;background:#fff;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.15)}
+.top{background:linear-gradient(135deg,#0b5fa5,#072c4f);color:#fff;padding:14mm 14mm 10mm}
+.k{font-weight:900;letter-spacing:.14em;font-size:11pt;color:#ffd666}
+h1{font-size:30pt;line-height:1.1;margin:3mm 0 2mm;letter-spacing:-.02em}
+.top p{margin:0;font-size:13pt;opacity:.95}
+.mid{display:grid;grid-template-columns:78mm 1fr;gap:9mm;padding:10mm 14mm 4mm;align-items:center}
+.qr{width:78mm;height:78mm;border:3px solid #0b5fa5;border-radius:6mm;padding:3mm}
+.qr img{width:100%;height:100%;image-rendering:pixelated}
+.scan{font-size:17pt;font-weight:900;line-height:1.25;margin:0 0 3mm}
+.url{font-size:13pt;font-weight:800;color:#0b5fa5;word-break:break-all}
+.feat{margin:4mm 0 0;padding:0;list-style:none;font-size:12.5pt}
+.feat li{margin:1.8mm 0}
+.rem{margin:4mm 14mm 0;border:2.5px solid #f2b705;border-radius:5mm;padding:5mm 7mm;background:#fffbea}
+.rem h2{margin:0 0 2mm;font-size:16pt}
+.rem ol{margin:0;padding-left:7mm;font-size:13.5pt;font-weight:700;line-height:1.5}
+.lv{display:flex;gap:3mm;margin:5mm 14mm 0}
+.lv div{flex:1;border-radius:4mm;padding:3mm 4mm;font-size:10.5pt;line-height:1.35}
+.lv b{display:block;font-size:12.5pt}
+.ct{margin:5mm 14mm 0;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.ct div{border:1.5px solid #d6e2ec;border-radius:4mm;padding:3mm 4mm;font-size:10pt;line-height:1.3}
+.ct b{display:block;font-size:17pt;color:#c81e1e}
+.ct .blank{color:#4f6578;font-size:12pt;letter-spacing:.06em}
+.foot{margin-top:auto;padding:5mm 14mm 8mm;font-size:9.5pt;color:#4f6578;display:flex;justify-content:space-between;gap:6mm;border-top:1px solid #d6e2ec}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="bar"><button onclick="window.print()">🖨️ In / Lưu PDF (A4)</button></div>
+<div class="page">
+  <div class="top">
+    <div class="k">THỦY ĐIỆN A VƯƠNG · VÌ AN TOÀN VÙNG HẠ DU</div>
+    <h1>Xem mực nước sông Vu Gia<br>ngay trên điện thoại</h1>
+    <p>Mực nước Hội Khách, Ái Nghĩa · Thông báo xả lũ · Hướng dẫn an toàn khi có lũ</p>
+  </div>
+  <div class="mid">
+    <div class="qr"><img src="qr-nguoidan.png" alt="Mã QR"></div>
+    <div>
+      <p class="scan">Mở camera hoặc Zalo,<br>quét mã QR bên cạnh</p>
+      <div class="url">pctt.avuonghydro.com/nguoidan.html</div>
+      <ul class="feat">
+        <li>🟢 Biết ngay sông đang <b>bình thường</b> hay <b>báo động</b></li>
+        <li>📢 Nhận <b>thông báo xả lũ</b> của hồ A Vương</li>
+        <li>🏠 Ghi nhớ <b>mức nước làm ngập nhà mình</b></li>
+        <li>☎️ Gọi <b>số khẩn cấp</b> chỉ với một chạm</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rem">
+    <h2>5 điều cần nhớ mùa mưa lũ</h2>
+    <ol>
+      <li>Chỉ tin thông tin chính thống của chính quyền và trang này.</li>
+      <li>Không xuống sông, không đánh bắt cá, vớt củi khi có thông báo xả lũ.</li>
+      <li>Không qua ngầm, tràn khi nước chảy mạnh.</li>
+      <li>Kê cao tài sản, đưa người già, trẻ nhỏ lên chỗ cao trước khi nước lên.</li>
+      <li>Chấp hành ngay lệnh sơ tán của chính quyền địa phương.</li>
+    </ol>
+  </div>
+  <div class="lv">
+    <div style="background:#eab308;color:#1f1600"><b>Báo động I</b>Không xuống sông, không qua ngầm.</div>
+    <div style="background:#ea580c;color:#fff"><b>Báo động II</b>Kê cao tài sản, chuẩn bị sơ tán.</div>
+    <div style="background:#dc2626;color:#fff"><b>Báo động III</b>Sơ tán theo lệnh, tuyệt đối không ra sông.</div>
+  </div>
+  <div class="ct">
+    <div>Nhà máy Thủy điện A Vương (trực ca)<b class="blank">…………………</b></div>
+    <div>Ban Chỉ huy PCTT xã<b class="blank">…………………</b></div>
+    <div>Tìm kiếm cứu nạn<b>112</b></div>
+  </div>
+  <div class="foot"><span>Công ty Cổ phần Thủy điện A Vương</span><span>Số liệu tham khảo – chấp hành hướng dẫn của chính quyền địa phương</span></div>
+</div>
+</body>
+</html>

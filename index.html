@@ -1,11 +1,29 @@
-<!-- AVC V9.9: Forecast RF V2 from Supabase; legacy AI from original API using Supabase coefficients. -->
+<!-- AVC V9.11 (18/12/2026): thêm tab Người dân, PWA, Open Graph. V9.9: Forecast RF V2 from Supabase; legacy AI from original API using Supabase coefficients. -->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="theme-color" content="#071b2d" />
-<title>AVC HYDRO MONITOR V9.10 | Dashboard dự báo RF V2 & AI +4h gọn</title>
+<!-- V9.11: SEO/Open Graph/PWA + lớp Người dân (nguoidan.js) -->
+<title>Mực nước sông Vu Gia – Thu Bồn trực tuyến | AVC Hydro Monitor – Thủy điện A Vương</title>
+<meta name="description" content="Theo dõi trực tuyến mực nước trạm Hội Khách, Ái Nghĩa, số liệu 4 hồ thủy điện liên hồ Vu Gia – Thu Bồn (A Vương, Đăk Mi 4, Sông Bung 4, Sông Tranh 2), dự báo 4 giờ tới và hướng dẫn an toàn cho người dân hạ du.">
+<meta name="author" content="Công ty Cổ phần Thủy điện A Vương">
+<link rel="canonical" href="https://pctt.avuonghydro.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thủy điện A Vương · Thông tin phòng chống lũ">
+<meta property="og:title" content="Mực nước sông Vu Gia hôm nay – AVC Hydro Monitor">
+<meta property="og:description" content="Mực nước Hội Khách, Ái Nghĩa, tình hình xả nước các hồ và hướng dẫn an toàn khi có lũ. Cập nhật liên tục.">
+<meta property="og:url" content="https://pctt.avuonghydro.com/">
+<meta property="og:image" content="https://pctt.avuonghydro.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lũ Vu Gia">
 <style>
 :root{
   color-scheme:dark;
@@ -2471,6 +2489,21 @@ countOnce().then(n=>{target.textContent=Number.isFinite(n)?fmt(n):'—';}).catch
  document.getElementById('vgtbVisitCounter')?.setAttribute('data-error','true');
 });
 })();
+</script>
+<!-- V9.11: lớp thông tin cho người dân -->
+<script>
+  /* Cấu hình lớp "Người dân". Muốn dùng Google Sheet cho thông báo thì thay
+     noticeUrl bằng URL Apps Script (…/exec). Xem README.md. */
+  window.ND_CONFIG = {
+    noticeUrl: 'thongbao.json',
+    openOnMobile: true
+  };
+</script>
+<script src="nguoidan.js?v=1.0.0" defer></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
 </script>
 </body>
 </html>
