@@ -1,5 +1,5 @@
 {
-  "_huong_dan": "Điền src (ví dụ video/V1.mp4) HOẶC youtube (mã video, ví dụ dQw4w9WgXcQ, hoặc cả đường link). poster: ảnh bìa (ví dụ video/V1.jpg), để trống cũng được. Video nào chưa có src/youtube sẽ tự ẩn. featured: true để video đó hiện to ở đầu mục. sizeMB: dung lượng hiển thị ở nút Tải về.",
+  "_huong_dan": "Điền src (ví dụ video/V1.mp4) HOẶC youtube (mã video, ví dụ dQw4w9WgXcQ, hoặc cả đường link). poster: ảnh bìa (ví dụ video/V1.jpg), để trống cũng được. Video nào chưa có src/youtube sẽ tự ẩn. featured: true để video đó hiện to ở đầu mục. sizeMB: dung lượng hiển thị ở nút Tải về. group: tên nhóm hiển thị trong tab Video hướng dẫn của trang chính (để trống = nhóm An toàn hạ du). Video chưa có src/youtube: trang nguoidan.html ẩn, tab Video hướng dẫn hiện dạng 'Sắp có'.",
   "videos": [
     {
       "id": "V1",
@@ -66,6 +66,18 @@
       "poster": "video/V6.jpg",
       "sizeMB": 11.5,
       "featured": false
+    },
+    {
+      "id": "V7",
+      "title": "Hướng dẫn xem trang Tổng quan – Trực quan liên hồ Vu Gia – Thu Bồn",
+      "desc": "Đọc thẻ tổng hợp, mặt cắt hồ chứa (MNDBT, đón lũ, ngưỡng tràn, MNC), Q về – Q xả, dung tích, trạm Hội Khách, Ái Nghĩa và mốc báo động.",
+      "duration": "",
+      "src": "",
+      "youtube": "",
+      "poster": "",
+      "sizeMB": 0,
+      "featured": false,
+      "group": "Hướng dẫn sử dụng trang số liệu"
     }
   ]
 }

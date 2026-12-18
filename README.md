@@ -1,6 +1,8 @@
 # Nâng cấp truyền thông cộng đồng — pctt.avuonghydro.com
 
-Gói v1.5 · 18/12/2026
+Gói v1.6 · 18/12/2026
+
+**v1.6 (V9.14):** thêm tab **Video hướng dẫn** ngay sau tab An toàn hạ du (file `video-tab.js`, link `#video`, từng video `#video-V1`…). Video chưa có `src`/`youtube` hiện ô “Sắp có” (V7 – hướng dẫn trang Tổng quan đang thực hiện). Trường mới `group` trong `videos.json` để xếp nhóm. Icon tab An toàn hạ du và Video hướng dẫn đổi sang biểu tượng đơn sắc cho đồng bộ với các tab khác. Sửa tiêu đề, mô tả và ảnh chia sẻ của trang chính (`og-tongquan.jpg`); Zalo lưu bộ nhớ đệm bản xem trước cũ, khi gửi lần đầu nên dùng link `https://pctt.avuonghydro.com/?v=3`.
 
 **v1.5:** đã đưa 6 video V1–V6 vào thư mục `video/` (MP4 + ảnh bìa JPG). Mục 🎬 Video: video nổi bật (`featured`) hiện to, các video khác xếp lưới; xem ngay trên trang, tự gợi ý “Xem tiếp”, nút Chia sẻ và Tải về. Tab An toàn hạ du có thêm nút 🎬 Video hướng dẫn. Đổi video nổi bật: sửa `featured` trong `videos.json`. Nếu lượt xem tăng mạnh (GitHub Pages khuyến nghị dưới 100 GB/tháng), đưa video lên YouTube rồi điền `youtube` thay cho `src`.
 

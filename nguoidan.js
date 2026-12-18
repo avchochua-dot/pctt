@@ -1,6 +1,6 @@
 /*!
  * nguoidan.js — Tab "An toàn hạ du" · AVC Hydro Monitor
- * Phiên bản 1.4.0 · 12/2026 · Công ty CP Thủy điện A Vương
+ * Phiên bản 1.5.0 · 12/2026 · Công ty CP Thủy điện A Vương
  *
  * Cách dùng:
  *  1) Trên trang chính (index.html): thêm trước </body>
@@ -19,7 +19,7 @@
 
   /* ===================== 1. CẤU HÌNH ===================== */
   var DEFAULTS = {
-    version: '1.4.0',
+    version: '1.5.0',
     logoUrl: 'logo-avc.png',
     supabaseUrl: 'https://ycthhachfxczwkburnfa.supabase.co',
     supabaseKey: 'sb_publishable_Q0KbTLPBE4owO72Mz-GN6A_khF9z_Ss',
@@ -68,7 +68,8 @@
   }
 
   var CACHE_KEY = 'nd_cache_v1';
-  var TAB_LABEL = '🛟 An toàn hạ du';
+  // Biểu tượng phao cứu sinh đơn sắc (SVG) cho đồng bộ với ▦ ▤ ▥ ◈ ⌖ ☁ của các tab khác
+  var TAB_LABEL = '<svg class="nd-tab-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.6 3.6l2.6 2.6M12.4 3.6L9.8 6.2M3.6 12.4l2.6-2.6M12.4 12.4L9.8 9.8" stroke="currentColor" stroke-width="2.2"/></svg>An toàn hạ du';
   // #antoan là link chính; #nguoidan giữ lại để link cũ vẫn dùng được
   function isOurHash() { return location.hash === '#antoan' || location.hash === '#nguoidan'; }
   var SEEN_KEY = 'nd_seen_v1';
@@ -322,6 +323,7 @@
     /* tích hợp trang chính */
     '#view-nguoidan{margin-top:12px}',
     '.site-tab#tabNguoiDan{font-weight:900}',
+    '.nd-tab-ico{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.32em}',
     '.site-tab#tabNguoiDan[aria-selected=true]{box-shadow:inset 0 -3px 0 #ffd166}'
   ].join('\n');
 
@@ -446,7 +448,7 @@
       '<a class="nd-btn" href="' + g + '#tinh-huong"><span>🚨</span>Khi có lũ, làm gì?</a>' +
       '<a class="nd-btn" href="' + g + '#moc-bao-dong"><span>📏</span>Mốc báo động là gì?</a>' +
       '<a class="nd-btn" href="' + g + '#hoi-dap"><span>❓</span>Hỏi – đáp</a>' +
-      '<a class="nd-btn" href="' + g + '#video"><span>🎬</span>Video hướng dẫn</a>' +
+      '<a class="nd-btn" href="#video"><span>🎬</span>Video hướng dẫn</a>' +
       '<a class="nd-btn primary" href="' + g + '#lien-he"><span>☎️</span>Số điện thoại khẩn cấp</a></nav>';
   }
 
@@ -583,7 +585,7 @@
     btn.setAttribute('aria-selected', 'false');
     btn.tabIndex = -1;
     btn.dataset.view = 'nguoidan';
-    btn.textContent = TAB_LABEL;
+    btn.innerHTML = TAB_LABEL;
     tablist.appendChild(btn);
 
     var view = document.createElement('section');
