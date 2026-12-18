@@ -1,5 +1,5 @@
 {
-  "_huong_dan": "Điền src (ví dụ video/V1.mp4) HOẶC youtube (mã video, ví dụ dQw4w9WgXcQ, hoặc cả đường link). poster: ảnh bìa (ví dụ video/V1.jpg), để trống cũng được. Video nào chưa có src/youtube sẽ tự ẩn. featured: true để video đó hiện to ở đầu mục. sizeMB: dung lượng hiển thị ở nút Tải về. group: tên nhóm hiển thị trong tab Video hướng dẫn của trang chính (để trống = nhóm An toàn hạ du). Video chưa có src/youtube: trang nguoidan.html ẩn, tab Video hướng dẫn hiện dạng 'Sắp có'.",
+  "_huong_dan": "Điền src (ví dụ video/V1.mp4) HOẶC youtube (mã video, ví dụ dQw4w9WgXcQ, hoặc cả đường link). poster: ảnh bìa (ví dụ video/V1.jpg), để trống cũng được. Video nào chưa có src/youtube sẽ tự ẩn. featured: true để video đó hiện to ở đầu mục. sizeMB: dung lượng hiển thị ở nút Tải về. group: tên nhóm hiển thị trong tab Video hướng dẫn của trang chính (để trống = nhóm An toàn hạ du). Video chưa có src/youtube: trang nguoidan.html ẩn, tab Video hướng dẫn hiện dạng 'Sắp có'. antoan: false để video chỉ hiện ở tab Video hướng dẫn, không hiện trong mục Video của tab An toàn hạ du.",
   "videos": [
     {
       "id": "V1",
@@ -71,13 +71,25 @@
       "id": "V7",
       "title": "Hướng dẫn xem trang Tổng quan – Trực quan liên hồ Vu Gia – Thu Bồn",
       "desc": "Đọc thẻ tổng hợp, mặt cắt hồ chứa (MNDBT, đón lũ, ngưỡng tràn, MNC), Q về – Q xả, dung tích, trạm Hội Khách, Ái Nghĩa và mốc báo động.",
-      "duration": "",
-      "src": "",
+      "duration": "4:11",
+      "src": "video/V7.mp4",
       "youtube": "",
-      "poster": "",
-      "sizeMB": 0,
+      "poster": "video/V7.jpg",
+      "sizeMB": 13.7,
       "featured": false,
-      "group": "Hướng dẫn sử dụng trang số liệu"
+      "group": "Hướng dẫn sử dụng trang số liệu",
+      "antoan": false
+    },
+    {
+      "id": "V8",
+      "title": "Hướng dẫn dùng tab An toàn hạ du",
+      "desc": "Thanh chọn nhanh 8 mục: tình hình sông, 5 điều cần nhớ, video, khi có lũ làm gì, mốc báo động, hỏi – đáp, gọi khẩn cấp, lưu và chia sẻ qua Zalo.",
+      "duration": "4:10",
+      "src": "video/V8.mp4",
+      "youtube": "",
+      "poster": "video/V8.jpg",
+      "sizeMB": 13.2,
+      "featured": false
     }
   ]
 }

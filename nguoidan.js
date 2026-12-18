@@ -1,10 +1,10 @@
 /*!
  * nguoidan.js — Tab "An toàn hạ du" · AVC Hydro Monitor
- * Phiên bản 2.0.0 · 12/2026 · Công ty CP Thủy điện A Vương
+ * Phiên bản 2.1.1 · 12/2026 · Công ty CP Thủy điện A Vương
  *
  * Một thanh chọn nhanh ở đầu (Tình hình hôm nay · 5 điều cần nhớ · Video · Khi có lũ ·
- * Mốc báo động · Hỏi – đáp · Liên hệ khẩn cấp · Lưu & chia sẻ). Bấm mục nào, nội dung
- * hiện ngay bên dưới, không chuyển trang.
+ * Mốc báo động · Hỏi – đáp · Liên hệ khẩn cấp · Lưu & chia sẻ). Các mục xếp nối tiếp;
+ * bấm nút thì cuộn mượt tới mục, cuộn tay thì nút của mục đang xem tự sáng.
  *
  *  1) Trang chính (index.html): <script src="nguoidan.js?v=2.0.0" defer></script>
  *     → tự chèn tab "An toàn hạ du" cuối thanh tab. Link: #antoan, #antoan/hoi-dap,
@@ -22,7 +22,7 @@
 
   /* ===================== 1. CẤU HÌNH ===================== */
   var DEFAULTS = {
-    version: '2.0.0',
+    version: '2.1.1',
     contentUrl: 'antoan-noidung.json', // nội dung 5 điều, tình huống, hỏi–đáp, danh bạ
     videosUrl: 'videos.json',
     logoUrl: 'logo-avc.png',
@@ -336,8 +336,10 @@
     '.nd-sub button[aria-selected=true]{background:var(--nd-btn);border-color:var(--nd-btn);color:#fff;box-shadow:0 4px 12px rgba(11,95,165,.3)}',
     '.nd-sub button[hidden]{display:none}',
     '.nd-sub svg{width:17px;height:17px;flex:none}',
-    '.nd-panel{display:grid;gap:14px;animation:ndIn .2s ease}',
+    '.nd-panel{display:grid;gap:14px}',
     '.nd-panel[hidden]{display:none!important}',
+    '.nd-panel+.nd-panel{margin-top:18px;padding-top:26px;border-top:1px dashed var(--nd-edge)}',
+    '.nd-sub button[aria-current=true]{background:var(--nd-btn);border-color:var(--nd-btn);color:#fff;box-shadow:0 4px 12px rgba(11,95,165,.3)}',
     '@keyframes ndIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}',
     '.nd-ph h2{margin:0;font-size:clamp(20px,2.3vw,26px);letter-spacing:-.02em;line-height:1.2}',
     '.nd-ph p{margin:5px 0 0;color:var(--nd-muted);max-width:1000px}',
@@ -564,13 +566,13 @@
     root.innerHTML =
       '<div class="nd-app">' +
         '<div class="nd-notice-slot"></div>' +
-        '<nav class="nd-sub" role="tablist" aria-label="Các mục An toàn hạ du">' +
+        '<nav class="nd-sub" aria-label="Các mục An toàn hạ du">' +
           PANELS.map(function (p) {
-            return '<button type="button" role="tab" id="nd-t-' + p.id + (isMain ? '-m' : '') + '" data-p="' + p.id + '" aria-selected="false"' + (p.id === 'video' ? ' hidden' : '') + '>' + p.icon + '<span>' + esc(p.label) + '</span></button>';
+            return '<button type="button" id="nd-t-' + p.id + (isMain ? '-m' : '') + '" data-p="' + p.id + '" aria-selected="false"' + (p.id === 'video' ? ' hidden' : '') + '>' + p.icon + '<span>' + esc(p.label) + '</span></button>';
           }).join('') +
         '</nav>' +
         PANELS.map(function (p) {
-          return '<section class="nd-panel" data-panel="' + p.id + '" role="tabpanel" hidden></section>';
+          return '<section class="nd-panel" data-panel="' + p.id + '" id="nd-' + p.id + (isMain ? '-m' : '') + '" aria-label="' + esc(p.label) + '"' + (p.id === 'video' ? ' hidden' : '') + '></section>';
         }).join('') +
       '</div>';
     var app = { root: root, main: isMain, panel: null, ready: {} };
@@ -591,35 +593,66 @@
     return app;
   }
 
-  // Chuyển mục: chỉ ẩn/hiện, không tải lại trang
-  function go(app, id, userAction, focusId) {
-    id = panelOf(id) || 'tinh-hinh';
-    if (id === 'video' && !(videos && videos.length)) id = 'tinh-hinh';
+  /* Mọi mục xếp nối tiếp trên một trang dài (cuộn tự nhiên).
+   * - Bấm nút trên thanh chọn nhanh → cuộn mượt tới mục đó.
+   * - Cuộn tay → nút của mục đang xem tự sáng (scrollspy), link trên thanh địa chỉ cập nhật theo. */
+  function setActive(app, id) {
+    if (app.panel === id) return;
     app.panel = id;
     var btns = app.root.querySelectorAll('.nd-sub button');
     for (var i = 0; i < btns.length; i++) {
       var on = btns[i].dataset.p === id;
+      btns[i].setAttribute('aria-current', on ? 'true' : 'false');
       btns[i].setAttribute('aria-selected', String(on));
-      btns[i].tabIndex = on ? 0 : -1;
-      if (on && btns[i].parentNode.scrollWidth > btns[i].parentNode.clientWidth) {
-        btns[i].parentNode.scrollLeft = btns[i].offsetLeft - 40;
+      if (on) {
+        var bar = btns[i].parentNode;
+        if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: btns[i].offsetLeft - 40, behavior: 'smooth' });
       }
     }
-    var panels = app.root.querySelectorAll('.nd-panel');
-    for (var k = 0; k < panels.length; k++) panels[k].hidden = panels[k].dataset.panel !== id;
-    if (id !== 'video') pauseVideos(app);
-    renderPanel(app, id);
-    if (userAction) {
-      setHash(app, focusId || id);
-      var sub = app.q('.nd-sub'), top = sub.getBoundingClientRect().top;
-      var stickTop = parseFloat(getComputedStyle(sub).top) || 0;
-      if (top < stickTop - 1 || top > window.innerHeight * 0.6) {
-        window.scrollTo({ top: window.pageYOffset + app.q('.nd-app').getBoundingClientRect().top - stickTop - 8, behavior: 'smooth' });
-      }
-    }
-    if (focusId && /^video-/.test(focusId)) highlightVideo(app, focusId);
-    if (focusId === 'nha-toi') { var mh = app.q('.nd-mh-box'); if (mh) setTimeout(function () { mh.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 120); }
   }
+  function navOffset(app) {
+    var sub = app.q('.nd-sub');
+    return (parseFloat(getComputedStyle(sub).top) || 0) + sub.getBoundingClientRect().height + 12;
+  }
+  function scrollToEl(app, el, smooth) {
+    if (!el || !app.root.offsetParent) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - navOffset(app);
+    app.lock = Date.now() + (smooth ? 900 : 150);
+    window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
+  }
+  function go(app, key, userAction, focusId, noScroll) {
+    var id = panelOf(key) || 'tinh-hinh';
+    if (id === 'video' && !(videos && videos.length)) id = 'tinh-hinh';
+    PANELS.forEach(function (p) { renderPanel(app, p.id); });
+    setActive(app, id);
+    if (userAction) setHash(app, focusId || id);
+    if (noScroll) return;
+    var target = app.p(id);
+    if (focusId === 'nha-toi') target = app.q('.nd-mh-box') || target;
+    if (id === 'tinh-hinh' && userAction) target = app.q('.nd-app');
+    scrollToEl(app, target, userAction !== false);
+    if (focusId && /^video-/.test(focusId)) highlightVideo(app, focusId);
+  }
+  // Theo dõi cuộn để sáng nút tương ứng
+  var spyRaf = 0;
+  function spy() {
+    spyRaf = 0;
+    apps.forEach(function (app) {
+      if (!app.root.offsetParent || (app.lock && Date.now() < app.lock)) return;
+      var line = navOffset(app) + 40, cur = 'tinh-hinh';
+      PANELS.forEach(function (p) {
+        var el = app.p(p.id);
+        if (el && !el.hidden && el.getBoundingClientRect().top <= line) cur = p.id;
+      });
+      // Cuộn chạm đáy trang → sáng mục cuối
+      if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) {
+        for (var i = PANELS.length - 1; i >= 0; i--) { var e = app.p(PANELS[i].id); if (e && !e.hidden && e.getBoundingClientRect().top < window.innerHeight) { cur = PANELS[i].id; break; } }
+      }
+      if (cur !== app.panel) { setActive(app, cur); setHash(app, cur); }
+    });
+  }
+  window.addEventListener('scroll', function () { if (!spyRaf) spyRaf = requestAnimationFrame(spy); }, { passive: true });
+
   function setHash(app, id) {
     var h = app.main ? '#antoan' + (id && id !== 'tinh-hinh' ? '/' + id : '') : (id && id !== 'tinh-hinh' ? '#' + id : '');
     try { history.replaceState(null, '', h || (location.pathname + location.search)); } catch (_) { }
@@ -658,7 +691,7 @@
   function renderPanel(app, id) {
     if (id === 'tinh-hinh') return; // cập nhật qua renderLive
     if (app.ready[id]) return;
-    if (id !== 'video' && id !== 'moc-bao-dong' && !content) return; // chờ nội dung
+    if (id !== 'video' && !content) return; // chờ nội dung
     var el = app.p(id), h = '';
     var C = content || {};
     if (id === 'can-nho') {
@@ -928,20 +961,30 @@
   }
   function loadContent() {
     return getJSON(CFG.contentUrl, { timeout: 15000 }).then(function (j) { content = j; }, warn('nội dung')).then(function () {
-      apps.forEach(function (app) { if (app.panel) renderPanel(app, app.panel); });
+      apps.forEach(function (app) { PANELS.forEach(function (p) { renderPanel(app, p.id); }); });
+      afterLoad();
+    });
+  }
+  // Link mở thẳng một mục: cuộn tới sau khi nội dung + video đã vẽ xong (tránh lệch do bố cục thay đổi)
+  var loadedParts = 0;
+  function afterLoad() {
+    if (++loadedParts < 2) return;
+    apps.forEach(function (app) {
+      var k = keyFromHash(app.main);
+      if (k && panelOf(k) && panelOf(k) !== 'tinh-hinh') setTimeout(function () { go(app, k, false, k); }, 60);
     });
   }
   function loadVideos() {
     return getJSON(CFG.videosUrl, { timeout: 15000 }).then(function (j) {
-      videos = ((j && j.videos) || []).filter(function (v) { return v.src || ytId(v.youtube); });
+      videos = ((j && j.videos) || []).filter(function (v) { return (v.src || ytId(v.youtube)) && v.antoan !== false; });
     }, function () { videos = []; }).then(function () {
       apps.forEach(function (app) {
         var b = app.root.querySelector('.nd-sub button[data-p="video"]');
         if (b) b.hidden = !videos.length;
-        var want = keyFromHash(app.main);
-        if (want && panelOf(want) === 'video' && videos.length) go(app, 'video', false, want);
-        else if (app.panel === 'video') renderPanel(app, 'video');
+        var vp = app.p('video'); if (vp) vp.hidden = !videos.length;
+        renderPanel(app, 'video');
       });
+      afterLoad();
     });
   }
 
@@ -1049,10 +1092,7 @@
     if (cached && cached.savedAt && Date.now() - cached.savedAt < 7 * 24 * 3600000) { state = cached; renderLive(true); }
     else renderLive(false);
 
-    apps.forEach(function (app) {
-      var k = keyFromHash(app.main);
-      go(app, k || 'tinh-hinh', false, k);
-    });
+    apps.forEach(function (app) { setActive(app, 'tinh-hinh'); });
     if (mainRoot) {
       var wantOurs = isOurHash() ||
         (CFG.openOnMobile && window.matchMedia && window.matchMedia('(max-width: 760px)').matches && !location.hash);
@@ -1074,7 +1114,7 @@
       apps.forEach(function (app) {
         var k = keyFromHash(app.main);
         if (app.main && isOurHash()) showOurTab(false);
-        if (k) go(app, k, false, k);
+        if (k && Date.now() > (app.lock || 0)) go(app, k, false, k);
       });
     });
   }

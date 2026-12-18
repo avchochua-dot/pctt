@@ -1,6 +1,8 @@
 # Nâng cấp truyền thông cộng đồng — pctt.avuonghydro.com
 
-Gói v2.0 · 18/12/2026
+Gói v2.1 · 18/12/2026
+
+**v2.1:** đã đưa video **V7** (Hướng dẫn xem trang Tổng quan – chỉ ở tab Video hướng dẫn, nhóm “Hướng dẫn sử dụng trang số liệu”) và **V8** (Hướng dẫn dùng tab An toàn hạ du – hiện ở cả tab Video và mục Video của tab An toàn hạ du) vào `video/`. Tab An toàn hạ du: các mục xếp nối tiếp, bấm nút cuộn tới mục, cuộn tay nút tự sáng.
 
 **v2.0 (V9.15):** tab **An toàn hạ du** thành một ứng dụng nhiều mục: thanh chọn nhanh ở đầu (Tình hình hôm nay · 5 điều cần nhớ · Video · Khi có lũ, làm gì? · Mốc báo động · Hỏi – đáp · Liên hệ khẩn cấp · Lưu & chia sẻ). Bấm mục nào nội dung hiện ngay trong tab, không chuyển trang; thanh chọn dính dưới thanh đầu trang khi cuộn. `nguoidan.html` dùng chung đúng giao diện này (một nguồn, sửa một nơi).
 - **Nội dung chữ** (5 điều, tình huống, mốc báo động, hỏi – đáp, **danh bạ khẩn cấp**) chuyển sang `antoan-noidung.json`. Số điện thoại sửa ở mục `contacts` của file này (không còn ở nguoidan.html).
