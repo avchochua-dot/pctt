@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Thông tin cho người dân hạ du sông Vu Gia | Thủy điện A Vương</title>
+<title>An toàn hạ du sông Vu Gia | Thủy điện A Vương</title>
 <meta name="description" content="Mực nước sông Vu Gia tại Hội Khách, Ái Nghĩa cập nhật liên tục; tình hình xả nước các hồ thủy điện; hướng dẫn xử lý khi có lũ, hỏi – đáp và số điện thoại khẩn cấp cho người dân vùng hạ du.">
 <meta name="keywords" content="mực nước sông Vu Gia, Hội Khách, Ái Nghĩa, thủy điện A Vương, xả lũ, báo động lũ, phòng chống thiên tai Đà Nẵng">
 <meta name="author" content="Công ty Cổ phần Thủy điện A Vương">
@@ -11,10 +11,10 @@
 <link rel="canonical" href="https://pctt.avuonghydro.com/nguoidan.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Thủy điện A Vương · Thông tin phòng chống lũ">
-<meta property="og:title" content="Mực nước sông Vu Gia hôm nay – Thông tin cho người dân hạ du">
+<meta property="og:title" content="An toàn hạ du sông Vu Gia – Mực nước hôm nay và hướng dẫn khi có lũ">
 <meta property="og:description" content="Xem mực nước Hội Khách, Ái Nghĩa, tình hình xả nước các hồ và hướng dẫn an toàn khi có lũ.">
 <meta property="og:url" content="https://pctt.avuonghydro.com/nguoidan.html">
-<meta property="og:image" content="https://pctt.avuonghydro.com/og-image.jpg">
+<meta property="og:image" content="https://pctt.avuonghydro.com/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="vi_VN">
@@ -35,7 +35,12 @@ a{color:var(--blue)}
 .hdr{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--edge)}
 .hdr-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand img{width:40px;height:40px;border-radius:11px}
+.brand-logo{display:block;height:48px;width:auto;padding:5px 10px;background:#fff;border-radius:13px;border:1px solid var(--edge);box-shadow:0 4px 14px rgba(11,95,165,.14)}
+.brand-txt{border-left:1px solid var(--edge);padding-left:10px}
+.btn.home{background:#eef5fc;border-color:#b9d3ea;color:var(--blue2)}
+.crumb{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;color:#d6ecff;text-decoration:none;font-weight:800;font-size:14.5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.crumb:hover{background:rgba(255,255,255,.2);color:#fff}
+.back-home{display:flex;justify-content:center;padding:26px 0 6px}
 .brand strong{display:block;font-size:16px;line-height:1.1;letter-spacing:.01em}
 .brand small{display:block;font-size:12px;color:var(--muted)}
 .hdr-cta{display:flex;gap:8px}
@@ -132,7 +137,8 @@ footer{background:#072c4f;color:#cfe3f5;padding:26px 0 30px;font-size:14px}
 footer a{color:#fff}
 footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
 .todo-note{background:#fff4dc;border:1px dashed #d39a2c;border-radius:10px;padding:2px 8px;font-size:13px;color:#6b4700;font-weight:700}
-.sticky-call{display:none}
+.sticky-call{display:none;gap:8px}
+.sticky-call .btn{flex:1;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 @media(max-width:900px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))}.contacts{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){
   body{font-size:16px}
@@ -141,7 +147,9 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
   .share-box{grid-template-columns:1fr;justify-items:center;text-align:center}
   .share-actions{justify-content:center}
   .hdr-cta .btn span.t{display:none}
-  .sticky-call{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .brand-txt{display:none}
+  .brand-logo{height:42px;padding:4px 8px;border-radius:11px}
+  .sticky-call{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30}
   body{padding-bottom:76px}
 }
 @media print{.hdr,.sticky-call,.share-actions,.faq-tools,#nd-live{display:none!important}details{border:0}details>*{display:block}}
@@ -153,13 +161,13 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
 <header class="hdr">
   <div class="container">
     <div class="hdr-row">
-      <a class="brand" href="nguoidan.html" aria-label="Trang thông tin người dân">
-        <img src="icons/icon-192.png" alt="" width="40" height="40">
-        <span><strong>THỦY ĐIỆN A VƯƠNG</strong><small>Thông tin cho người dân hạ du</small></span>
+      <a class="brand" href="./#tongquan" aria-label="Về trang chủ – Công ty Cổ phần Thủy điện A Vương">
+        <img class="brand-logo" src="logo-avc.png" alt="EVNGENCO2 – Công ty Cổ phần Thủy điện A Vương" width="288" height="73">
+        <span class="brand-txt"><strong>An toàn hạ du</strong><small>Sông Vu Gia – Thu Bồn</small></span>
       </a>
       <div class="hdr-cta">
-        <a class="btn" href="./" title="Trang số liệu chuyên sâu">📊 <span class="t">Số liệu chuyên sâu</span></a>
-        <a class="btn red" href="#lien-he">☎️ <span class="t">Khẩn cấp</span></a>
+        <a class="btn home" href="./#tongquan" title="Về trang chủ AVC Hydro Monitor">🏠 <span class="t">Trang chủ</span></a>
+        <a class="btn red" href="#lien-he" title="Số điện thoại khẩn cấp">☎️ <span class="t">Khẩn cấp</span></a>
       </div>
     </div>
     <nav class="nav" aria-label="Mục lục trang">
@@ -177,9 +185,10 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
 <main>
 <section class="hero">
   <div class="container">
+    <a class="crumb" href="./#tongquan">← Về trang chủ AVC Hydro Monitor</a><br>
     <span class="eyebrow">An toàn hạ du bắt đầu từ thông tin đúng</span>
-    <h1>Thông tin phòng, chống lũ cho người dân vùng hạ du sông Vu Gia</h1>
-    <p>Xem nhanh mực nước sông, tình hình xả nước của các hồ thủy điện và cách bảo vệ gia đình khi có lũ. Trang dễ xem trên điện thoại, tự cập nhật, có thể lưu ra màn hình chính.</p>
+    <h1>An toàn hạ du sông Vu Gia</h1>
+    <p>Thông tin phòng, chống lũ cho bà con vùng hạ du: xem nhanh mực nước sông, tình hình xả nước của các hồ thủy điện và cách bảo vệ gia đình khi có lũ. Trang dễ xem trên điện thoại, tự cập nhật, có thể lưu ra màn hình chính.</p>
   </div>
 </section>
 
@@ -330,7 +339,7 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
         <button class="chip" type="button" data-cat="xa" aria-pressed="false">Xả lũ</button>
         <button class="chip" type="button" data-cat="so" aria-pressed="false">Số liệu</button>
         <button class="chip" type="button" data-cat="kho" aria-pressed="false">Mùa khô</button>
-        <button class="chip" type="button" data-cat="dan" aria-pressed="false">Người dân</button>
+        <button class="chip" type="button" data-cat="dan" aria-pressed="false">Cần làm gì</button>
       </div>
     </div>
     <div id="faq-list">
@@ -374,16 +383,16 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
       <details class="qa" data-cat="kho"><summary><span class="qa-cat">Mùa khô</span>Phát điện có làm mất nước của sông không?</summary><div class="a">
         <p>Không. Nước chỉ chảy qua tua bin để quay máy phát rồi được trả lại sông. Lượng nước về hạ du gần như không bị tiêu hao; chỉ thay đổi thời điểm nước chảy về.</p></div></details>
 
-      <details class="qa" data-cat="dan"><summary><span class="qa-cat">Người dân</span>Khi nghe thông báo xả lũ, tôi cần làm gì?</summary><div class="a">
+      <details class="qa" data-cat="dan"><summary><span class="qa-cat">Cần làm gì</span>Khi nghe thông báo xả lũ, tôi cần làm gì?</summary><div class="a">
         <p>Lên bờ ngay nếu đang ở dưới sông; báo cho người thân đang ở ven sông; đưa thuyền, máy bơm, gia súc lên cao; theo dõi trang này và loa xã. Xem thêm mục <a href="#tinh-huong">Khi có lũ, làm gì?</a></p></div></details>
 
-      <details class="qa" data-cat="dan"><summary><span class="qa-cat">Người dân</span>Hồ đang xả, đi đánh cá, vớt củi được không?</summary><div class="a">
+      <details class="qa" data-cat="dan"><summary><span class="qa-cat">Cần làm gì</span>Hồ đang xả, đi đánh cá, vớt củi được không?</summary><div class="a">
         <p><b>Tuyệt đối không.</b> Khi hồ xả, dòng chảy mạnh và mực nước có thể dâng nhanh trong thời gian ngắn, kể cả ở đoạn sông cách xa hồ. Nhiều vụ tai nạn đáng tiếc đã xảy ra vì chủ quan.</p></div></details>
 
-      <details class="qa" data-cat="dan"><summary><span class="qa-cat">Người dân</span>Làm sao nhận thông báo nhanh nhất?</summary><div class="a">
+      <details class="qa" data-cat="dan"><summary><span class="qa-cat">Cần làm gì</span>Làm sao nhận thông báo nhanh nhất?</summary><div class="a">
         <p>• Lưu trang này ra màn hình chính điện thoại (mục <a href="#chia-se">Lưu & chia sẻ</a>).<br>• Tham gia nhóm Zalo của thôn, xã; cán bộ thôn có thể chia sẻ thông báo từ trang này bằng một nút bấm.<br>• Theo dõi loa phát thanh của xã.</p></div></details>
 
-      <details class="qa" data-cat="dan"><summary><span class="qa-cat">Người dân</span>Làm sao biết nhà tôi có bị ngập không?</summary><div class="a">
+      <details class="qa" data-cat="dan"><summary><span class="qa-cat">Cần làm gì</span>Làm sao biết nhà tôi có bị ngập không?</summary><div class="a">
         <p>Mỗi nhà ngập ở một mức khác nhau tùy độ cao nền. Hãy nhớ lại các trận lũ trước (ví dụ lũ cuối tháng 10/2025) nước vào nhà khi trạm gần nhà ở mức nào, rồi ghi vào công cụ <a href="#nha-toi">Nhà tôi ngập ở mức nào?</a>. Trang sẽ báo còn cách bao nhiêu mét.</p></div></details>
     </div>
     <div class="faq-empty" id="faq-empty">Không tìm thấy câu hỏi phù hợp. Bạn có thể gọi số của nhà máy ở mục Liên hệ.</div>
@@ -402,7 +411,7 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
   <div class="container">
     <h2 class="sec-h" id="h-share">Lưu trang về điện thoại & chia sẻ</h2>
     <div class="share-box">
-      <img src="qr-nguoidan.png" alt="Mã QR mở trang thông tin người dân" width="170" height="170">
+      <img src="qr-nguoidan.png" alt="Mã QR mở trang An toàn hạ du" width="170" height="170">
       <div>
         <p style="margin:0">Quét mã QR hoặc gửi đường dẫn <b>pctt.avuonghydro.com/nguoidan.html</b> cho người thân. Bấm <b>“Thêm vào màn hình chính”</b> để mở trang như một ứng dụng, xem được cả khi mạng yếu.</p>
         <div class="share-actions">
@@ -418,19 +427,22 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
 </section>
 </main>
 
-<a class="btn red sticky-call" href="#lien-he">☎️ Số điện thoại khẩn cấp</a>
+<div class="container back-home"><a class="btn primary" href="./#tongquan">🏠 Về trang chủ AVC Hydro Monitor</a></div>
+
+<nav class="sticky-call" aria-label="Thao tác nhanh"><a class="btn home" href="./#tongquan">🏠 Trang chủ</a><a class="btn red" href="#lien-he">☎️ Gọi khẩn cấp</a></nav>
 
 <footer>
   <div class="container fgrid">
     <div>
+      <img src="logo-avc.png" alt="EVNGENCO2 – Công ty Cổ phần Thủy điện A Vương" width="288" height="73" style="display:block;height:46px;width:auto;padding:5px 10px;background:#fff;border-radius:12px;margin-bottom:10px">
       <strong style="color:#fff;font-size:16px">CÔNG TY CỔ PHẦN THỦY ĐIỆN A VƯƠNG</strong>
       <p style="margin:6px 0 0">Trang thông tin phục vụ cộng đồng vùng hạ du trong công tác phòng, chống thiên tai. Số liệu mang tính tham khảo; người dân chấp hành hướng dẫn của chính quyền địa phương và các cơ quan chức năng.</p>
     </div>
     <div>
-      <a href="./">Số liệu chuyên sâu</a><br>
+      <a href="./#tongquan">🏠 Trang chủ – số liệu chuyên sâu</a><br>
       <a href="https://pctt.danang.gov.vn/" target="_blank" rel="noopener">Ban Chỉ huy PCTT Đà Nẵng</a><br>
       <a href="#hoi-dap">Hỏi – đáp</a> · <a href="#lien-he">Liên hệ</a>
-      <p style="margin:8px 0 0;opacity:.75">© 2026 A Vuong Hydropower JSC · Trang người dân v1.0</p>
+      <p style="margin:8px 0 0;opacity:.75">© 2026 A Vuong Hydropower JSC · Trang An toàn hạ du v1.2</p>
     </div>
   </div>
 </footer>
@@ -447,7 +459,7 @@ window.ND_CONTACTS = [
   { ic: '🚒', name: 'Cứu hỏa – cứu nạn cứu hộ', note: 'Cháy nổ, cứu hộ', tel: '114', urgent: true }
 ];
 </script>
-<script src="nguoidan.js?v=1.0.0" defer></script>
+<script src="nguoidan.js?v=1.2.0" defer></script>
 <script>
 (function(){
   'use strict';

@@ -1,6 +1,6 @@
 {
-  "name": "Lũ sông Vu Gia – Thủy điện A Vương",
-  "short_name": "Lũ Vu Gia",
+  "name": "An toàn hạ du Vu Gia – Thủy điện A Vương",
+  "short_name": "An toàn hạ du",
   "description": "Mực nước sông Vu Gia, thông báo xả lũ các hồ thủy điện và hướng dẫn an toàn cho người dân vùng hạ du.",
   "lang": "vi",
   "start_url": "./nguoidan.html?src=pwa",

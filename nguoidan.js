@@ -1,11 +1,11 @@
 /*!
- * nguoidan.js — Lớp thông tin cho người dân · AVC Hydro Monitor
- * Phiên bản 1.0.0 · 12/2026 · Công ty CP Thủy điện A Vương
+ * nguoidan.js — Tab "An toàn hạ du" · AVC Hydro Monitor
+ * Phiên bản 1.2.0 · 12/2026 · Công ty CP Thủy điện A Vương
  *
  * Cách dùng:
  *  1) Trên trang chính (index.html): thêm trước </body>
  *       <script src="nguoidan.js?v=1.0.0" defer></script>
- *     → tự chèn tab "🏠 Người dân" đứng đầu thanh tab.
+ *     → tự chèn tab "🛟 An toàn hạ du" ở cuối thanh tab (link: #antoan).
  *  2) Trên trang nguoidan.html: có sẵn <div id="nd-live" data-theme="light"></div>
  *     → module vẽ khối "Tình hình sông hôm nay" vào đó.
  *
@@ -19,7 +19,8 @@
 
   /* ===================== 1. CẤU HÌNH ===================== */
   var DEFAULTS = {
-    version: '1.0.0',
+    version: '1.2.0',
+    logoUrl: 'logo-avc.png',
     supabaseUrl: 'https://ycthhachfxczwkburnfa.supabase.co',
     supabaseKey: 'sb_publishable_Q0KbTLPBE4owO72Mz-GN6A_khF9z_Ss',
     apiBase: 'https://av-monitor-reservoir.vercel.app',
@@ -39,7 +40,7 @@
     bigSpillM3s: 50,            // xả tràn từ 50 m³/s trở lên mới tô cảnh báo
     watchMarginM: 0.5,          // cách BĐ I dưới 0,5 m → "Cần theo dõi"
     trendEpsM: 0.05,            // |Δ3h| < 5 cm → "ổn định"
-    openOnMobile: true,         // điện thoại mở lần đầu sẽ vào tab Người dân
+    openOnMobile: true,         // điện thoại mở lần đầu sẽ vào tab An toàn hạ du
 
     stations: [
       { code: 'HOIKHACH', rf: 'HOI_KHACH', col: 'hoi_khach_m', name: 'Hội Khách',
@@ -67,6 +68,9 @@
   }
 
   var CACHE_KEY = 'nd_cache_v1';
+  var TAB_LABEL = '🛟 An toàn hạ du';
+  // #antoan là link chính; #nguoidan giữ lại để link cũ vẫn dùng được
+  function isOurHash() { return location.hash === '#antoan' || location.hash === '#nguoidan'; }
   var SEEN_KEY = 'nd_seen_v1';
   var TZ = 'Asia/Ho_Chi_Minh';
 
@@ -259,6 +263,11 @@
     '.nd-root[data-theme=dark]{--nd-bg:transparent;--nd-card:linear-gradient(155deg,#123751,#0b253c);--nd-soft:#0e2f48;--nd-text:#effaff;--nd-muted:#a9c8dc;--nd-edge:#2e5570;--nd-accent:#75c6ff}',
     '.nd-root *{box-sizing:border-box}',
     '.nd-wrap{display:grid;gap:14px;max-width:1180px;margin:0 auto}',
+    '.nd-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--nd-edge);border-radius:18px;background:var(--nd-soft)}',
+    '.nd-top-l{display:flex;align-items:center;gap:12px;min-width:0}',
+    '.nd-logo{display:block;height:46px;width:auto;padding:5px 10px;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.18)}',
+    '.nd-top-t{font-weight:900;font-size:16px;line-height:1.2}.nd-top-s{font-size:12.5px;color:var(--nd-muted)}',
+    '@media(max-width:520px){.nd-logo{height:40px}.nd-top-s{display:none}.nd-top-t{font-size:14.5px}}',
     '.nd-notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;border:2px solid #f59e0b;background:#fff7e6;color:#3a2600}',
     '.nd-root[data-theme=dark] .nd-notice{background:#3a2d16;color:#ffe9bf;border-color:#d39a2c}',
     '.nd-notice.t-start{border-color:#dc2626;background:#fff1f1;color:#3b0a0a}.nd-root[data-theme=dark] .nd-notice.t-start{background:#43202a;color:#ffd6d6;border-color:#e0596b}',
@@ -425,9 +434,15 @@
       '<div style="margin-top:8px"><button type="button" class="nd-btn sm" data-nd-share="status">↗ Chia sẻ tình hình</button><span class="nd-toast" data-nd-toast="status" role="status"></span></div></div></section>';
   }
 
+  function topBarHTML() {
+    return '<div class="nd-top"><div class="nd-top-l">' +
+      (CFG.logoUrl && !document.querySelector('.brand-logo') ? '<img class="nd-logo" src="' + esc(CFG.logoUrl) + '" alt="EVNGENCO2 – Công ty Cổ phần Thủy điện A Vương" width="288" height="73">' : '<span aria-hidden="true" style="font-size:28px">🛟</span>') +
+      '<div class="nd-top-txt"><div class="nd-top-t">An toàn hạ du – tình hình sông và hướng dẫn</div><div class="nd-top-s">Tình hình sông, thông báo xả lũ, hướng dẫn an toàn</div></div></div>' +
+      '<a class="nd-btn sm primary" href="' + esc(CFG.guideUrl) + '">📖 Hướng dẫn đầy đủ</a></div>';
+  }
   function actionsHTML(isGuidePage) {
     var g = isGuidePage ? '' : CFG.guideUrl;
-    return '<nav class="nd-actions" aria-label="Thông tin cho người dân">' +
+    return '<nav class="nd-actions" aria-label="Hướng dẫn an toàn hạ du">' +
       '<a class="nd-btn" href="' + g + '#tinh-huong"><span>🚨</span>Khi có lũ, làm gì?</a>' +
       '<a class="nd-btn" href="' + g + '#moc-bao-dong"><span>📏</span>Mốc báo động là gì?</a>' +
       '<a class="nd-btn" href="' + g + '#hoi-dap"><span>❓</span>Hỏi – đáp</a>' +
@@ -448,6 +463,7 @@
     }
     var isGuide = root.getAttribute('data-guide') === '1';
     root.innerHTML = '<div class="nd-wrap">' +
+      (isGuide ? '' : topBarHTML()) +
       noticeHTML(state.notice) +
       headHTML(state, isStale) +
       '<div class="nd-grid2">' + CFG.stations.map(function (st) { return stationHTML(st, state.obs, state.rf, isStale); }).join('') + '</div>' +
@@ -468,14 +484,14 @@
     });
     var av = state.res && state.res[1];
     if (av) lines.push('• Hồ A Vương: mực nước ' + fm(av.level) + ' m, ' + (av.spill > 0.5 ? 'đang xả tràn ' + fm(av.spill, 0) + ' m³/s' : 'không xả tràn'));
-    lines.push('Xem chi tiết: ' + CFG.siteUrl);
+    lines.push('Xem chi tiết: ' + CFG.siteUrl + '#antoan');
     return lines.join('\n');
   }
   function noticeText() {
     var n = state.notice;
     if (!n) return '';
     return (n.issuer || 'Thủy điện A Vương').toUpperCase() + ' – ' + (n.title || 'THÔNG BÁO').toUpperCase() + '\n' + n.message +
-      (n.ms ? '\nThời gian: ' + fTime(n.ms) : '') + (n.ref ? '\nSố: ' + n.ref : '') + '\nXem: ' + CFG.siteUrl;
+      (n.ms ? '\nThời gian: ' + fTime(n.ms) : '') + (n.ref ? '\nSố: ' + n.ref : '') + '\nXem: ' + CFG.siteUrl + '#antoan';
   }
   function share(kind, btn) {
     var text = kind === 'notice' ? noticeText() : summaryText();
@@ -537,8 +553,14 @@
     var sig = state.notice ? (state.notice.message + '|' + state.notice.ms) : '';
     var seen = lsGet(SEEN_KEY);
     var on = sig && sig !== seen;
+    var lv = overall(state.obs).lv;
+    var dot = function (c, label) {
+      return ' <span aria-label="' + label + '" title="' + label + '" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:' + c + ';box-shadow:0 0 8px ' + c + ';vertical-align:1px"></span>';
+    };
     tab.setAttribute('data-new', on ? '1' : '0');
-    tab.innerHTML = '🏠 Người dân' + (on ? ' <span aria-label="có thông báo mới" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 8px #ff4d5e;vertical-align:1px"></span>' : '');
+    tab.innerHTML = TAB_LABEL +
+      (lv.rank >= 1 ? dot(lv.color, 'Tình hình: ' + lv.label) : '') +
+      (on ? dot('#ff4d5e', 'Có thông báo mới') : '');
   }
   function markSeen() {
     if (state.notice) lsSet(SEEN_KEY, state.notice.message + '|' + state.notice.ms);
@@ -560,8 +582,8 @@
     btn.setAttribute('aria-selected', 'false');
     btn.tabIndex = -1;
     btn.dataset.view = 'nguoidan';
-    btn.textContent = '🏠 Người dân';
-    tablist.insertBefore(btn, tablist.firstChild);
+    btn.textContent = TAB_LABEL;
+    tablist.appendChild(btn);
 
     var view = document.createElement('section');
     view.className = 'site-view';
@@ -581,11 +603,12 @@
       showOurTab(true);
     });
     // Phím mũi tên của mã gốc có thể chuyển focus vào tab này rồi gọi activateTab('nguoidan')
-    // (mã gốc không biết tab này nên mở "Tổng quan"). Bắt lại để mở đúng tab Người dân.
+    // (mã gốc không biết tab này nên mở "Tổng quan"). Bắt lại để mở đúng tab An toàn hạ du.
     btn.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       var all = Array.prototype.slice.call(tablist.querySelectorAll('.site-tab'));
-      var next = e.key === 'ArrowRight' ? all[1] : all[all.length - 1];
+      var i = all.indexOf(btn), n = all.length;
+      var next = all[(i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n];
       if (!next) return;
       e.preventDefault(); e.stopPropagation();
       next.focus(); next.click();
@@ -598,7 +621,7 @@
     // Khi bấm tab khác, mã gốc tự ẩn mọi .site-view khác; chỉ cần bỏ hash.
     tablist.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.site-tab') : null;
-      if (b && b !== btn && location.hash === '#nguoidan') {
+      if (b && b !== btn && isOurHash()) {
         try { history.replaceState(null, '', location.pathname + location.search); } catch (_) { }
       }
     });
@@ -616,7 +639,9 @@
       tabs[j].setAttribute('aria-selected', String(on));
       tabs[j].tabIndex = on ? 0 : -1;
     }
-    if (setHash) { try { history.replaceState(null, '', '#nguoidan'); } catch (_) { } }
+    if (setHash) { try { history.replaceState(null, '', '#antoan'); } catch (_) { } }
+    var me = document.getElementById('tabNguoiDan'), bar = me && me.parentNode;
+    if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = me.offsetLeft - bar.offsetLeft - 12;
     markSeen();
   }
 
@@ -641,9 +666,9 @@
     } else renderAll(false);
 
     if (mainRoot) {
-      var wantOurs = location.hash === '#nguoidan' ||
+      var wantOurs = isOurHash() ||
         (CFG.openOnMobile && window.matchMedia && window.matchMedia('(max-width: 760px)').matches && !location.hash);
-      if (wantOurs) setTimeout(function () { showOurTab(location.hash === '#nguoidan'); }, 50);
+      if (wantOurs) setTimeout(function () { showOurTab(isOurHash()); }, 50);
       maybeAlertNotice();
     }
 
@@ -657,7 +682,7 @@
       var b = e.target.closest ? e.target.closest('[data-nd-share]') : null;
       if (b) { e.preventDefault(); share(b.getAttribute('data-nd-share'), b); }
     });
-    window.addEventListener('hashchange', function () { if (location.hash === '#nguoidan') showOurTab(false); });
+    window.addEventListener('hashchange', function () { if (isOurHash()) showOurTab(false); });
   }
 
   // API nhỏ để kiểm thử / gỡ lỗi từ Console

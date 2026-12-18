@@ -1,11 +1,11 @@
-<!-- AVC V9.11 (18/12/2026): thêm tab Người dân, PWA, Open Graph. V9.9: Forecast RF V2 from Supabase; legacy AI from original API using Supabase coefficients. -->
+<!-- AVC V9.13 (18/12/2026): đổi tên tab thành An toàn hạ du (#antoan). V9.12: logo A Vương, tab Người dân cuối thanh tab. V9.11: thêm tab Người dân, PWA, Open Graph. V9.9: Forecast RF V2 from Supabase; legacy AI from original API using Supabase coefficients. -->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="theme-color" content="#071b2d" />
-<!-- V9.11: SEO/Open Graph/PWA + lớp Người dân (nguoidan.js) -->
+<!-- V9.11: SEO/Open Graph/PWA + tab An toàn hạ du (nguoidan.js) -->
 <title>Mực nước sông Vu Gia – Thu Bồn trực tuyến | AVC Hydro Monitor – Thủy điện A Vương</title>
 <meta name="description" content="Theo dõi trực tuyến mực nước trạm Hội Khách, Ái Nghĩa, số liệu 4 hồ thủy điện liên hồ Vu Gia – Thu Bồn (A Vương, Đăk Mi 4, Sông Bung 4, Sông Tranh 2), dự báo 4 giờ tới và hướng dẫn an toàn cho người dân hạ du.">
 <meta name="author" content="Công ty Cổ phần Thủy điện A Vương">
@@ -15,7 +15,7 @@
 <meta property="og:title" content="Mực nước sông Vu Gia hôm nay – AVC Hydro Monitor">
 <meta property="og:description" content="Mực nước Hội Khách, Ái Nghĩa, tình hình xả nước các hồ và hướng dẫn an toàn khi có lũ. Cập nhật liên tục.">
 <meta property="og:url" content="https://pctt.avuonghydro.com/">
-<meta property="og:image" content="https://pctt.avuonghydro.com/og-image.jpg">
+<meta property="og:image" content="https://pctt.avuonghydro.com/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="vi_VN">
@@ -24,6 +24,12 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lũ Vu Gia">
+<style id="v911-brand-logo">
+.brand-logo-link{display:block;flex:none;line-height:0;border-radius:14px}
+.brand-logo{display:block;height:52px;width:auto;padding:6px 11px;background:#fff;border-radius:14px;border:1px solid #4b8fc1;box-shadow:0 6px 18px rgba(0,9,23,.35),inset 0 0 0 1px rgba(255,255,255,.6)}
+.brand-logo-link:focus-visible{outline:3px solid #a3eafa;outline-offset:3px}
+@media(max-width:760px){.brand-logo{height:40px;padding:4px 8px;border-radius:11px}}
+</style>
 <style>
 :root{
   color-scheme:dark;
@@ -745,7 +751,7 @@ button:disabled{cursor:not-allowed;opacity:.5}
 <div class="screen">
   <div class="v9-shell-header" id="siteTop">
     <header class="topbar">
-      <div class="brand"><div class="brand-mark">✦</div><div><div class="kicker">AVC · GIÁM SÁT THỦY VĂN</div><h1>Trực quan liên hồ Vu Gia – Thu Bồn</h1><div class="subtitle">4 hồ · 2 trạm thủy văn · Nguồn: <a href="https://pctt.danang.gov.vn/" target="_blank" rel="noopener noreferrer" style="color:#88d9ff;text-decoration:underline;text-underline-offset:2px">PCTT Đà Nẵng</a> (hạ du qua Supabase)</div><span id="vgtbVisitCounter" class="vgtb-visitor-counter" title="Tổng lượt mở phiên Website và PWA VGTB"><span>◉ Lượt truy cập:</span><span class="vc-number" id="vgtbVisitTotal">…</span></span></div></div>
+      <div class="brand"><a class="brand-logo-link" href="./" title="Trang chủ – Công ty CP Thủy điện A Vương"><img class="brand-logo" src="logo-avc.png" alt="EVNGENCO2 – Công ty Cổ phần Thủy điện A Vương" width="288" height="73"></a><div><div class="kicker">AVC · GIÁM SÁT THỦY VĂN</div><h1>Trực quan liên hồ Vu Gia – Thu Bồn</h1><div class="subtitle">4 hồ · 2 trạm thủy văn · Nguồn: <a href="https://pctt.danang.gov.vn/" target="_blank" rel="noopener noreferrer" style="color:#88d9ff;text-decoration:underline;text-underline-offset:2px">PCTT Đà Nẵng</a> (hạ du qua Supabase)</div><span id="vgtbVisitCounter" class="vgtb-visitor-counter" title="Tổng lượt mở phiên Website và PWA VGTB"><span>◉ Lượt truy cập:</span><span class="vc-number" id="vgtbVisitTotal">…</span></span></div></div>
       <div class="top-actions"><span id="sourceBadge" class="mode-pill" title="Tình trạng đồng bộ nguồn">ĐANG KẾT NỐI...</span><button class="btn" id="refreshLiveBtn" type="button" title="Lấy dữ liệu quan trắc mới nhất">↻ Cập nhật</button><button class="btn" id="connectionBtn" type="button" title="Cấu hình API và Supabase">⚙ Cấu hình</button><button class="btn main-btn" id="fullscreenBtn" type="button" title="Phóng to tab hiện tại">⛶ Toàn màn hình</button></div>
     </header>
     <nav class="site-nav" aria-label="Điều hướng website AVC">
@@ -2490,16 +2496,16 @@ countOnce().then(n=>{target.textContent=Number.isFinite(n)?fmt(n):'—';}).catch
 });
 })();
 </script>
-<!-- V9.11: lớp thông tin cho người dân -->
+<!-- V9.13: tab "An toàn hạ du" (nguoidan.js) -->
 <script>
-  /* Cấu hình lớp "Người dân". Muốn dùng Google Sheet cho thông báo thì thay
+  /* Cấu hình tab "An toàn hạ du". Muốn dùng Google Sheet cho thông báo thì thay
      noticeUrl bằng URL Apps Script (…/exec). Xem README.md. */
   window.ND_CONFIG = {
     noticeUrl: 'thongbao.json',
     openOnMobile: true
   };
 </script>
-<script src="nguoidan.js?v=1.0.0" defer></script>
+<script src="nguoidan.js?v=1.2.0" defer></script>
 <script>
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });

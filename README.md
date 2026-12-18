@@ -1,6 +1,10 @@
 # Nâng cấp truyền thông cộng đồng — pctt.avuonghydro.com
 
-Gói v1.0 · 18/12/2026 · Thủy điện A Vương
+Gói v1.2 · 18/12/2026
+
+**v1.2 (V9.13):** tab đổi tên thành **🛟 An toàn hạ du**; link chia sẻ chính `pctt.avuonghydro.com/#antoan` (link cũ `#nguoidan` vẫn dùng được); trang `nguoidan.html` đổi tiêu đề thành “An toàn hạ du sông Vu Gia” (giữ tên file để QR đã in không hỏng). · Thủy điện A Vương
+
+**v1.1 (V9.12):** logo EVNGENCO2 – A Vương bo góc ở đầu trang chính, trang người dân, tờ rơi và ảnh chia sẻ; tab Người dân chuyển xuống cuối thanh tab (có chấm màu theo mức báo động, tự cuộn tới trên điện thoại); trang `nguoidan.html` có nút 🏠 Trang chủ ở đầu trang, trong phần mở đầu, cuối trang và thanh nút nổi trên điện thoại.
 
 Mục tiêu: giữ nguyên trang số liệu chuyên sâu (AVC Hydro Monitor V9.10). Bổ sung thêm một **lớp dành cho người dân**: dễ hiểu, xem tốt trên điện thoại, chia sẻ được qua Zalo, có hướng dẫn an toàn. Cách làm học theo trang cộng đồng của Thủy điện Bản Vẽ, nhưng có thêm số liệu thời gian thực.
 
@@ -12,7 +16,7 @@ Mục tiêu: giữ nguyên trang số liệu chuyên sâu (AVC Hydro Monitor V9.
 
 | File | Công dụng |
 |---|---|
-| `nguoidan.js` | Module chính. Tự chèn tab **🏠 Người dân** vào đầu thanh tab của trang hiện có, đồng thời vẽ khối "Tình hình sông hôm nay" trên `nguoidan.html`. |
+| `nguoidan.js` | Module chính. Tự chèn tab **🛟 An toàn hạ du** vào đầu thanh tab của trang hiện có, đồng thời vẽ khối "Tình hình sông hôm nay" trên `nguoidan.html`. |
 | `nguoidan.html` | Trang người dân: tình hình sông, 5 điều cần nhớ, xử lý 6 tình huống, mốc báo động, công cụ "Nhà tôi ngập ở mức nào?", hỏi – đáp 16 câu (có ô tìm kiếm), danh bạ khẩn cấp, mã QR, nút cài ứng dụng. |
 | `thongbao.json` | Thông báo vận hành dạng file tĩnh (cách A, đơn giản nhất). |
 | `thongbao-google-sheet/Code.gs` | Thông báo vận hành từ Google Sheet (cách B, nên dùng mùa lũ). |
@@ -30,8 +34,8 @@ Mục tiêu: giữ nguyên trang số liệu chuyên sâu (AVC Hydro Monitor V9.
    - *Phần 1:* thay dòng `<title>…</title>` bằng khối title, meta mô tả, Open Graph và manifest.
    - *Phần 2:* dán ngay trước `</body>` cuối cùng.
 3. Commit, đợi GitHub Pages build xong (1–2 phút). Sau đó kiểm tra:
-   - `https://pctt.avuonghydro.com/` → có tab **🏠 Người dân** đứng đầu. Trên điện thoại, trang tự mở tab này.
-   - `https://pctt.avuonghydro.com/#nguoidan` → mở thẳng tab Người dân. Dùng link này khi gửi cho người dân.
+   - `https://pctt.avuonghydro.com/` → có tab **🛟 An toàn hạ du** đứng đầu. Trên điện thoại, trang tự mở tab này.
+   - `https://pctt.avuonghydro.com/#antoan` → mở thẳng tab An toàn hạ du. Dùng link này khi gửi cho người dân.
    - `https://pctt.avuonghydro.com/nguoidan.html` → trang hướng dẫn đầy đủ.
    - Dán link vào Zalo để xem có hiện ảnh `og-image.jpg` không. Zalo lưu bộ nhớ đệm, nếu chưa hiện thì thêm `?v=2` vào cuối link.
 4. Muốn mở tab "Tổng quan" như cũ trên điện thoại: đặt `openOnMobile: false` trong `ND_CONFIG`.
