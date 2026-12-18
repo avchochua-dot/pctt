@@ -5,7 +5,7 @@
  *   (nguoidan.js tự giữ bản số liệu gần nhất trong máy).
  * Khi sửa file này, tăng VERSION để điện thoại người dân nhận bản mới.
  */
-const VERSION = 'avc-nd-v1.2.0';
+const VERSION = 'avc-nd-v1.3.0';
 const SHELL = ['./nguoidan.html', './nguoidan.js', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './qr-nguoidan.png', './logo-avc.png'];
 
 self.addEventListener('install', (e) => {
@@ -25,7 +25,8 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;          // API ngoài: không can thiệp
-  if (url.pathname.endsWith('thongbao.json')) return;        // thông báo: luôn lấy mới
+  if (url.pathname.endsWith('thongbao.json') || url.pathname.endsWith('videos.json')) return; // luôn lấy mới
+  if (url.pathname.includes('/video/') || req.headers.has('range')) return;              // video: để trình duyệt tự tải
 
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     e.respondWith(

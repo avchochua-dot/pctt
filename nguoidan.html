@@ -132,6 +132,21 @@ details.qa .a p{margin:6px 0}
 .share-box img{width:170px;height:170px;border-radius:14px;border:1px solid var(--edge);background:#fff;padding:8px}
 .share-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .toast{font-weight:800;color:#15803d;min-height:24px;margin-top:6px}
+/* video */
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vcard{background:#fff;border:1px solid var(--edge);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.vbox{position:relative;aspect-ratio:16/9;background:#072c4f}
+.vbox video,.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vplay{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:linear-gradient(135deg,#0b5fa5,#072c4f) center/cover no-repeat;display:grid;place-items:center}
+.vplay span{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:28px;color:#0b5fa5;box-shadow:0 8px 24px rgba(0,0,0,.35);padding-left:5px}
+.vplay b{position:absolute;left:12px;top:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px}
+.vplay i{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:1px 7px;font-size:12.5px;font-style:normal;font-weight:800}
+.vbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vbody h3{margin:0;font-size:16.5px;line-height:1.3}
+.vbody p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.vbody .btn{align-self:flex-start;min-height:38px;padding:6px 12px;font-size:14px}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.vgrid{grid-template-columns:1fr}}
 /* footer */
 footer{background:#072c4f;color:#cfe3f5;padding:26px 0 30px;font-size:14px}
 footer a{color:#fff}
@@ -175,6 +190,7 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
       <a href="#can-nho">5 điều cần nhớ</a>
       <a href="#tinh-huong">Khi có lũ, làm gì?</a>
       <a href="#moc-bao-dong">Mốc báo động</a>
+      <a href="#video" id="nav-video" hidden>Video</a>
       <a href="#hoi-dap">Hỏi – đáp</a>
       <a href="#lien-he">Liên hệ khẩn cấp</a>
       <a href="#chia-se">Lưu & chia sẻ</a>
@@ -298,6 +314,14 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
         <li>Lưu sẵn số khẩn cấp (mục Liên hệ) và lưu trang này ra màn hình điện thoại.</li>
       </ul></div>
     </details>
+  </div>
+</section>
+
+<section class="sec" id="video" aria-labelledby="h-video" hidden>
+  <div class="container">
+    <h2 class="sec-h" id="h-video">🎬 Video hướng dẫn</h2>
+    <p class="sec-p">Video ngắn, dễ hiểu. Bấm để xem, hoặc chia sẻ cho người thân qua Zalo.</p>
+    <div class="vgrid" id="vgrid"></div>
   </div>
 </section>
 
@@ -442,7 +466,7 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
       <a href="./#tongquan">🏠 Trang chủ – số liệu chuyên sâu</a><br>
       <a href="https://pctt.danang.gov.vn/" target="_blank" rel="noopener">Ban Chỉ huy PCTT Đà Nẵng</a><br>
       <a href="#hoi-dap">Hỏi – đáp</a> · <a href="#lien-he">Liên hệ</a>
-      <p style="margin:8px 0 0;opacity:.75">© 2026 A Vuong Hydropower JSC · Trang An toàn hạ du v1.2</p>
+      <p style="margin:8px 0 0;opacity:.75">© 2026 A Vuong Hydropower JSC · Trang An toàn hạ du v1.3</p>
     </div>
   </div>
 </footer>
@@ -538,6 +562,36 @@ window.ND_CONTACTS = [
       filterFaq();
     });
   });
+
+  /* Video hướng dẫn: đọc videos.json, chỉ hiện video đã có file hoặc YouTube */
+  function ytId(v){ var m = String(v||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(v||'') ? v : ''); }
+  fetch('videos.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    var list = ((j && j.videos) || []).filter(function(v){ return v.src || ytId(v.youtube); });
+    if (!list.length) return;
+    $('#video').hidden = false; $('#nav-video').hidden = false;
+    $('#vgrid').innerHTML = list.map(function(v){
+      var yt = ytId(v.youtube), poster = v.poster || (yt ? 'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg' : '');
+      return '<article class="vcard" id="video-'+esc(v.id)+'"><div class="vbox">' +
+        '<button type="button" class="vplay" data-id="'+esc(v.id)+'" aria-label="Xem video: '+esc(v.title)+'"'+(poster?' style="background-image:url(\''+esc(poster)+'\')"':'')+'><b>'+esc(v.id)+'</b><span>▶</span>'+(v.duration?'<i>'+esc(v.duration)+'</i>':'')+'</button></div>' +
+        '<div class="vbody"><h3>'+esc(v.title)+'</h3><p>'+esc(v.desc||'')+'</p><button type="button" class="btn" data-vshare="'+esc(v.id)+'">↗ Chia sẻ video</button></div></article>';
+    }).join('');
+    var byId = {}; list.forEach(function(v){ byId[v.id] = v; });
+    $('#vgrid').addEventListener('click', function(e){
+      var pl = e.target.closest('.vplay'), sh = e.target.closest('[data-vshare]');
+      if (pl){
+        var v = byId[pl.dataset.id], yt = ytId(v.youtube), box = pl.parentNode;
+        box.innerHTML = yt
+          ? '<iframe src="https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0" title="'+esc(v.title)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
+          : '<video src="'+esc(v.src)+'" controls autoplay playsinline preload="metadata"'+(v.poster?' poster="'+esc(v.poster)+'"':'')+'></video>';
+      }
+      if (sh){
+        var vv = byId[sh.dataset.vshare], link = pageUrl + '#video-' + vv.id, text = vv.title + ' – Thủy điện A Vương';
+        if (navigator.share) navigator.share({ title: text, text: text, url: link }).catch(function(){});
+        else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + link).then(function(){ sh.textContent = '✓ Đã sao chép link'; setTimeout(function(){ sh.textContent = '↗ Chia sẻ video'; }, 2500); });
+      }
+    });
+    if (location.hash.indexOf('#video') === 0){ var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  }).catch(function(){});
 
   /* Đánh dấu mục đang xem trên thanh menu */
   if ('IntersectionObserver' in window){

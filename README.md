@@ -1,6 +1,8 @@
 # Nâng cấp truyền thông cộng đồng — pctt.avuonghydro.com
 
-Gói v1.2 · 18/12/2026
+Gói v1.3 · 18/12/2026
+
+**v1.3:** thêm mục **🎬 Video hướng dẫn** trên `nguoidan.html`, đọc từ `videos.json` (V1–V6). Mục tự ẩn khi chưa có video; điền `src` (file `video/V1.mp4`, dưới 25 MB) hoặc `youtube` (mã hay link) là hiện. Link chia sẻ từng video: `nguoidan.html#video-V1`.
 
 **v1.2 (V9.13):** tab đổi tên thành **🛟 An toàn hạ du**; link chia sẻ chính `pctt.avuonghydro.com/#antoan` (link cũ `#nguoidan` vẫn dùng được); trang `nguoidan.html` đổi tiêu đề thành “An toàn hạ du sông Vu Gia” (giữ tên file để QR đã in không hỏng). · Thủy điện A Vương
 

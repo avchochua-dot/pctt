@@ -1,0 +1,59 @@
+{
+  "_huong_dan": "Điền src (ví dụ video/V1.mp4) HOẶC youtube (mã video, ví dụ dQw4w9WgXcQ, hoặc cả đường link). poster: ảnh bìa (ví dụ video/V1.jpg), để trống cũng được. Video nào chưa có src/youtube sẽ tự ẩn.",
+  "videos": [
+    {
+      "id": "V1",
+      "title": "Xem mực nước sông Vu Gia ngay trên điện thoại",
+      "desc": "Cách mở, đọc màu sắc, lưu trang và chia sẻ thông báo qua Zalo.",
+      "duration": "2:25",
+      "src": "",
+      "youtube": "",
+      "poster": ""
+    },
+    {
+      "id": "V2",
+      "title": "Vì sao hồ thủy điện phải xả lũ?",
+      "desc": "Lũ do mưa sinh ra; hồ giữ bớt nước lũ; khi hồ đầy phải xả theo quy trình, có thông báo trước.",
+      "duration": "2:30",
+      "src": "",
+      "youtube": "",
+      "poster": ""
+    },
+    {
+      "id": "V3",
+      "title": "Mốc báo động lũ I, II, III",
+      "desc": "Ý nghĩa từng mức báo động tại Hội Khách, Ái Nghĩa và việc cần làm.",
+      "duration": "2:20",
+      "src": "",
+      "youtube": "",
+      "poster": ""
+    },
+    {
+      "id": "V4",
+      "title": "Khi nghe thông báo xả lũ – 5 việc làm ngay",
+      "desc": "Video ngắn để chia sẻ cho người thân vùng hạ du.",
+      "duration": "1:20",
+      "src": "",
+      "youtube": "",
+      "poster": ""
+    },
+    {
+      "id": "V5",
+      "title": "Chuẩn bị trước mùa mưa lũ",
+      "desc": "Túi đồ khẩn cấp, dấu hiệu sạt lở, xử lý khi nước lên và khi có lệnh sơ tán.",
+      "duration": "2:15",
+      "src": "",
+      "youtube": "",
+      "poster": ""
+    },
+    {
+      "id": "V6",
+      "title": "Mùa khô: hồ thủy điện cấp nước cho hạ du thế nào?",
+      "desc": "Nước phát điện trả lại sông; vận hành mùa cạn theo quy trình.",
+      "duration": "1:55",
+      "src": "",
+      "youtube": "",
+      "poster": ""
+    }
+  ]
+}
