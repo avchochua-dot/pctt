@@ -145,34 +145,34 @@ details.qa .a p{margin:6px 0}
 .share-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .toast{font-weight:800;color:var(--ok-ink);min-height:24px;margin-top:6px}
 /* video */
-.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.vcard{background:var(--card);border:1px solid var(--edge);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.vfeat{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:0;background:var(--card);border:1px solid var(--edge);border-radius:20px;overflow:hidden;margin-bottom:16px}
+.vfeat .vbody{padding:22px 24px;justify-content:center}
+.vfeat .vbody h3{font-size:clamp(20px,2vw,26px)}
+.vfeat .vbody p{flex:0;font-size:16px}
+.vtag{align-self:flex-start;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#1f1600;background:var(--gold);border-radius:999px;padding:4px 10px}
+.vmeta{font-size:13.5px;color:var(--muted);font-weight:700}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.vcard{background:var(--card);border:1px solid var(--edge);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.vcard:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.vcard.hl,.vfeat.hl{outline:3px solid var(--gold);outline-offset:2px}
 .vbox{position:relative;aspect-ratio:16/9;background:#072c4f}
 .vbox video,.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.vplay{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:linear-gradient(135deg,#0b5fa5,#072c4f) center/cover no-repeat;display:grid;place-items:center}
-.vplay span{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:28px;color:#0b5fa5;box-shadow:0 8px 24px rgba(0,0,0,.35);padding-left:5px}
-.vplay b{position:absolute;left:12px;top:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px}
-.vplay i{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:1px 7px;font-size:12.5px;font-style:normal;font-weight:800}
-.vbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.vbody h3{margin:0;font-size:16.5px;line-height:1.3}
+.vplay{position:absolute;inset:0;width:100%;border:0;padding:0 0 12px 12px;cursor:pointer;background:#072c4f center/cover no-repeat;display:flex;align-items:flex-end;justify-content:flex-start;font:inherit}
+.vplay:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}
+.vplay span{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 12px;border-radius:999px;background:#d62828;color:#fff;font-size:15px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.4);transition:transform .15s}
+.vfeat .vplay span{height:52px;font-size:18px;padding:0 22px 0 16px}
+.vplay:hover span{transform:scale(1.06)}
+.vplay b{position:absolute;z-index:1;left:12px;top:10px;background:rgba(11,95,165,.92);color:#fff;border-radius:8px;padding:2px 9px;font-size:13px}
+.vplay i{position:absolute;z-index:1;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;border-radius:6px;padding:1px 7px;font-size:12.5px;font-style:normal;font-weight:800}
+.vnext{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:rgba(4,17,30,.82);color:#fff;text-align:center;padding:16px}
+.vnext button{margin-top:10px}
+.vbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.vbody h3{margin:0;font-size:17px;line-height:1.3}
 .vbody p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
-.vbody .btn{align-self:flex-start;min-height:38px;padding:6px 12px;font-size:14px}
-@media(min-width:1200px){
-  #tinh-huong .container{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;align-items:start}
-  #tinh-huong .container>.sec-h,#tinh-huong .container>.sec-p{grid-column:1/-1}
-  details.sit+details.sit{margin-top:0}
-  #faq-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;align-items:start}
-  details.qa+details.qa{margin-top:0}
-  .remember ol{columns:2;column-gap:40px}.remember li{break-inside:avoid}
-  .contacts{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-html[data-theme=dark] .hero{background:linear-gradient(135deg,#0e3a63 0%,#0a2a48 60%,#061a2e 100%);border-bottom:1px solid var(--edge)}
-html[data-theme=dark] .ct.urgent .n,html[data-theme=dark] .btn.red{filter:saturate(1.05)}
-html[data-theme=dark] .ct.urgent .n{color:#ff8b98}
-html[data-theme=dark] footer{background:#04111e;border-top:1px solid var(--edge)}
-html[data-theme=dark] .quick a:hover{box-shadow:0 6px 18px rgba(0,0,0,.35)}
-@media(max-width:900px){.vgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.vgrid{grid-template-columns:1fr}}
+.vact{display:flex;gap:8px;flex-wrap:wrap}
+.vact .btn{min-height:40px;padding:6px 12px;font-size:14px}
+@media(min-width:1500px){.vgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:900px){.vfeat{grid-template-columns:1fr}}
 /* footer */
 footer{background:#072c4f;color:#cfe3f5;padding:26px 0 30px;font-size:14px}
 footer a{color:#fff}
@@ -215,9 +215,9 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
     <nav class="nav" aria-label="Mục lục trang">
       <a href="#tinh-hinh">Tình hình hôm nay</a>
       <a href="#can-nho">5 điều cần nhớ</a>
+      <a href="#video" id="nav-video" hidden>🎬 Video</a>
       <a href="#tinh-huong">Khi có lũ, làm gì?</a>
       <a href="#moc-bao-dong">Mốc báo động</a>
-      <a href="#video" id="nav-video" hidden>Video</a>
       <a href="#hoi-dap">Hỏi – đáp</a>
       <a href="#lien-he">Liên hệ khẩn cấp</a>
       <a href="#chia-se">Lưu & chia sẻ</a>
@@ -254,7 +254,7 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
       <a href="#nha-toi"><span>🏠</span>Nhà tôi ngập ở mức nào?</a>
       <a href="#hoi-dap"><span>❓</span>Vì sao hồ xả lũ?</a>
       <a href="#lien-he"><span>☎️</span>Gọi khẩn cấp</a>
-      <a href="#chia-se"><span>📲</span>Lưu trang về điện thoại</a>
+      <a href="#video"><span>🎬</span>Xem video hướng dẫn</a>
     </div>
   </div>
 </section>
@@ -274,7 +274,16 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
   </div>
 </section>
 
-<section class="sec alt" id="tinh-huong" aria-labelledby="h-sit">
+<section class="sec alt" id="video" aria-labelledby="h-video" hidden>
+  <div class="container">
+    <h2 class="sec-h" id="h-video">🎬 Video hướng dẫn</h2>
+    <p class="sec-p">Video ngắn, dễ hiểu do Thủy điện A Vương thực hiện. Bấm để xem ngay trên trang, chia sẻ cho người thân qua Zalo, hoặc tải về máy để xem khi không có mạng.</p>
+    <div id="vfeat"></div>
+    <div class="vgrid" id="vgrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="tinh-huong" aria-labelledby="h-sit">
   <div class="container">
     <h2 class="sec-h" id="h-sit">Khi có lũ, làm gì?</h2>
     <p class="sec-p">Hướng dẫn ngắn cho từng tình huống. Bấm để mở.</p>
@@ -344,15 +353,9 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
   </div>
 </section>
 
-<section class="sec" id="video" aria-labelledby="h-video" hidden>
-  <div class="container">
-    <h2 class="sec-h" id="h-video">🎬 Video hướng dẫn</h2>
-    <p class="sec-p">Video ngắn, dễ hiểu. Bấm để xem, hoặc chia sẻ cho người thân qua Zalo.</p>
-    <div class="vgrid" id="vgrid"></div>
-  </div>
-</section>
 
-<section class="sec" id="moc-bao-dong" aria-labelledby="h-bd">
+
+<section class="sec alt" id="moc-bao-dong" aria-labelledby="h-bd">
   <div class="container">
     <h2 class="sec-h" id="h-bd">Mốc báo động lũ là gì?</h2>
     <p class="sec-p">Mốc báo động là mực nước quy định tại trạm thủy văn để báo mức độ nguy hiểm của lũ. Mực nước càng vượt mốc cao, vùng ngập càng rộng. Trên sông Vu Gia có hai trạm được theo dõi trên trang này:</p>
@@ -379,7 +382,7 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
   </div>
 </section>
 
-<section class="sec alt" id="hoi-dap" aria-labelledby="h-faq">
+<section class="sec" id="hoi-dap" aria-labelledby="h-faq">
   <div class="container">
     <h2 class="sec-h" id="h-faq">Hỏi – đáp</h2>
     <p class="sec-p">Những câu hỏi người dân thường quan tâm về hồ thủy điện và lũ hạ du.</p>
@@ -450,7 +453,7 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
   </div>
 </section>
 
-<section class="sec" id="lien-he" aria-labelledby="h-ct">
+<section class="sec alt" id="lien-he" aria-labelledby="h-ct">
   <div class="container">
     <h2 class="sec-h" id="h-ct">Liên hệ khẩn cấp</h2>
     <p class="sec-p">Bấm vào số để gọi ngay.</p>
@@ -458,7 +461,7 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
   </div>
 </section>
 
-<section class="sec alt" id="chia-se" aria-labelledby="h-share">
+<section class="sec" id="chia-se" aria-labelledby="h-share">
   <div class="container">
     <h2 class="sec-h" id="h-share">Lưu trang về điện thoại & chia sẻ</h2>
     <div class="share-box">
@@ -493,7 +496,7 @@ footer .fgrid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
       <a href="./#tongquan">🏠 Trang chủ – số liệu chuyên sâu</a><br>
       <a href="https://pctt.danang.gov.vn/" target="_blank" rel="noopener">Ban Chỉ huy PCTT Đà Nẵng</a><br>
       <a href="#hoi-dap">Hỏi – đáp</a> · <a href="#lien-he">Liên hệ</a>
-      <p style="margin:8px 0 0;opacity:.75">© 2026 A Vuong Hydropower JSC · Trang An toàn hạ du v1.4</p>
+      <p style="margin:8px 0 0;opacity:.75">© 2026 A Vuong Hydropower JSC · Trang An toàn hạ du v1.5</p>
     </div>
   </div>
 </footer>
@@ -510,7 +513,7 @@ window.ND_CONTACTS = [
   { ic: '🚒', name: 'Cứu hỏa – cứu nạn cứu hộ', note: 'Cháy nổ, cứu hộ', tel: '114', urgent: true }
 ];
 </script>
-<script src="nguoidan.js?v=1.3.0" defer></script>
+<script src="nguoidan.js?v=1.4.0" defer></script>
 <script>
 (function(){
   'use strict';
@@ -605,34 +608,59 @@ window.ND_CONTACTS = [
     });
   });
 
-  /* Video hướng dẫn: đọc videos.json, chỉ hiện video đã có file hoặc YouTube */
+  /* Video hướng dẫn: đọc videos.json; video nổi bật (featured) hiện to, các video khác xếp lưới */
   function ytId(v){ var m = String(v||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(v||'') ? v : ''); }
   fetch('videos.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     var list = ((j && j.videos) || []).filter(function(v){ return v.src || ytId(v.youtube); });
     if (!list.length) return;
     $('#video').hidden = false; $('#nav-video').hidden = false;
-    $('#vgrid').innerHTML = list.map(function(v){
-      var yt = ytId(v.youtube), poster = v.poster || (yt ? 'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg' : '');
-      return '<article class="vcard" id="video-'+esc(v.id)+'"><div class="vbox">' +
-        '<button type="button" class="vplay" data-id="'+esc(v.id)+'" aria-label="Xem video: '+esc(v.title)+'"'+(poster?' style="background-image:url(\''+esc(poster)+'\')"':'')+'><b>'+esc(v.id)+'</b><span>▶</span>'+(v.duration?'<i>'+esc(v.duration)+'</i>':'')+'</button></div>' +
-        '<div class="vbody"><h3>'+esc(v.title)+'</h3><p>'+esc(v.desc||'')+'</p><button type="button" class="btn" data-vshare="'+esc(v.id)+'">↗ Chia sẻ video</button></div></article>';
+    var byId = {}; list.forEach(function(v, i){ v._i = i; byId[v.id] = v; });
+    var feat = list.filter(function(v){ return v.featured; })[0];
+    function poster(v){ var yt = ytId(v.youtube); return v.poster || (yt ? 'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg' : ''); }
+    function box(v){
+      var p = poster(v);
+      return '<div class="vbox"><button type="button" class="vplay" data-id="'+esc(v.id)+'" aria-label="Xem video: '+esc(v.title)+'"'+(p?' style="background-image:url(\''+esc(p)+'\')"':'')+'><b>'+esc(v.id)+'</b><span>▶ Xem video</span>'+(v.duration?'<i>'+esc(v.duration)+'</i>':'')+'</button></div>';
+    }
+    function acts(v){
+      return '<div class="vact"><button type="button" class="btn" data-vshare="'+esc(v.id)+'">↗ Chia sẻ</button>' +
+        (v.src ? '<a class="btn" href="'+esc(v.src)+'" download="'+esc(v.id)+' - '+esc(v.title)+'.mp4">⬇ Tải về'+(v.sizeMB?' ('+String(v.sizeMB).replace('.',',')+' MB)':'')+'</a>' : '') + '</div>';
+    }
+    if (feat){
+      $('#vfeat').innerHTML = '<article class="vfeat" id="video-'+esc(feat.id)+'">'+box(feat)+'<div class="vbody"><span class="vtag">Xem trước tiên</span><h3>'+esc(feat.title)+'</h3><div class="vmeta">'+esc(feat.id)+' · '+esc(feat.duration||'')+'</div><p>'+esc(feat.desc||'')+'</p>'+acts(feat)+'</div></article>';
+    }
+    $('#vgrid').innerHTML = list.filter(function(v){ return v !== feat; }).map(function(v){
+      return '<article class="vcard" id="video-'+esc(v.id)+'">'+box(v)+'<div class="vbody"><h3>'+esc(v.title)+'</h3><p>'+esc(v.desc||'')+'</p>'+acts(v)+'</div></article>';
     }).join('');
-    var byId = {}; list.forEach(function(v){ byId[v.id] = v; });
-    $('#vgrid').addEventListener('click', function(e){
+
+    function play(v, autoplay){
+      document.querySelectorAll('#video video').forEach(function(x){ x.pause(); });
+      var art = document.getElementById('video-'+v.id), bx = art.querySelector('.vbox'), yt = ytId(v.youtube);
+      if (yt){ bx.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0" title="'+esc(v.title)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; return; }
+      bx.innerHTML = '<video src="'+esc(v.src)+'" controls playsinline preload="metadata"'+(v.poster?' poster="'+esc(v.poster)+'"':'')+(autoplay?' autoplay':'')+'></video>';
+      var el = bx.querySelector('video');
+      el.addEventListener('play', function(){ document.querySelectorAll('#video video').forEach(function(x){ if (x !== el) x.pause(); }); });
+      el.addEventListener('ended', function(){
+        var nx = list[(v._i + 1) % list.length]; if (nx === v) return;
+        var ov = document.createElement('div'); ov.className = 'vnext';
+        ov.innerHTML = '<div><div style="font-weight:800;opacity:.85">Xem tiếp</div><div style="font-size:18px;font-weight:900;margin-top:4px">'+esc(nx.id)+' · '+esc(nx.title)+'</div><button type="button" class="btn primary">▶ Phát</button> <button type="button" class="btn">Xem lại</button></div>';
+        bx.appendChild(ov);
+        var bs = ov.querySelectorAll('button');
+        bs[0].addEventListener('click', function(){ ov.remove(); document.getElementById('video-'+nx.id).scrollIntoView({ block: 'center' }); play(nx, true); });
+        bs[1].addEventListener('click', function(){ ov.remove(); el.currentTime = 0; el.play(); });
+      });
+    }
+    $('#video').addEventListener('click', function(e){
       var pl = e.target.closest('.vplay'), sh = e.target.closest('[data-vshare]');
-      if (pl){
-        var v = byId[pl.dataset.id], yt = ytId(v.youtube), box = pl.parentNode;
-        box.innerHTML = yt
-          ? '<iframe src="https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0" title="'+esc(v.title)+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
-          : '<video src="'+esc(v.src)+'" controls autoplay playsinline preload="metadata"'+(v.poster?' poster="'+esc(v.poster)+'"':'')+'></video>';
-      }
+      if (pl) play(byId[pl.dataset.id], true);
       if (sh){
         var vv = byId[sh.dataset.vshare], link = pageUrl + '#video-' + vv.id, text = vv.title + ' – Thủy điện A Vương';
+        var done = function(m){ var o = sh.textContent; sh.textContent = m; setTimeout(function(){ sh.textContent = o; }, 2500); };
         if (navigator.share) navigator.share({ title: text, text: text, url: link }).catch(function(){});
-        else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + link).then(function(){ sh.textContent = '✓ Đã sao chép link'; setTimeout(function(){ sh.textContent = '↗ Chia sẻ video'; }, 2500); });
+        else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + link).then(function(){ done('✓ Đã sao chép link'); });
       }
     });
-    if (location.hash.indexOf('#video') === 0){ var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+    if (/^#video-/.test(location.hash)){ var t = document.getElementById(location.hash.slice(1)); if (t){ t.classList.add('hl'); setTimeout(function(){ t.scrollIntoView({ block: 'center' }); }, 300); } }
+    else if (location.hash === '#video'){ setTimeout(function(){ $('#video').scrollIntoView(); }, 300); }
   }).catch(function(){});
 
   /* Đánh dấu mục đang xem trên thanh menu */

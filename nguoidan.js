@@ -1,6 +1,6 @@
 /*!
  * nguoidan.js — Tab "An toàn hạ du" · AVC Hydro Monitor
- * Phiên bản 1.3.0 · 12/2026 · Công ty CP Thủy điện A Vương
+ * Phiên bản 1.4.0 · 12/2026 · Công ty CP Thủy điện A Vương
  *
  * Cách dùng:
  *  1) Trên trang chính (index.html): thêm trước </body>
@@ -19,7 +19,7 @@
 
   /* ===================== 1. CẤU HÌNH ===================== */
   var DEFAULTS = {
-    version: '1.3.0',
+    version: '1.4.0',
     logoUrl: 'logo-avc.png',
     supabaseUrl: 'https://ycthhachfxczwkburnfa.supabase.co',
     supabaseKey: 'sb_publishable_Q0KbTLPBE4owO72Mz-GN6A_khF9z_Ss',
@@ -312,12 +312,12 @@
     '.nd-res-i.main{border-width:2px;border-color:var(--nd-accent)}',
     '.nd-res-n{font-weight:900;font-size:15px}.nd-res-s{font-size:13px;font-weight:800;margin:3px 0}.nd-res-s.spill{color:#c2410c}.nd-root[data-theme=dark] .nd-res-s.spill{color:#ffb27a}.nd-res-s.ok{color:#15803d}.nd-root[data-theme=dark] .nd-res-s.ok{color:#6ee7a8}',
     '.nd-res-d{font-size:12.5px;color:var(--nd-muted);line-height:1.45}',
-    '.nd-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}',
+    '.nd-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}',
     '.nd-actions .nd-btn{min-height:56px;flex-direction:column;gap:2px;font-size:14px;text-align:center}.nd-actions .nd-btn span{font-size:22px}',
     '.nd-foot{font-size:12.5px;color:var(--nd-muted);line-height:1.55}',
     '.nd-toast{font-size:13px;font-weight:700;margin-left:6px}',
     '.nd-skel{padding:30px;text-align:center;color:var(--nd-muted);font-weight:700}',
-    '@media(max-width:820px){.nd-grid2{grid-template-columns:1fr}.nd-res{grid-template-columns:repeat(2,minmax(0,1fr))}.nd-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.nd-head-r{text-align:left}}',
+    '@media(max-width:820px){.nd-grid2{grid-template-columns:1fr}.nd-res{grid-template-columns:repeat(2,minmax(0,1fr))}.nd-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.nd-actions .nd-btn.primary{grid-column:span 2}.nd-head-r{text-align:left}}',
     '@media(max-width:380px){.nd-level b{font-size:38px}}',
     /* tích hợp trang chính */
     '#view-nguoidan{margin-top:12px}',
@@ -446,6 +446,7 @@
       '<a class="nd-btn" href="' + g + '#tinh-huong"><span>🚨</span>Khi có lũ, làm gì?</a>' +
       '<a class="nd-btn" href="' + g + '#moc-bao-dong"><span>📏</span>Mốc báo động là gì?</a>' +
       '<a class="nd-btn" href="' + g + '#hoi-dap"><span>❓</span>Hỏi – đáp</a>' +
+      '<a class="nd-btn" href="' + g + '#video"><span>🎬</span>Video hướng dẫn</a>' +
       '<a class="nd-btn primary" href="' + g + '#lien-he"><span>☎️</span>Số điện thoại khẩn cấp</a></nav>';
   }
 

@@ -1,6 +1,10 @@
 # Nâng cấp truyền thông cộng đồng — pctt.avuonghydro.com
 
-Gói v1.3 · 18/12/2026
+Gói v1.5 · 18/12/2026
+
+**v1.5:** đã đưa 6 video V1–V6 vào thư mục `video/` (MP4 + ảnh bìa JPG). Mục 🎬 Video: video nổi bật (`featured`) hiện to, các video khác xếp lưới; xem ngay trên trang, tự gợi ý “Xem tiếp”, nút Chia sẻ và Tải về. Tab An toàn hạ du có thêm nút 🎬 Video hướng dẫn. Đổi video nổi bật: sửa `featured` trong `videos.json`. Nếu lượt xem tăng mạnh (GitHub Pages khuyến nghị dưới 100 GB/tháng), đưa video lên YouTube rồi điền `youtube` thay cho `src`.
+
+**v1.4:** giao diện sáng/tối (mặc định tối), trang rộng tới 1560 px.
 
 **v1.3:** thêm mục **🎬 Video hướng dẫn** trên `nguoidan.html`, đọc từ `videos.json` (V1–V6). Mục tự ẩn khi chưa có video; điền `src` (file `video/V1.mp4`, dưới 25 MB) hoặc `youtube` (mã hay link) là hiện. Link chia sẻ từng video: `nguoidan.html#video-V1`.
 
