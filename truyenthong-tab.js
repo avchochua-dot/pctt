@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var CFG = { data: 'truyenthong.json', pageSize: 12, banner: 'img/hoavuong-toancanh-1280.jpg' };
+  var CFG = { data: 'truyenthong.json', pageSize: 12, banner: 'img/hoavuong-toancanh-1280.jpg', fbPage: 'https://www.facebook.com/avuongjsc', youtube: 'https://www.youtube.com/@AVuongCompany' };
   var TAB_ID = 'tabTruyenThong', VIEW_ID = 'view-truyenthong', HASH = '#truyenthong';
   var ICON = '<svg class="tt-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 6.2v3.6h2l4.5 3V3.2l-4.5 3zM11.3 5.6a3.2 3.2 0 0 1 0 4.8M12.9 4a5.4 5.4 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CAT_COLOR = { pctt: '#f59e0b', vanhanh: '#38bdf8', ansinh: '#34d399' };
@@ -51,8 +51,17 @@
     '.tt-card.row{flex-direction:row}.tt-card.row .tt-img{aspect-ratio:auto;width:42%;flex:none;min-height:130px}.tt-card.row h3{font-size:14.5px}',
     '.tt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}',
     '.tt-empty{padding:26px;text-align:center;color:#a9c8dc;border:1px dashed #2e5570;border-radius:14px}',
+    '.tt-layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:12px;align-items:start}',
+    '.tt-fb{position:sticky;top:var(--tt-top,120px);border:1px solid #284b65;background:#0b2941;border-radius:14px;padding:10px;min-width:0}',
+    '.tt-fb h3{margin:2px 2px 8px;font-size:14.5px;display:flex;align-items:center;gap:8px}.tt-fb h3 svg{width:18px;height:18px;flex:none}',
+    '.tt-fb p{margin:0 2px 8px;font-size:12px;color:#a9c8dc;line-height:1.45}',
+    '.tt-fbf{border-radius:10px;overflow:hidden;background:#fff;min-height:200px}.tt-fbf iframe{display:block;width:100%;border:0}',
+    '.tt-fbl{display:flex;gap:6px;margin-top:8px}.tt-fbl a{flex:1;text-align:center;text-decoration:none;border-radius:9px;padding:8px 6px;font-size:12.5px;font-weight:850}',
+    '.tt-fbl .fb{background:#1877f2;color:#fff}.tt-fbl .yt{background:#ff0033;color:#fff}',
+    '.tt-post{border:1px solid #284b65;background:#fff;border-radius:14px;overflow:hidden;min-height:300px}.tt-post iframe{display:block;width:100%;border:0;min-height:520px}',
     '.tt-loadmore{display:block;margin:12px auto 2px;border:1px solid #3a6f94;background:#0b2941;color:#d8efff;border-radius:10px;padding:9px 18px;font:inherit;font-size:13.5px;font-weight:850;cursor:pointer}',
     '.tt-foot{margin-top:12px;font-size:12px;color:#8fb0c4;line-height:1.55;padding:0 4px}.tt-foot a{color:#8fd0ff}',
+    '@media(max-width:1180px){.tt-layout{grid-template-columns:1fr}.tt-fb{position:static;order:-1}}',
     '@media(max-width:900px){.tt-feat{grid-template-columns:1fr}.tt-search{margin-left:0;flex:1 1 100%}}',
     '@media(max-width:600px){.tt-wrap{padding:8px;border-radius:14px}.tt-hero{padding:24px 18px 20px}.tt-hero p{font-size:13.5px}.tt-num{min-width:0;flex:1}.tt-card.row .tt-img{width:38%}.tt-chip{padding:6px 10px;font-size:12.5px}}'
   ].join('\n');
@@ -118,13 +127,25 @@
       '<div class="tt-tools"><div class="tt-chips" role="group" aria-label="Lọc theo chủ đề">' + chip('all', 'Tất cả', '', items.length) +
       (data.categories || []).map(function (c) { return chip(c.id, c.name, CAT_COLOR[c.id] || '#94a3b8', items.filter(function (x) { return x.cat === c.id; }).length); }).join('') + '</div>' +
       '<input class="tt-search" type="search" placeholder="Tìm bài viết (vd: cắt lũ, nhà Đại đoàn kết)…" aria-label="Tìm bài viết"></div>' +
-      '<div data-k="feat"></div><div class="tt-grid" data-k="grid"></div><div data-k="more"></div>' +
+      '<div class="tt-layout"><div class="tt-main"><div data-k="feat"></div><div class="tt-grid" data-k="grid"></div><div data-k="more"></div></div>' +
+      '<aside class="tt-fb" aria-label="Fanpage Công ty CP Thủy điện A Vương"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path d="M13.4 19.5v-6.2h2.1l.3-2.5h-2.4V9.3c0-.7.2-1.2 1.2-1.2h1.3V5.9c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.7v2.5h2.1v6.2z" fill="#fff"/></svg>Fanpage Thủy điện A Vương</h3>' +
+      '<p>Hình ảnh, hoạt động mới nhất đăng trên Facebook của Công ty. Cuộn trong khung để xem thêm.</p><div class="tt-fbf" data-k="fb"></div>' +
+      '<div class="tt-fbl"><a class="fb" href="' + CFG.fbPage + '" target="_blank" rel="noopener">Mở Fanpage ↗</a><a class="yt" href="' + CFG.youtube + '" target="_blank" rel="noopener">Kênh YouTube ↗</a></div></aside></div>' +
       '<div class="tt-foot">Bài viết đăng trên trang của <a href="https://evngenco2.vn/vi/news/tag/a-vuong" target="_blank" rel="noopener">Tổng công ty Phát điện 2 (EVNGENCO2)</a>; bấm vào từng bài để đọc đầy đủ. Ảnh thuộc bài viết gốc.</div>';
     root.addEventListener('click', function (e) {
       var c = e.target.closest('[data-cat]'); if (c) { setCat(c.dataset.cat, true); return; }
       if (e.target.closest('[data-act="more"]')) { limit += CFG.pageSize; renderList(); }
     });
     root.querySelector('.tt-search').addEventListener('input', function (e) { text = e.target.value; limit = CFG.pageSize; renderList(); });
+  }
+  // Khung nhúng chính thức của Facebook (Page Plugin): ảnh luôn lấy trực tiếp từ Facebook, tự có bài mới
+  function mountFb() {
+    var box = root.querySelector('[data-k="fb"]'); if (!box || box.firstChild) return;
+    var w = Math.max(280, Math.min(500, Math.round(box.clientWidth || 380))), h = window.innerWidth <= 1180 ? 620 : 760;
+    var src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(CFG.fbPage) + '&tabs=timeline&width=' + w + '&height=' + h +
+      '&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false&locale=vi_VN';
+    box.innerHTML = '<iframe title="Fanpage Công ty CP Thủy điện A Vương trên Facebook" src="' + src + '" width="' + w + '" height="' + h + '" style="height:' + h + 'px" scrolling="no" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>';
+    var st = document.querySelector('.v9-shell-header'); if (st) root.style.setProperty('--tt-top', (st.offsetHeight + 12) + 'px');
   }
   function chip(id, name, color, n) { return '<button type="button" class="tt-chip" data-cat="' + id + '" aria-pressed="false">' + (color ? '<i style="background:' + color + '"></i>' : '') + esc(name) + ' <small>' + n + '</small></button>'; }
   function setCat(c, push) {
@@ -135,6 +156,9 @@
     renderList();
   }
   function card(x, kind) {
+    if (x.type === 'facebook' && x.embed) {
+      return '<div class="tt-post"><iframe title="' + esc(x.title || 'Bài viết Facebook') + '" src="https://www.facebook.com/plugins/post.php?href=' + encodeURIComponent(x.embed) + '&show_text=true&width=350&locale=vi_VN" width="350" height="560" scrolling="no" loading="lazy" allow="encrypted-media; picture-in-picture; web-share"></iframe></div>';
+    }
     var col = CAT_COLOR[x.cat] || '#94a3b8';
     return '<a class="tt-card' + (kind ? ' ' + kind : '') + '" href="' + esc(x.url) + '" target="_blank" rel="noopener" title="' + esc(x.title) + '">' +
       '<div class="tt-img"><span class="ph">A VƯƠNG</span>' + (x.image ? '<img src="' + esc(x.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer-when-downgrade" onerror="this.remove()">' : '') +
@@ -171,6 +195,7 @@
     if (!root.firstChild) root.innerHTML = '<div class="tt-empty">Đang tải bài viết…</div>';
     load().then(function () {
       if (!root.querySelector('.tt-hero')) build();
+      mountFb();
       setCat(catFromHash() || cat, false);
     });
   }
