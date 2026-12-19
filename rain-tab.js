@@ -264,8 +264,10 @@
     ])).then(function () {
       var L = window.L;
       map = L.map(root.querySelector('.rm-mapc'), { zoomControl: true, attributionControl: true, minZoom: 7, maxZoom: 16 }).setView(CFG.center, CFG.zoom);
-      baseLayers.dark = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap, &copy; CARTO' });
-      baseLayers.light = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap, &copy; CARTO' });
+      var esri = function (n, o) { return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/' + n + '/MapServer/tile/{z}/{y}/{x}', Object.assign({ maxZoom: 16 }, o || {})); };
+      var ESRI_ATT = 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap';
+      baseLayers.dark = L.layerGroup([esri('World_Dark_Gray_Base', { attribution: ESRI_ATT }), esri('World_Dark_Gray_Reference')]);
+      baseLayers.light = L.layerGroup([esri('World_Light_Gray_Base', { attribution: ESRI_ATT }), esri('World_Light_Gray_Reference')]);
       baseLayers.topo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles &copy; Esri' });
       var b = lsGet('rm_base') || 'dark'; if (!baseLayers[b]) b = 'dark';
       baseLayers[b].addTo(map); markBase(b);
