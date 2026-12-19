@@ -47,13 +47,21 @@
     trendEpsM: 0.05,            // |Δ3h| < 5 cm → "ổn định"
     openOnMobile: true,         // điện thoại mở lần đầu sẽ vào tab An toàn hạ du
 
+    // ttb: mã trạm Đài KTTV khu vực Trung Bộ (đọc qua API Vercel ?mode=stations); ref: true = mã trạm đang đối chiếu
+    ttbApi: 'https://av-monitor-reservoir.vercel.app/api/downstream-forecast?mode=stations',
     stations: [
-      { code: 'HOIKHACH', rf: 'HOI_KHACH', col: 'hoi_khach_m', name: 'Hội Khách',
+      { code: 'THANHMY', ttb: '553000', name: 'Thành Mỹ', a1: 15, a2: 19, a3: 22, min: 10, max: 23,
+        area: 'Thượng lưu sông Vu Gia (xã Thạnh Mỹ)' },
+      { code: 'HOIKHACH', ttb: '553100', rf: 'HOI_KHACH', col: 'hoi_khach_m', name: 'Hội Khách',
         a1: 14.5, a2: 15.5, a3: 16.5, peak: 19.32, peakTime: '22:00 29/10/2025', min: 11.5, max: 20.5,
         area: 'Thượng nguồn sông Vu Gia' },
-      { code: 'AINGHIA', rf: 'AI_NGHIA', col: 'ai_nghia_m', name: 'Ái Nghĩa',
+      { code: 'AINGHIA', ttb: '553300', rf: 'AI_NGHIA', col: 'ai_nghia_m', name: 'Ái Nghĩa',
         a1: 6.5, a2: 8.0, a3: 9.0, peak: 10.6, peakTime: '02:00 30/10/2025', min: 3.5, max: 11.5,
-        area: 'Hạ lưu sông Vu Gia' }
+        area: 'Hạ lưu sông Vu Gia' },
+      { code: 'NONGSON', ttb: '553600', name: 'Nông Sơn', a1: 11, a2: 13, a3: 15, min: 3, max: 16,
+        area: 'Trung lưu sông Thu Bồn' },
+      { code: 'CAULAU', ttb: '553700', ref: true, name: 'Câu Lâu', a1: 2, a2: 3, a3: 4, min: -0.5, max: 5,
+        area: 'Hạ lưu sông Thu Bồn' }
     ],
     reservoirs: [
       { id: 1, name: 'A Vương', main: true },
@@ -130,25 +138,56 @@
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } }
 
   /* ===================== 3. ĐỌC DỮ LIỆU ===================== */
-  function loadObs() {
+  function summarize(list) {
+    // list: [{ms, v}] mới nhất trước
+    if (!list.length) return null;
+    var last = list[0], d3 = null, d1 = null;
+    for (var i = 1; i < list.length; i++) {
+      var dt = (last.ms - list[i].ms) / 3600000;
+      if (d1 == null && dt >= 0.9 && dt <= 1.6) d1 = last.v - list[i].v;
+      if (d3 == null && dt >= 2.5 && dt <= 3.6) { d3 = last.v - list[i].v; }
+    }
+    return { level: last.v, ms: last.ms, d1: d1, d3: d3, series: list.slice(0, 13).reverse() };
+  }
+  function loadSb() {
     var u = CFG.supabaseUrl + '/rest/v1/downstream_manual_observations?select=obs_time,obs_hour,hoi_khach_m,ai_nghia_m&order=obs_time.desc&limit=24';
     return getJSON(u, { headers: sbHeaders() }).then(function (rows) {
       var out = {};
       CFG.stations.forEach(function (st) {
+        if (!st.col) return;
         var list = (rows || []).map(function (r) {
           return { ms: toMs(r.obs_hour || r.obs_time), v: num(r[st.col]) };
         }).filter(function (x) { return x.ms != null && x.v != null && x.ms <= Date.now() + 15 * 60000; })
           .sort(function (a, b) { return b.ms - a.ms; });
-        if (!list.length) { out[st.code] = null; return; }
-        var last = list[0], d3 = null, d1 = null;
-        for (var i = 1; i < list.length; i++) {
-          var dt = (last.ms - list[i].ms) / 3600000;
-          if (d1 == null && dt >= 0.9 && dt <= 1.6) d1 = last.v - list[i].v;
-          if (d3 == null && dt >= 2.5 && dt <= 3.6) { d3 = last.v - list[i].v; }
-        }
-        out[st.code] = { level: last.v, ms: last.ms, d1: d1, d3: d3,
-          series: list.slice(0, 13).reverse() };
+        out[st.code] = summarize(list);
       });
+      return out;
+    });
+  }
+  function loadTtb() {
+    return getJSON(CFG.ttbApi, { timeout: 25000 }).then(function (j) {
+      var out = {};
+      ((j && j.stations) || []).forEach(function (s) {
+        var st = CFG.stations.filter(function (x) { return x.ttb && x.ttb === String(s.ttb); })[0]; if (!st) return;
+        var list = (s.series || []).map(function (p) { return { ms: toMs(p.t), v: num(p.v) }; })
+          .filter(function (x) { return x.ms != null && x.v != null && x.ms <= Date.now() + 15 * 60000; })
+          .sort(function (a, b) { return b.ms - a.ms; });
+        out[st.code] = summarize(list);
+      });
+      return out;
+    });
+  }
+  // Hội Khách, Ái Nghĩa: ưu tiên số liệu Supabase (PCTT Đà Nẵng); các trạm khác (và khi Supabase chậm/lỗi): Đài KTTV Trung Bộ
+  function loadObs() {
+    var none = function () { return {}; };
+    return Promise.all([loadSb().catch(none), loadTtb().catch(none)]).then(function (r) {
+      var sb = r[0], tt = r[1], out = {}, any = false;
+      CFG.stations.forEach(function (st) {
+        var a = sb[st.code], b = tt[st.code], pick = a || b || null;
+        if (a && b && b.ms - a.ms > 2 * 3600000) pick = b;
+        out[st.code] = pick; if (pick) any = true;
+      });
+      if (!any) throw new Error('Không có số liệu trạm');
       return out;
     });
   }
@@ -478,7 +517,8 @@
       '<span class="nd-badge">' + esc(lv.short) + '</span></div>' +
       '<div class="nd-level"><b>' + (o ? fm(o.level) : '—') + '</b><span>m</span>' +
       (o ? '<span class="nd-trend ' + tr.key + '">' + tr.icon + ' ' + esc(tr.text) + '</span>' : '') + '</div>' +
-      '<div class="nd-gap">' + esc(o ? gapText(o.level, st) : 'Chưa có số đo') + ' · Đỉnh lũ 2025: ' + fm(st.peak) + ' m</div>' +
+      '<div class="nd-gap">' + esc(o ? gapText(o.level, st) : 'Chưa có số đo') + (st.peak ? ' · Đỉnh lũ 2025: ' + fm(st.peak) + ' m' : '') + '</div>' +
+      (st.ref ? '<div class="nd-time" style="margin:2px 0 6px">ⓘ Số liệu tham khảo: đang đối chiếu mã trạm với bản tin của Đài KTTV.</div>' : '') +
       scale +
       '<div class="nd-legend">Mốc báo động: <b>I</b> ' + fm(st.a1) + ' m · <b>II</b> ' + fm(st.a2) + ' m · <b>III</b> ' + fm(st.a3) + ' m</div>' +
       '<div class="nd-advice">' + esc(lv.advice) + '</div>' +
@@ -506,7 +546,7 @@
     var worst = LEVELS.nodata, any = false, newest = null;
     CFG.stations.forEach(function (st) {
       var o = obs && obs[st.code];
-      if (!o) return;
+      if (!o || st.ref) return;
       any = true;
       if (newest == null || o.ms > newest) newest = o.ms;
       var lv = classify(o.level, st);
@@ -519,14 +559,14 @@
     var ov = overall(state.obs), lv = ov.lv;
     var subs = {
       nodata: 'Đang chờ số liệu từ trạm thủy văn.',
-      normal: 'Mực nước sông Vu Gia đang dưới mức báo động.',
+      normal: 'Mực nước sông Vu Gia – Thu Bồn đang dưới mức báo động.',
       watch: 'Mực nước đang gần mức báo động I. Hãy theo dõi thêm.',
       bd1: 'Đã có trạm vượt báo động I. Hạn chế ra sông.',
       bd2: 'Đã có trạm vượt báo động II. Chủ động phòng tránh.',
       bd3: 'Đã có trạm vượt báo động III. Chấp hành lệnh sơ tán.'
     };
     return '<section class="nd-head" style="--bg:' + lv.color + ';--ink:' + lv.ink + '">' +
-      '<div><div class="nd-head-k">Tình hình sông Vu Gia</div><div class="nd-head-t">' + esc(lv.label.toUpperCase()) + '</div>' +
+      '<div><div class="nd-head-k">Tình hình sông Vu Gia – Thu Bồn</div><div class="nd-head-t">' + esc(lv.label.toUpperCase()) + '</div>' +
       '<div class="nd-head-s">' + esc(subs[lv.key]) + '</div></div>' +
       '<div class="nd-head-r">Cập nhật: ' + esc(ov.newest ? fTime(ov.newest) : '—') +
       (isStale ? '<br><span class="nd-stale">Đang hiển thị số liệu lưu lần trước</span>' : '') +
@@ -708,7 +748,7 @@
       h = ph('Mốc báo động lũ là gì?', 'Mốc báo động là mực nước quy định tại trạm thủy văn để báo mức độ nguy hiểm của lũ. Mực nước vượt mốc càng cao, vùng ngập càng rộng.') +
         '<div class="nd-tbl-wrap"><table class="nd-tbl"><thead><tr><th>Trạm</th><th><span class="nd-lv lv1">BĐ I</span></th><th><span class="nd-lv lv2">BĐ II</span></th><th><span class="nd-lv lv3">BĐ III</span></th><th>Đỉnh lũ năm 2025</th></tr></thead><tbody>' +
         CFG.stations.map(function (s) {
-          return '<tr><td><b>' + esc(s.name) + '</b><br><small>' + esc(s.area) + '</small></td><td class="num">' + fm(s.a1) + ' m</td><td class="num">' + fm(s.a2) + ' m</td><td class="num">' + fm(s.a3) + ' m</td><td class="num">' + fm(s.peak) + ' m<br><small>' + esc(s.peakTime) + '</small></td></tr>';
+          return '<tr><td><b>' + esc(s.name) + '</b><br><small>' + esc(s.area) + '</small></td><td class="num">' + fm(s.a1) + ' m</td><td class="num">' + fm(s.a2) + ' m</td><td class="num">' + fm(s.a3) + ' m</td><td class="num">' + (s.peak ? fm(s.peak) + ' m<br><small>' + esc(s.peakTime) + '</small>' : '—') + '</td></tr>';
         }).join('') + '</tbody></table></div>' +
         '<div class="nd-grid3">' + ((C.levels && C.levels.length) ? C.levels : []).map(function (l) {
           return '<div class="nd-card"><span class="nd-lv ' + esc(l.cls) + '">' + esc(l.label) + '</span><p>' + l.html + '</p></div>';
@@ -774,7 +814,7 @@
         '<div class="nd-mh-alert"></div>' +
         '<div class="nd-grid2">' + CFG.stations.map(function (st) { return stationHTML(st, state.obs, state.rf, isStale); }).join('') + '</div>' +
         resHTML(state.res) +
-        '<p class="nd-foot">Số liệu quan trắc lấy từ hệ thống của Ban Chỉ huy PCTT Đà Nẵng (pctt.danang.gov.vn), tự động cập nhật mỗi ' + Math.round(CFG.refreshMs / 60000) +
+        '<p class="nd-foot">Số liệu quan trắc lấy từ hệ thống của Ban Chỉ huy PCTT Đà Nẵng (pctt.danang.gov.vn) và Đài Khí tượng Thủy văn khu vực Trung Bộ, tự động cập nhật mỗi ' + Math.round(CFG.refreshMs / 60000) +
         ' phút. Dự báo do mô hình máy học của Công ty CPTĐ A Vương tính, <b>chỉ để tham khảo</b>. Mức báo động và lệnh sơ tán chính thức do cơ quan khí tượng thủy văn và chính quyền địa phương công bố.</p></div>';
     });
     updateHouse();
@@ -889,7 +929,7 @@
 
   /* ---------- Tóm tắt để chia sẻ ---------- */
   function summaryText() {
-    var lines = ['TÌNH HÌNH SÔNG VU GIA – ' + fTime(overall(state.obs).newest || Date.now())];
+    var lines = ['TÌNH HÌNH SÔNG VU GIA – THU BỒN – ' + fTime(overall(state.obs).newest || Date.now())];
     CFG.stations.forEach(function (st) {
       var o = state.obs && state.obs[st.code];
       if (!o) { lines.push('• Trạm ' + st.name + ': chưa có số liệu'); return; }
