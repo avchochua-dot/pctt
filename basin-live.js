@@ -44,9 +44,28 @@
       svg.appendChild(g);
     });
   }
+  // Dự phòng khi API ?mode=stations chưa sẵn sàng: đọc từng trạm qua ?mode=debug-ttb
+  var META = [
+    { code: 'THANHMY', ttb: '553000', name: 'Thành Mỹ', a1: 15, a2: 19, a3: 22, verified: true },
+    { code: 'NONGSON', ttb: '553600', name: 'Nông Sơn', a1: 11, a2: 13, a3: 15, verified: true },
+    { code: 'CAULAU', ttb: '553700', name: 'Câu Lâu', a1: 2, a2: 3, a3: 4, verified: false }
+  ];
+  function rawToIso(raw) { var m = String(raw || '').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/); return m ? m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':00+07:00' : null; }
+  function loadEach() {
+    var base = API.replace(/mode=stations.*/, 'mode=debug-ttb&hours=6&station_id=');
+    return Promise.all(META.map(function (m) {
+      return fetch(base + m.ttb, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        var rows = (j && j.result && j.result.data) || [], last = rows[rows.length - 1];
+        return Object.assign({}, m, { latest: last && last.value_m != null ? { t: rawToIso(last.raw_time), v: Number(last.value_m) } : null });
+      }).catch(function () { return Object.assign({}, m, { latest: null }); });
+    })).then(function (st) { return { stations: st }; });
+  }
   function load() {
     return fetch(API, { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.stations) { data = j; draw(); } }).catch(function () { /* giữ nhãn cũ */ });
+      .then(function (j) { if (!j || !j.stations) throw new Error('no stations'); return j; })
+      .catch(loadEach)
+      .then(function (j) { if (j && j.stations && j.stations.some(function (s) { return s.latest; })) { data = j; draw(); } })
+      .catch(function () { /* giữ nhãn cũ */ });
   }
   function boot() {
     load();

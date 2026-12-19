@@ -164,18 +164,33 @@
       return out;
     });
   }
+  function ttbToObs(list) {
+    return list.map(function (p) { return { ms: toMs(p.t), v: num(p.v) }; })
+      .filter(function (x) { return x.ms != null && x.v != null && x.ms <= Date.now() + 15 * 60000; })
+      .sort(function (a, b) { return b.ms - a.ms; });
+  }
+  function rawToIso(raw) { var m = String(raw || '').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/); return m ? m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':00+07:00' : null; }
+  // Dự phòng khi API ?mode=stations chưa sẵn sàng: đọc từng trạm qua ?mode=debug-ttb
+  function loadTtbEach() {
+    var base = CFG.ttbApi.replace(/mode=stations.*/, 'mode=debug-ttb&hours=26&station_id=');
+    var out = {};
+    return Promise.all(CFG.stations.filter(function (st) { return st.ttb; }).map(function (st) {
+      return getJSON(base + st.ttb, { timeout: 20000 }).then(function (j) {
+        var rows = (j && j.result && j.result.data) || [];
+        out[st.code] = summarize(ttbToObs(rows.map(function (r) { return { t: rawToIso(r.raw_time), v: r.value_m }; })));
+      }).catch(function () { });
+    })).then(function () { return out; });
+  }
   function loadTtb() {
     return getJSON(CFG.ttbApi, { timeout: 25000 }).then(function (j) {
+      if (!j || !j.stations) throw new Error('no stations');
       var out = {};
-      ((j && j.stations) || []).forEach(function (s) {
+      j.stations.forEach(function (s) {
         var st = CFG.stations.filter(function (x) { return x.ttb && x.ttb === String(s.ttb); })[0]; if (!st) return;
-        var list = (s.series || []).map(function (p) { return { ms: toMs(p.t), v: num(p.v) }; })
-          .filter(function (x) { return x.ms != null && x.v != null && x.ms <= Date.now() + 15 * 60000; })
-          .sort(function (a, b) { return b.ms - a.ms; });
-        out[st.code] = summarize(list);
+        out[st.code] = summarize(ttbToObs(s.series || []));
       });
       return out;
-    });
+    }).catch(loadTtbEach);
   }
   // Hội Khách, Ái Nghĩa: ưu tiên số liệu Supabase (PCTT Đà Nẵng); các trạm khác (và khi Supabase chậm/lỗi): Đài KTTV Trung Bộ
   function loadObs() {
