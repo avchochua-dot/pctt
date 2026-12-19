@@ -39,24 +39,27 @@
 
   var CSS = [
     '.rm-ico{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:.32em}',
-    '#' + VIEW_ID + '{margin-top:12px}',
-    '.rm-wrap{background:linear-gradient(130deg,rgba(16,47,71,.86),rgba(8,30,47,.96));border:1px solid #35556d;border-radius:23px;padding:18px;box-shadow:0 12px 40px rgba(0,9,23,.24);color:#effaff}',
-    '.rm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}',
+    '#' + VIEW_ID + '{margin-top:8px}',
+    '.rm-wrap{background:linear-gradient(130deg,rgba(16,47,71,.86),rgba(8,30,47,.96));border:1px solid #35556d;border-radius:18px;padding:10px;box-shadow:0 12px 40px rgba(0,9,23,.24);color:#effaff}',
+    '.rm-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}',
+    '.rm-title{display:flex;align-items:center;gap:8px;min-width:0}.rm-title h2{margin:0;font-size:17px;letter-spacing:-.02em;white-space:nowrap}',
+    '.rm-title .rm-kick{margin:0;font-size:10px;letter-spacing:.1em;white-space:nowrap}',
+    '.rm-stats{display:flex;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}.rm-stats::-webkit-scrollbar{display:none}',
+    '.rm-stat{display:flex;align-items:baseline;gap:6px;background:#0b2941;border:1px solid #284b65;border-radius:10px;padding:5px 10px;white-space:nowrap;min-width:0}',
+    '.rm-stat .k{font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#8fb6cf}',
+    '.rm-stat .v{font-size:15px;font-weight:900;letter-spacing:-.02em;color:#fff}',
+    '.rm-stat .s{font-size:11.5px;color:#85aabc;max-width:220px;overflow:hidden;text-overflow:ellipsis}',
     '.rm-kick{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:900;color:#66baff;margin-bottom:4px}',
-    '.rm-head h2{margin:0 0 4px;font-size:22px;letter-spacing:-.025em}.rm-head p{margin:0;font-size:13px;color:#9fbdd2;max-width:820px;line-height:1.5}',
-    '.rm-modes{display:flex;gap:6px;flex-wrap:wrap;padding:6px;border:1px solid #2e5570;border-radius:14px;background:#0b2941}',
-    '.rm-modes button{border:1px solid transparent;background:transparent;color:#a9c8dc;border-radius:10px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:850;cursor:pointer}',
+    
+    '.rm-modes{display:flex;gap:4px;flex-wrap:nowrap;padding:4px;border:1px solid #2e5570;border-radius:12px;background:#0b2941;margin-left:auto}',
+    '.rm-modes button{border:1px solid transparent;background:transparent;color:#a9c8dc;border-radius:9px;padding:6px 12px;font:inherit;font-size:13px;font-weight:850;cursor:pointer;white-space:nowrap}',
     '.rm-modes button:hover{color:#fff;background:#12374f}',
     '.rm-modes button[aria-pressed=true]{background:linear-gradient(135deg,#3577f3,#2255c4);border-color:#5d9aff;color:#fff}',
+    '.rm-modes .sh{display:none}.rm-bar>*{min-width:0}.rm-wrap{box-sizing:border-box;max-width:100%}',
     '.rm-modes .sep{width:1px;background:#2e5570;margin:4px 2px}',
-    '.rm-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}',
-    '.rm-card{background:linear-gradient(150deg,#123751,#0b253c);border:1px solid #284b65;border-radius:16px;padding:12px 16px;min-width:0}',
-    '.rm-card .k{font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#a3c8df}',
-    '.rm-card .v{font-size:clamp(20px,2.2vw,28px);font-weight:900;letter-spacing:-.03em;line-height:1.25}',
-    '.rm-card .s{font-size:12px;color:#85aabc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.rm-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px}',
-    '.rm-map{position:relative;height:min(72vh,720px);min-height:420px;border-radius:16px;overflow:hidden;border:1px solid #2e5570;background:#0b1f31}',
-    '.rm-side{display:flex;flex-direction:column;min-height:0;height:min(72vh,720px);background:linear-gradient(150deg,#123751,#0b253c);border:1px solid #284b65;border-radius:16px;overflow:hidden}',
+    '.rm-map{position:relative;height:var(--rm-h,640px);min-height:360px;border-radius:16px;overflow:hidden;border:1px solid #2e5570;background:#0b1f31}',
+    '.rm-side{display:flex;flex-direction:column;min-height:0;height:var(--rm-h,640px);min-height:360px;background:linear-gradient(150deg,#123751,#0b253c);border:1px solid #284b65;border-radius:16px;overflow:hidden}',
     '.rm-side-h{padding:12px 14px 8px;border-bottom:1px solid #284b65}',
     '.rm-side-h b{display:block;font-size:14.5px;margin-bottom:8px}',
     '.rm-side-h input{width:100%;min-height:38px;border-radius:10px;border:1px solid #325b77;background:#0b2841;color:#effaff;padding:6px 10px;font:inherit;font-size:13.5px}',
@@ -68,6 +71,10 @@
     '.rm-pin{display:inline-block;transform:translate(-50%,-50%);padding:2px 7px;border-radius:999px;font:800 11.5px/1.35 Inter,system-ui,sans-serif;white-space:nowrap;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 2px 6px rgba(0,0,0,.45);cursor:pointer}',
     '.rm-pin.big{font-size:12.5px;padding:3px 9px}',
     '.leaflet-div-icon.rm-di{background:none;border:0}',
+    '.rm-dot.x{border-radius:2px;transform:translate(-50%,-50%) rotate(45deg)}.rm-pin.x{border-style:dashed;border-radius:6px}',
+    '.rm-legend .lx{width:10px;height:10px;border-radius:1px;transform:rotate(45deg);background:#9fb3c2;margin:0 1px}',
+    '.rm-item .tg{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;font-size:10.5px;font-weight:800;background:#23476a;color:#bfe0f5;vertical-align:1px}',
+    '.rm-pop .xn{font-size:11.5px;color:#7a4b00;background:#fff4d6;border-radius:6px;padding:4px 7px;margin:0 0 6px}',
     '.rm-dot{display:block;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(0,0,0,.5);cursor:pointer}',
     '.rm-legend{position:absolute;left:10px;bottom:10px;z-index:500;background:rgba(7,27,45,.9);border:1px solid #2e5570;border-radius:12px;padding:8px 10px;font-size:11.5px;color:#d5e9f6}',
     '.rm-legend b{display:block;margin-bottom:4px;font-size:11.5px}',
@@ -83,10 +90,10 @@
     '.rm-pop .lvl{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;margin:2px 0 6px}',
     '.rm-pop .ch{margin-top:8px;border-top:1px solid #d6e2ec;padding-top:6px}.rm-pop .ch small{color:#4f6578;font-size:11.5px}',
     '.rm-pop svg{display:block;width:100%;height:70px;margin-top:4px}',
-    '.rm-foot{margin-top:10px;font-size:12px;color:#94b7ce;line-height:1.55}',
+    '.rm-foot{margin-top:8px;padding:0 4px;font-size:12px;color:#94b7ce;line-height:1.55}',
     '.rm-foot b{color:#e2f4fb}',
-    '@media(max-width:1100px){.rm-main{grid-template-columns:1fr}.rm-side{height:420px}}',
-    '@media(max-width:700px){.rm-wrap{padding:12px;border-radius:16px}.rm-cards{grid-template-columns:1fr 1fr}.rm-cards .rm-card:last-child{grid-column:span 2}.rm-map{height:62vh;min-height:360px}.rm-head h2{font-size:19px}.rm-modes button{padding:8px 10px;font-size:13px}.rm-modes .sep{display:none}.rm-legend{font-size:10.5px;padding:6px 8px}.rm-legend span{margin:1px 0}}'
+    '@media(max-width:1100px){.rm-main{grid-template-columns:1fr}.rm-side{height:420px;min-height:0}}',
+    '@media(max-width:700px){.rm-wrap{padding:8px;border-radius:14px}.rm-title .rm-kick{display:none}.rm-modes{margin-left:0;width:100%;box-sizing:border-box}.rm-modes button{padding:7px 4px;font-size:12.5px;flex:1 1 0;min-width:0}.rm-modes .sh{display:inline}.rm-modes .lg{display:none}.rm-title h2{font-size:16px}.rm-legend{bottom:20px}.rm-stats{order:3;flex-basis:100%}.rm-modes .sep{display:none}.rm-legend{font-size:10.5px;padding:6px 8px}.rm-legend span{margin:1px 0}}'
   ].join('\n');
 
   /* ---------- Tiện ích ---------- */
@@ -136,6 +143,8 @@
       if (!obs) obs = { error: e.message || String(e), stations: [] };
     }).then(function () { loadingObs = false; });
   }
+  // Điểm dự báo bổ sung: xã miền núi phía tây chưa có trạm VRAIN (dùng khi phải tự gọi Open-Meteo)
+  var EXTRA = [["x01","Trung tâm xã Đông Giang","Đông Giang","xã",15.9301,107.6633],["x02","Trung tâm xã Sông Kôn","Sông Kôn","xã",15.9772,107.7883],["x03","Trung tâm xã Sông Vàng","Sông Vàng","xã",15.9877,107.9004],["x04","Trung tâm xã Thạnh Mỹ","Thạnh Mỹ","xã",15.7558,107.7696],["x05","Trung tâm xã Bến Giằng","Bến Giằng","xã",15.667,107.7051],["x06","Trung tâm xã La Êê","La Êê","xã",15.6596,107.348],["x07","Trung tâm xã La Dêê","La Dêê","xã",15.5535,107.45],["x08","Trung tâm xã Khâm Đức","Khâm Đức","xã",15.5009,107.7693],["x09","Trung tâm xã Trà Đốc","Trà Đốc","xã",15.3523,108.0626],["x10","Trung tâm xã Trà Tập","Trà Tập","xã",15.1404,108.054],["x11","Trung tâm xã Trà Linh","Trà Linh","xã",15.0235,108.0573],["x12","Trung tâm xã Trà Tân","Trà Tân","xã",15.2565,108.1986],["x13","Trung tâm xã Thạnh Bình","Thạnh Bình","xã",15.4395,108.3208],["x14","Đắc Pring (phía nam)","Đắc Pring","xã",15.4,107.56],["x15","Bến Giằng (phía đông)","Bến Giằng","xã",15.64,107.86],["x16","Tây Giang (phía tây nam)","Tây Giang","xã",15.79,107.41],["x17","Avương (phía đông bắc)","Avương","xã",16.06,107.62],["x18","Hải Vân (phía tây)","Hải Vân","phường",16.15,107.86],["x19","Hùng Sơn (phía đông bắc)","Hùng Sơn","xã",15.88,107.35],["x20","Đắc Pring (phía đông nam)","Đắc Pring","xã",15.46,107.65],["x21","Trà Leng (phía tây nam)","Trà Leng","xã",15.19,107.95],["x22","Bến Giằng (phía tây bắc)","Bến Giằng","xã",15.73,107.59],["x23","Phước Năng (phía tây nam)","Phước Năng","xã",15.34,107.68],["x24","Phước Chánh (phía nam)","Phước Chánh","xã",15.22,107.8],["x25","Quế Phước (phía nam)","Quế Phước","xã",15.58,107.95],["x26","Thượng Đức (phía nam)","Thượng Đức","xã",15.76,107.89],["x27","Đắc Pring (phía đông bắc)","Đắc Pring","xã",15.55,107.68],["x28","Phước Hiệp (phía nam)","Phước Hiệp","xã",15.37,107.95],["x29","Hải Vân (phía tây nam)","Hải Vân","phường",16.06,107.83],["x30","Trà Đốc (phía đông)","Trà Đốc","xã",15.34,108.16],["x31","Nam Trà My (phía tây bắc)","Nam Trà My","xã",15.22,108.1],["x32","Đắc Pring (phía tây)","Đắc Pring","xã",15.49,107.53],["x33","Quế Phước (phía tây nam)","Quế Phước","xã",15.55,107.86],["x34","Trà Linh (phía tây bắc)","Trà Linh","xã",15.07,107.98],["x35","Phước Trà (phía đông nam)","Phước Trà","xã",15.46,108.07],["x36","Bến Giằng (phía đông nam)","Bến Giằng","xã",15.61,107.77],["x37","Nam Giang (phía bắc)","Nam Giang","xã",15.76,107.5],["x38","Bến Giằng (phía tây)","Bến Giằng","xã",15.64,107.62],["x39","Trà Linh (phía đông nam)","Trà Linh","xã",14.98,108.13],["x40","Trà Vân (phía nam)","Trà Vân","xã",15.04,108.22]].map(function (a) { return { uuid: a[0], name: a[1], area: a[2], areaType: a[3], lat: a[4], lng: a[5], extra: true }; });
   function loadFc() {
     if (loadingFc) return Promise.resolve();
     if (fc && !fc.error && Date.now() - fc._at < 20 * 60000) return Promise.resolve();
@@ -151,10 +160,9 @@
   function fcDirect() {
     var c = lsGet('rm_fc_v1');
     if (c && c.points && Date.now() - (c._at || 0) < 60 * 60000) { fc = c; return Promise.resolve(); }
-    var src = (obs && obs.stations && obs.stations.length) ? obs.stations : [];
-    if (!src.length) { fc = { error: 'Chưa có danh sách trạm', points: [] }; return Promise.resolve(); }
+    var src = ((obs && obs.stations) || []).concat(EXTRA);
     var seen = {}, pts = [];
-    src.forEach(function (s) { var k = (Math.round(s.lat * 12) / 12) + ',' + (Math.round(s.lng * 12) / 12); if (!seen[k]) { seen[k] = 1; pts.push(s); } });
+    src.forEach(function (s) { if (s.extra) { pts.push(s); return; } var k = (Math.round(s.lat * 12) / 12) + ',' + (Math.round(s.lng * 12) / 12); if (!seen[k]) { seen[k] = 1; pts.push(s); } });
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + pts.map(function (p) { return p.lat.toFixed(4); }).join(',') +
       '&longitude=' + pts.map(function (p) { return p.lng.toFixed(4); }).join(',') + '&hourly=precipitation&models=ecmwf_ifs&forecast_days=4&timezone=Asia%2FHo_Chi_Minh';
     return getJSON(url, 30000).then(function (arr) {
@@ -168,7 +176,7 @@
         var next = vals.slice(st, st + 72).map(function (v) { return v == null ? null : Math.round(v * 10) / 10; });
         var sum = function (n) { return Math.round(next.slice(0, n).reduce(function (a, b) { return a + (Number(b) || 0); }, 0) * 10) / 10; };
         var pk = -1, pv = 0; next.forEach(function (v, q) { if ((Number(v) || 0) > pv) { pv = Number(v); pk = q; } });
-        return { uuid: p.uuid, name: p.name, area: p.area, lat: p.lat, lng: p.lng, h24: sum(24), h48: sum(48), h72: sum(72), peak: pk >= 0 ? { time: times[st + pk] + ':00+07:00', mm: pv } : null, hourly: next };
+        return { uuid: p.uuid, name: p.name, area: p.area, areaType: p.areaType, extra: !!p.extra, lat: p.lat, lng: p.lng, h24: sum(24), h48: sum(48), h72: sum(72), peak: pk >= 0 ? { time: times[st + pk] + ':00+07:00', mm: pv } : null, hourly: next };
       });
       fc = { ok: true, model: 'ECMWF IFS HRES 9 km', provider: 'Open-Meteo (CC BY 4.0)', startTime: startIso, fetchedAt: new Date().toISOString(), points: points, _at: Date.now(), _direct: true };
       lsSet('rm_fc_v1', fc);
@@ -219,14 +227,13 @@
 
   function buildUI() {
     root.innerHTML =
-      '<div class="rm-head"><div><div class="rm-kick">Đà Nẵng · Lưu vực Vu Gia – Thu Bồn</div><h2>Bản đồ lượng mưa</h2>' +
-      '<p>Lượng mưa đo thực tế tại các trạm đo mưa trên địa bàn thành phố và dự báo mưa 24, 48, 72 giờ tới theo mô hình châu Âu ECMWF. Bấm vào điểm trên bản đồ hoặc trong danh sách để xem chi tiết.</p></div>' +
+      '<div class="rm-bar"><div class="rm-title"><h2>' + ICON + 'Bản đồ mưa</h2><span class="rm-kick">Đà Nẵng · Vu Gia – Thu Bồn</span></div>' +
+      '<div class="rm-stats"><div class="rm-stat"><span class="k" data-k="c1k">Trạm</span><b class="v" data-k="c1">—</b><span class="s" data-k="c1s"></span></div>' +
+      '<div class="rm-stat"><span class="k" data-k="c2k">Lớn nhất</span><b class="v" data-k="c2">—</b><span class="s" data-k="c2s"></span></div>' +
+      '<div class="rm-stat"><span class="k" data-k="c3k">Cập nhật</span><b class="v" data-k="c3">—</b><span class="s" data-k="c3s"></span></div></div>' +
       '<div class="rm-modes" role="group" aria-label="Chọn lớp số liệu">' +
-      MODES.map(function (m, i) { return (i === 1 ? '<span class="sep" aria-hidden="true"></span>' : '') + '<button type="button" data-mode="' + m.id + '" aria-pressed="false" title="' + esc(m.label) + '">' + esc(i === 0 ? m.label : 'Dự báo ' + m.short) + '</button>'; }).join('') +
+      MODES.map(function (m, i) { return (i === 1 ? '<span class="sep" aria-hidden="true"></span>' : '') + '<button type="button" data-mode="' + m.id + '" aria-pressed="false" title="' + esc(m.label) + '">' + (i === 0 ? '<span class="lg">' + esc(m.label) + '</span><span class="sh">Thực đo</span>' : '<span class="lg">Dự báo </span>' + esc(m.short)) + '</button>'; }).join('') +
       '</div></div>' +
-      '<div class="rm-cards"><div class="rm-card"><div class="k" data-k="c1k">Trạm có dữ liệu</div><div class="v" data-k="c1">—</div><div class="s" data-k="c1s"></div></div>' +
-      '<div class="rm-card"><div class="k" data-k="c2k">Mưa lớn nhất</div><div class="v" data-k="c2">—</div><div class="s" data-k="c2s"></div></div>' +
-      '<div class="rm-card"><div class="k" data-k="c3k">Cập nhật</div><div class="v" data-k="c3">—</div><div class="s" data-k="c3s"></div></div></div>' +
       '<div class="rm-main"><div class="rm-map"><div class="rm-mapc" style="position:absolute;inset:0"></div>' +
       '<div class="rm-base" role="group" aria-label="Nền bản đồ"><button type="button" data-base="dark" aria-pressed="true">Nền tối</button><button type="button" data-base="light" aria-pressed="false">Nền sáng</button><button type="button" data-base="topo" aria-pressed="false">Địa hình</button></div>' +
       '<div class="rm-legend"></div><div class="rm-msg">Đang tải bản đồ…</div></div>' +
@@ -251,8 +258,28 @@
     if (setHash) setHashMode();
     var me = document.getElementById(TAB_ID), bar = me && me.parentNode;
     if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = me.offsetLeft - bar.offsetLeft - 12;
-    ensureMap().then(function () { map.invalidateSize(); setMode(mode, false); refreshData(); });
+    fitHeight(); scrollToView();
+    ensureMap().then(function () { fitHeight(); map.invalidateSize(); setMode(mode, false); refreshData(); });
   }
+  function stickyH() {
+    var e = document.querySelector('.site-tablist');
+    while (e && e !== document.body) { var p = getComputedStyle(e).position; if (p === 'sticky' || p === 'fixed') return e.offsetHeight; e = e.parentElement; }
+    return 0;
+  }
+  function fitHeight() {
+    var mapEl = root && root.querySelector('.rm-map'); if (!mapEl || !mapEl.offsetParent) return;
+    var top = mapEl.getBoundingClientRect().top - root.getBoundingClientRect().top + stickyH() + 8 + 10;
+    var h = Math.round(window.innerHeight - top - 12);
+    if (window.innerWidth <= 700) h = Math.min(h, Math.round(window.innerHeight * 0.68));
+    root.style.setProperty('--rm-h', Math.max(360, Math.min(h, 1100)) + 'px');
+    if (map) map.invalidateSize();
+  }
+  function scrollToView() {
+    var v = document.getElementById(VIEW_ID); if (!v) return;
+    var y = v.getBoundingClientRect().top + window.pageYOffset - stickyH() - 6;
+    if (Math.abs(window.pageYOffset - y) > 4) window.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+  }
+  var rzT; window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(fitHeight, 150); });
   function setHashMode() { try { history.replaceState(null, '', HASH + (mode !== 'thucdo' ? '/' + mode : '')); } catch (_) { } }
 
   var mapPromise = null;
@@ -306,7 +333,7 @@
       return (obs && obs.stations || []).map(function (s) { return { id: s.uuid, name: s.name, area: s.area, areaType: s.areaType, lat: s.lat, lng: s.lng, mm: s.mm, level: s.level, color: s.color }; });
     }
     var key = mode === '24h' ? 'h24' : mode === '48h' ? 'h48' : 'h72';
-    return (fc && fc.points || []).map(function (p) { return { id: p.uuid, name: p.name, area: p.area, areaType: areaTypeOf(p.uuid), lat: p.lat, lng: p.lng, mm: p[key], level: mode === '24h' ? level24(p[key]) : '' }; });
+    return (fc && fc.points || []).map(function (p) { return { id: p.uuid, name: p.name, area: p.area, areaType: p.areaType || areaTypeOf(p.uuid), extra: !!p.extra, lat: p.lat, lng: p.lng, mm: p[key], level: mode === '24h' ? level24(p[key]) : '' }; });
   }
 
   function render() {
@@ -333,8 +360,8 @@
     layer.clearLayers(); markers = {};
     lastData.slice().sort(function (a, b) { return (a.mm || 0) - (b.mm || 0); }).forEach(function (r) {
       var bn = bin(r.mm), html;
-      if (full || top[r.id]) html = '<span class="rm-pin' + ((r.mm || 0) >= 16 ? ' big' : '') + '" style="background:' + bn.c + ';color:' + bn.t + '">' + fm(r.mm) + '</span>';
-      else { var d = r.mm > 0 ? 14 : 10; html = '<span class="rm-dot" style="width:' + d + 'px;height:' + d + 'px;background:' + bn.c + '"></span>'; }
+      if (full || top[r.id]) html = '<span class="rm-pin' + ((r.mm || 0) >= 16 ? ' big' : '') + (r.extra ? ' x' : '') + '" style="background:' + bn.c + ';color:' + bn.t + '">' + fm(r.mm) + '</span>';
+      else { var d = r.mm > 0 ? 14 : 10; html = '<span class="rm-dot' + (r.extra ? ' x' : '') + '" style="width:' + d + 'px;height:' + d + 'px;background:' + bn.c + '"></span>'; }
       var mk = L.marker([r.lat, r.lng], { icon: L.divIcon({ className: 'rm-di', html: html, iconSize: [0, 0] }), title: r.name + ': ' + fm(r.mm) + ' mm', riseOnHover: true, zIndexOffset: Math.round((r.mm || 0) * 10) + (top[r.id] ? 5000 : 0) });
       mk.bindPopup(function () { return popupHTML(r); }, { maxWidth: 320 });
       mk.on('click', function () { selected = r.id; highlightList(); });
@@ -350,7 +377,8 @@
   function popupHTML(r) {
     var f = fcById(r.id), bn = bin(r.mm);
     var at = r.areaType || areaTypeOf(r.id) || 'xã';
-    var h = '<div class="rm-pop"><h4>' + esc(r.name) + '</h4><div class="a">' + esc(r.area ? at + ' ' + r.area : '') + '</div>';
+    var h = '<div class="rm-pop"><h4>' + esc(r.name) + '</h4><div class="a">' + esc(r.area ? at + ' ' + r.area : '') + '</div>' +
+      (r.extra ? '<div class="xn">Điểm dự báo bổ sung (vùng núi chưa có trạm đo mưa)</div>' : '');
     if (mode === 'thucdo') {
       h += '<div class="row"><span>Tổng mưa hôm nay</span><b>' + fm(r.mm) + ' mm</b></div>' +
         '<span class="lvl" style="background:' + (r.color || bn.c) + ';color:#fff">' + esc(r.level || level24(r.mm)) + '</span>';
@@ -385,25 +413,27 @@
   function renderLegend() {
     var lg = root.querySelector('.rm-legend');
     lg.innerHTML = '<b>' + (mode === 'thucdo' ? 'Tổng mưa hôm nay (mm)' : 'Tổng mưa ' + mode + ' tới (mm)') + '</b>' +
-      BINS.map(function (b) { return '<span><i style="background:' + b.c + '"></i>' + esc(b.l) + '</span>'; }).join('');
+      BINS.map(function (b) { return '<span><i style="background:' + b.c + '"></i>' + esc(b.l) + '</span>'; }).join('') +
+      (mode === 'thucdo' ? '' : '<span style="margin-top:4px"><i style="background:#9fb3c2"></i>Trạm VRAIN</span><span><i class="lx"></i>Điểm bổ sung vùng núi</span>');
   }
   function renderCards(data) {
     var withData = data.filter(function (r) { return r.mm != null; });
     var rainy = withData.filter(function (r) { return r.mm > 0; }).length;
     var top = withData.slice().sort(function (a, b) { return b.mm - a.mm; })[0];
     if (mode === 'thucdo') {
-      q('c1k').textContent = 'Trạm có dữ liệu'; q('c1').textContent = withData.length || '—'; q('c1s').textContent = withData.length ? rainy + ' trạm có mưa · ngày ' + todayVN() : '';
-      q('c2k').textContent = 'Mưa lớn nhất hôm nay';
+      q('c1k').textContent = 'Trạm'; q('c1').textContent = withData.length || '—'; q('c1s').textContent = withData.length ? rainy + ' có mưa' : '';
+      q('c2k').textContent = 'Lớn nhất';
       q('c3k').textContent = 'Cập nhật'; q('c3').textContent = obs && obs.lastModified ? fTime(obs.lastModified, false) : '—';
       q('c3s').textContent = obs && obs.lastModified ? fTime(obs.lastModified).split(' ')[1] + ' · Nguồn VRAIN' + (obs._stale ? ' · số liệu lưu lần trước' : '') : 'Nguồn VRAIN';
     } else {
-      q('c1k').textContent = 'Điểm dự báo'; q('c1').textContent = withData.length || '—'; q('c1s').textContent = withData.length ? rainy + ' điểm có mưa trong ' + mode + ' tới' : '';
-      q('c2k').textContent = 'Mưa lớn nhất ' + mode + ' tới';
-      q('c3k').textContent = 'Dự báo tính từ'; q('c3').textContent = fc && fc.startTime ? fTime(fc.startTime, false) : '—';
+      var nx = withData.filter(function (r) { return r.extra; }).length;
+      q('c1k').textContent = 'Điểm'; q('c1').textContent = withData.length || '—'; q('c1s').textContent = withData.length ? (withData.length - nx) + ' trạm + ' + nx + ' bổ sung' : '';
+      q('c2k').textContent = 'Lớn nhất ' + mode;
+      q('c3k').textContent = 'Tính từ'; q('c3').textContent = fc && fc.startTime ? fTime(fc.startTime, false) : '—';
       q('c3s').textContent = fc && fc.startTime ? fTime(fc.startTime).split(' ')[1] + ' · ' + (fc.model || 'ECMWF') : 'ECMWF';
     }
     q('c2').textContent = top ? fm(top.mm) + ' mm' : '—';
-    q('c2s').textContent = top ? top.name + (top.area ? ' (' + top.area + ')' : '') : '';
+    q('c2s').textContent = top ? top.name + (top.area && top.name.indexOf(top.area) < 0 ? ' (' + top.area + ')' : '') : '';
   }
   function renderList() {
     var data = rows(), t = filterText.trim().toLowerCase();
@@ -413,7 +443,7 @@
     q('lt').textContent = (mode === 'thucdo' ? 'Lượng mưa tại các trạm đo ngày ' + todayVN() : 'Dự báo mưa ' + mode + ' tới (ECMWF)') + ' · ' + data.length;
     root.querySelector('.rm-list').innerHTML = data.map(function (r) {
       var bn = bin(r.mm), lv = mode === 'thucdo' ? (r.level || level24(r.mm)) : (mode === '24h' ? level24(r.mm) : '');
-      return '<div class="rm-item' + (r.id === selected ? ' on' : '') + '" role="listitem" data-id="' + esc(r.id) + '"><div><div class="n">' + esc(r.name) + '</div><div class="a">' + esc(r.area ? (r.areaType || 'xã') + ' ' + r.area : '') + '</div></div>' +
+      return '<div class="rm-item' + (r.id === selected ? ' on' : '') + '" role="listitem" data-id="' + esc(r.id) + '"><div><div class="n">' + esc(r.name) + (r.extra ? '<span class="tg">bổ sung</span>' : '') + '</div><div class="a">' + esc(r.area ? (r.areaType || 'xã') + ' ' + r.area : '') + '</div></div>' +
         '<div class="mm" style="color:' + (r.mm > 0 ? bn.c : '#9fb3c2') + '">' + fm(r.mm) + ' mm<span class="lv">' + esc(lv) + '</span></div></div>';
     }).join('') || '<div class="rm-item"><div class="a">Không có điểm phù hợp.</div></div>';
   }
@@ -426,8 +456,8 @@
     setTimeout(function () { if (markers[id]) markers[id].openPopup(); }, fly ? 700 : 0);
   }
   function renderFoot() {
-    q('foot').innerHTML = '<b>Mưa thực đo:</b> số liệu công khai của <b>VRAIN – Hệ thống đo mưa chuyên dùng</b> (vrain.vn), tổng lượng mưa từ đầu ngày đến thời điểm cập nhật, tự làm mới mỗi 5 phút. ' +
-      '<b>Dự báo:</b> mô hình châu Âu <b>ECMWF</b>' + (fc && fc.model ? ' (' + esc(fc.model) + ')' : '') + ' qua Open-Meteo (CC BY 4.0), tính tại đúng vị trí các trạm; là <b>số liệu mô hình, chỉ để tham khảo</b>, thường thấp hơn thực tế khi mưa lớn cục bộ vùng núi. ' +
+    q('foot').innerHTML = 'Bấm vào điểm trên bản đồ hoặc trong danh sách để xem chi tiết và biểu đồ mưa từng giờ. <b>Mưa thực đo:</b> số liệu công khai của <b>VRAIN – Hệ thống đo mưa chuyên dùng</b> (vrain.vn), tổng lượng mưa từ đầu ngày đến thời điểm cập nhật, tự làm mới mỗi 5 phút. ' +
+      '<b>Dự báo:</b> mô hình châu Âu <b>ECMWF</b>' + (fc && fc.model ? ' (' + esc(fc.model) + ')' : '') + ' qua ' + esc(fc && fc.provider ? fc.provider : 'Open-Meteo (CC BY 4.0)') + ', tính tại vị trí các trạm VRAIN và ' + EXTRA.length + ' điểm bổ sung (◆) ở các xã miền núi phía tây chưa có trạm; là <b>số liệu mô hình, chỉ để tham khảo</b>, thường thấp hơn thực tế khi mưa lớn cục bộ vùng núi. ' +
       'Bản tin dự báo và cảnh báo chính thức do cơ quan khí tượng thủy văn công bố.';
   }
 
