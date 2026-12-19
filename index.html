@@ -1,4 +1,4 @@
-<!-- AVC V9.15 (18/12/2026): tab An toàn hạ du có thanh chọn nhanh, nội dung hiện ngay trong tab (nguoidan.js 2.0). V9.14: thêm tab Video hướng dẫn (video-tab.js, #video), icon tab đơn sắc, sửa thông tin chia sẻ link. V9.13: đổi tên tab thành An toàn hạ du (#antoan). V9.12: logo A Vương, tab Người dân cuối thanh tab. V9.11: thêm tab Người dân, PWA, Open Graph. V9.9: Forecast RF V2 from Supabase; legacy AI from original API using Supabase coefficients. -->
+<!-- AVC V9.16 (19/12/2026): thêm tab Bản đồ mưa (rain-tab.js, #bandomua): VRAIN thực đo + dự báo ECMWF 24/48/72h. V9.15 (18/12/2026): tab An toàn hạ du có thanh chọn nhanh, nội dung hiện ngay trong tab (nguoidan.js 2.0). V9.14: thêm tab Video hướng dẫn (video-tab.js, #video), icon tab đơn sắc, sửa thông tin chia sẻ link. V9.13: đổi tên tab thành An toàn hạ du (#antoan). V9.12: logo A Vương, tab Người dân cuối thanh tab. V9.11: thêm tab Người dân, PWA, Open Graph. V9.9: Forecast RF V2 from Supabase; legacy AI from original API using Supabase coefficients. -->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -2514,6 +2514,7 @@ countOnce().then(n=>{target.textContent=Number.isFinite(n)?fmt(n):'—';}).catch
 <script src="nguoidan.js?v=2.1.1" defer></script>
 <!-- V9.14: tab "Video hướng dẫn" ngay sau tab An toàn hạ du (đọc videos.json) -->
 <script src="video-tab.js?v=1.0.0" defer></script>
+<script src="rain-tab.js?v=1.0.0" defer></script>
 <script>
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });

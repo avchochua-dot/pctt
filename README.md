@@ -1,6 +1,11 @@
 # Nâng cấp truyền thông cộng đồng — pctt.avuonghydro.com
 
-Gói v2.1 · 18/12/2026
+Gói v2.2 · 19/12/2026
+
+**v2.2 (V9.16):** thêm tab **Bản đồ mưa** (`rain-tab.js`, link `#bandomua`, `#bandomua/24h|48h|72h`):
+- **Mưa thực đo hôm nay**: 92 trạm đo mưa VRAIN công khai trên địa bàn TP Đà Nẵng (gồm lưu vực Vu Gia – Thu Bồn), lấy qua API Vercel `av-monitor-reservoir.vercel.app/api/rain?source=vrain-public&city=32` (VRAIN chặn gọi trực tiếp từ trình duyệt nên phải qua máy chủ).
+- **Dự báo 24h / 48h / 72h**: mô hình châu Âu ECMWF IFS 9 km (Open-Meteo) tại đúng vị trí các trạm, qua `?source=ecmwf-map` (máy chủ lưu đệm 30 phút). Nếu API chưa cập nhật, trang tự gọi thẳng Open-Meteo.
+- Cần push thêm repo **av-monitor-reservoir** (file `api/rain.js` có 2 nguồn mới) để Vercel triển khai; không thêm hàm mới nên không vượt giới hạn 12 hàm của gói Vercel miễn phí.
 
 **v2.1:** đã đưa video **V7** (Hướng dẫn xem trang Tổng quan – chỉ ở tab Video hướng dẫn, nhóm “Hướng dẫn sử dụng trang số liệu”) và **V8** (Hướng dẫn dùng tab An toàn hạ du – hiện ở cả tab Video và mục Video của tab An toàn hạ du) vào `video/`. Tab An toàn hạ du: các mục xếp nối tiếp, bấm nút cuộn tới mục, cuộn tay nút tự sáng.
 
