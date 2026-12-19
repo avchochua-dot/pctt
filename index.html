@@ -752,6 +752,7 @@ button:disabled{cursor:not-allowed;opacity:.5}
 }
 </style>
 
+<style id="v916-nav-fit">/* V9.16: thanh tab nhiều tab hơn - tab co giãn, cuộn ngang khi chật, dòng trạng thái tự thu gọn */.v9-shell-header .site-nav{flex-wrap:nowrap}.v9-shell-header .site-tablist{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);padding-right:14px}.v9-shell-header .site-tablist::-webkit-scrollbar{display:none}.v9-shell-header .source-line{flex:0 1 auto;max-width:34%}@media(max-width:1760px){.v9-shell-header .site-tab{padding:6px 9px}.v9-shell-header #liveStatusText{max-width:200px}}@media(max-width:1480px){.v9-shell-header #liveStatusText{display:none}}</style>
 </head>
 <body>
 <div class="screen">
@@ -2515,6 +2516,8 @@ countOnce().then(n=>{target.textContent=Number.isFinite(n)?fmt(n):'—';}).catch
 <!-- V9.14: tab "Video hướng dẫn" ngay sau tab An toàn hạ du (đọc videos.json) -->
 <script src="video-tab.js?v=1.0.0" defer></script>
 <script src="rain-tab.js?v=1.2.0" defer></script>
+<script src="hoavuong-tab.js?v=1.0.1" defer></script>
+<script src="truyenthong-tab.js?v=1.0.0" defer></script>
 <script>
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });

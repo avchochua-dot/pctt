@@ -1,0 +1,506 @@
+{
+ "_huong_dan": "Danh sách bài truyền thông cộng đồng hiển thị ở tab Truyền thông (#truyenthong). Thêm bài mới: chép một mục, sửa title/url/image/date (dd/mm/yyyy), iso (yyyy-mm-dd) và cat: pctt | vanhanh | ansinh. featured: true để ghim lên đầu.",
+ "updated": "2026-12-19",
+ "categories": [
+  {
+   "id": "pctt",
+   "name": "Phòng chống thiên tai & an toàn hạ du",
+   "short": "Phòng chống thiên tai"
+  },
+  {
+   "id": "vanhanh",
+   "name": "Vận hành hồ, cắt lũ & cấp nước",
+   "short": "Vận hành hồ & cấp nước"
+  },
+  {
+   "id": "ansinh",
+   "name": "An sinh xã hội & đồng hành cộng đồng",
+   "short": "An sinh xã hội"
+  }
+ ],
+ "items": [
+  {
+   "id": 3350,
+   "cat": "pctt",
+   "title": "Chủ động phòng ngừa, nâng cao kỹ năng ứng phó thiên tai cho người dân vùng hạ du lưu vực sông Vu Gia",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/chu-dong-phong-ngua-nang-cao-ky-nang-ung-pho-thien-tai-cho-nguoi-dan-vung-ha-du-luu-vuc-song-vu-gia-3350.html",
+   "image": "https://evngenco2.vn/uploads/news/2026_09/image-20260929093209-1.jpeg",
+   "date": "29/09/2026",
+   "iso": "2026-09-29",
+   "source": "EVNGENCO2",
+   "featured": true
+  },
+  {
+   "id": 3317,
+   "cat": "ansinh",
+   "title": "143 bộ đồng phục – niềm vui trước thềm năm học mới",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/143-bo-dong-phuc-niem-vui-truoc-them-nam-hoc-moi-3317.html",
+   "image": "https://evngenco2.vn/uploads/news/2026_08/av1.png",
+   "date": "31/08/2026",
+   "iso": "2026-08-31",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 3301,
+   "cat": "ansinh",
+   "title": "Công ty CP Thủy điện A Vương phối hợp khám bệnh, phát thuốc miễn phí và trao quà cho người dân thôn CutChrun",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/cong-ty-cp-thuy-dien-a-vuong-phoi-hop-kham-benh-phat-thuoc-mien-phi-va-trao-qua-cho-nguoi-dan-thon-cutchrun-3301.html",
+   "image": "https://evngenco2.vn/uploads/news/2026_08/1_1.png",
+   "date": "12/08/2026",
+   "iso": "2026-08-12",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 3233,
+   "cat": "ansinh",
+   "title": "Thủy điện A Vương hỗ trợ xây dựng 10 căn nhà Đại đoàn kết địa bàn thành phố Đà Nẵng",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/thuy-dien-a-vuong-ho-tro-xay-dung-10-can-nha-dai-doan-ket-dia-ban-thanh-pho-da-nang-3233.html",
+   "image": "https://evngenco2.vn/uploads/news/2026_05/picture2.jpg",
+   "date": "23/05/2026",
+   "iso": "2026-05-23",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 3134,
+   "cat": "ansinh",
+   "title": "Thủy điện A Vương trao quà Tết xuân Bính Ngọ năm 2026",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/thuy-dien-a-vuong-trao-qua-tet-xuan-binh-ngo-nam-2026-3134.html",
+   "image": "https://evngenco2.vn/uploads/news/2026_02/image_11.png",
+   "date": "08/02/2026",
+   "iso": "2026-02-08",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 3064,
+   "cat": "vanhanh",
+   "title": "4 thủy điện tại Đà Nẵng tiếp tục được lệnh xả nước đón lũ",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc-su-kien/4-thuy-dien-tai-da-nang-tiep-tuc-duoc-lenh-xa-nuoc-don-lu-3064.html",
+   "image": "https://evngenco2.vn/uploads/news/2025_11/da-nang.jpg",
+   "date": "19/11/2025",
+   "iso": "2025-11-19",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 3049,
+   "cat": "pctt",
+   "title": "Thủy điện A Vương dùng ca nô vận chuyển hàng cứu trợ cho người dân trong vùng bị cô lập",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/thuy-dien-a-vuong-dung-ca-no-van-chuyen-hang-cuu-tro-cho-nguoi-dan-trong-vung-bi-co-lap-3049.html",
+   "image": "https://evngenco2.vn/uploads/news/2025_11/1-1.jpg",
+   "date": "07/11/2025",
+   "iso": "2025-11-07",
+   "source": "EVNGENCO2",
+   "featured": true
+  },
+  {
+   "id": 3034,
+   "cat": "vanhanh",
+   "title": "Thủy điện A Vương và Sông Bung chủ động vận hành an toàn hồ chứa, đảm bảo an toàn công trình và hạ du trong đợt mưa lớn",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc-su-kien/thuy-dien-a-vuong-va-song-bung-chu-dong-van-hanh-an-toan-ho-chua-dam-bao-an-toan-cong-trinh-va-ha-du-trong-dot-mua-lon-3034.html",
+   "image": "https://evngenco2.vn/uploads/news/2025_10/image-20251028150612-2.jpeg",
+   "date": "28/10/2025",
+   "iso": "2025-10-28",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2884,
+   "cat": "vanhanh",
+   "title": "Hồ Thủy điện A Vương chủ động cắt giảm lũ, bảo vệ an toàn cho vùng hạ du",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc-su-kien/ho-thuy-dien-a-vuong-chu-dong-cat-giam-lu-bao-ve-an-toan-cho-vung-ha-du-2884.html",
+   "image": "https://evngenco2.vn/uploads/news/2025_06/image-20250612151253-1.jpeg",
+   "date": "12/06/2025",
+   "iso": "2025-06-12",
+   "source": "EVNGENCO2",
+   "featured": true
+  },
+  {
+   "id": 2880,
+   "cat": "pctt",
+   "title": "Công ty Cổ phần Thủy điện A Vương đăng cai tổ chức Hội nghị Tổng kết công tác PCTT&TKCN năm 2024, triển khai nhiệm vụ năm 2025",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/cong-ty-co-phan-thuy-dien-a-vuong-dang-cai-to-chuc-hoi-nghi-tong-ket-cong-tac-pctt-tkcn-nam-2024-trien-khai-nhiem-vu-nam-2025-2880.html",
+   "image": "https://evngenco2.vn/uploads/news/2025_06/picture1.png",
+   "date": "05/06/2025",
+   "iso": "2025-06-05",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2673,
+   "cat": "ansinh",
+   "title": "Tiếp sức đến trường cho học sinh vùng cao đầu năm học mới 2024 – 2025",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc-su-kien/tiep-suc-den-truong-cho-hoc-sinh-vung-cao-dau-nam-hoc-moi-2024-2025-2673.html",
+   "image": "https://evngenco2.vn/uploads/news/2024_09/bbfe5bef-7437-4995-a6c7-8cfc486352ad.jpeg",
+   "date": "16/09/2024",
+   "iso": "2024-09-16",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2617,
+   "cat": "ansinh",
+   "title": "Xây dựng nhà tình nghĩa cho gia đình chính sách huyện Nam Giang, tỉnh Quảng Nam",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/xay-dung-nha-tinh-nghia-cho-gia-dinh-chinh-sach-huyen-nam-giang-tinh-quang-nam-2617.html",
+   "image": "https://evngenco2.vn/uploads/news/2024_07/sb1.jpg",
+   "date": "19/07/2024",
+   "iso": "2024-07-19",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2556,
+   "cat": "ansinh",
+   "title": "Thủy điện A Vương khám bệnh, phát thuốc miễn phí cho đồng bào miền núi",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/thuy-dien-a-vuong-kham-benh-phat-thuoc-mien-phi-cho-dong-bao-mien-nui-2556.html",
+   "image": "https://evngenco2.vn/uploads/news/2024_05/111.png",
+   "date": "23/05/2024",
+   "iso": "2024-05-23",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2503,
+   "cat": "vanhanh",
+   "title": "Thủy điện A Vương sẵn sàng cho nhiệm vụ kép cấp nước hạ du và cung ứng điện",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc-su-kien/thuy-dien-a-vuong-san-sang-cho-nhiem-vu-kep-cap-nuoc-ha-du-va-cung-ung-dien-2503.html",
+   "image": "https://evngenco2.vn/uploads/news/2024_04/image-20240410141041-1.jpeg",
+   "date": "10/04/2024",
+   "iso": "2024-04-10",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2462,
+   "cat": "ansinh",
+   "title": "Công ty CP Thủy điện A Vương: tái tạo nguồn lợi thủy sản, chăm lo người dân vùng dự án",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/cong-ty-cp-thuy-dien-a-vuong-tai-tao-nguon-loi-thuy-san-cham-lo-nguoi-dan-vung-du-an-2462.html",
+   "image": "https://evngenco2.vn/uploads/news/2024_03/image-20240303174511-2.jpeg",
+   "date": "03/03/2024",
+   "iso": "2024-03-03",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2444,
+   "cat": "ansinh",
+   "title": "Thủy điện A Vương trao quà Tết Giáp Thìn 2024 đến bà con đồng bào dân tộc",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/thuy-dien-a-vuong-trao-qua-tet-giap-thin-2024-den-ba-con-dong-bao-dan-toc-2444.html",
+   "image": "https://evngenco2.vn/uploads/news/2024_02/a-vuong.png",
+   "date": "09/02/2024",
+   "iso": "2024-02-09",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2344,
+   "cat": "ansinh",
+   "title": "“Tiếp bước em đến trường” về với học sinh vùng biên giới huyện Nam Giang và Đông Giang",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/tiep-buoc-em-den-truong-ve-voi-hoc-sinh-vung-bien-gioi-huyen-nam-giang-va-dong-giang-tinh-quang-nam-2344.html",
+   "image": "https://evngenco2.vn/uploads/news/2023_11/avc.png",
+   "date": "27/11/2023",
+   "iso": "2023-11-27",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2337,
+   "cat": "vanhanh",
+   "title": "Thủy điện A Vương tích cực vận hành cắt, giảm lũ hiệu quả cho vùng hạ du tỉnh Quảng Nam",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc-su-kien/thuy-dien-a-vuong-tich-cuc-van-hanh-cat-giam-lu-hieu-qua-cho-vung-ha-du-tinh-quang-nam-2337.html",
+   "image": "https://evngenco2.vn/uploads/news/2023_11/image-20231118211950-1.jpeg",
+   "date": "18/11/2023",
+   "iso": "2023-11-18",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2306,
+   "cat": "vanhanh",
+   "title": "Thủy điện A Vương tăng cường ứng trực, vận hành an toàn trong đợt mưa lũ",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc-su-kien/thuy-dien-a-vuong-tang-cuong-ung-truc-van-hanh-an-toan-trong-dot-mua-lu-2306.html",
+   "image": "https://evngenco2.vn/uploads/news/2023_10/image-20231024134301-2.jpeg",
+   "date": "24/10/2023",
+   "iso": "2023-10-24",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2228,
+   "cat": "pctt",
+   "title": "Thủy điện A Vương: bảo dưỡng hệ thống loa cảnh báo trước mùa mưa bão 2023",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/thuy-dien-a-vuong-bao-duong-he-thong-loa-canh-bao-truoc-mua-mua-bao-2023-2228.html",
+   "image": "https://evngenco2.vn/uploads/news/2023_09/avc.png",
+   "date": "01/09/2023",
+   "iso": "2023-09-01",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2215,
+   "cat": "pctt",
+   "title": "Thủy điện A Vương, Sông Bung: tích cực truyền thông phòng tránh giảm nhẹ thiên tai đến người dân vùng hạ du",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/thuy-dien-a-vuong-song-bung-tich-cuc-truyen-thong-phong-tranh-giam-nhe-thien-tai-den-nguoi-dan-vung-ha-du-2215.html",
+   "image": "https://evngenco2.vn/uploads/news/2023_08/qc-hoi-nghi.png",
+   "date": "22/08/2023",
+   "iso": "2023-08-22",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2101,
+   "cat": "pctt",
+   "title": "Thủy điện A Vương diễn tập công tác ứng phó thiên tai và vận hành hồ chứa năm 2023",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc-su-kien/thuy-dien-a-vuong-dien-tap-cong-tac-ung-pho-thien-tai-va-van-hanh-ho-chua-nam-2023-2101.html",
+   "image": "https://evngenco2.vn/uploads/news/2023_06/buoi-dien-tap.png",
+   "date": "20/06/2023",
+   "iso": "2023-06-20",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 2060,
+   "cat": "pctt",
+   "title": "Thủy điện A Vương phối hợp xã Mà Cooih tổ chức tuyên truyền PCCC&CNCH cho người dân",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/thuy-dien-a-vuong-phoi-hop-xa-ma-cooih-to-chuc-tuyen-truyen-pccc-cnch-cho-nguoi-dan-2060.html",
+   "image": "https://evngenco2.vn/uploads/news/2023_05/a-vuong_1.png",
+   "date": "28/05/2023",
+   "iso": "2023-05-28",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1917,
+   "cat": "ansinh",
+   "title": "Thủy điện A Vương tham dự lễ mừng Gươl mới thôn Z’Lao, xã Dang, huyện Tây Giang",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/cong-ty-co-phan-thuy-dien-a-vuong-tham-du-le-mung-guol-moi-thon-z-lao-xa-dang-huyen-tay-giang-tinh-quang-nam-1917.html",
+   "image": "https://evngenco2.vn/uploads/news/2023_02/avc_1.png",
+   "date": "27/02/2023",
+   "iso": "2023-02-27",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1884,
+   "cat": "ansinh",
+   "title": "Công ty Cổ phần Thủy điện A Vương trao quà Tết xuân Quý Mão 2023",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/cong-ty-co-phan-thuy-dien-a-vuong-trao-qua-tet-xuan-quy-mao-2023-1884.html",
+   "image": "https://evngenco2.vn/uploads/news/2023_01/image-20230121170450-1.jpeg",
+   "date": "21/01/2023",
+   "iso": "2023-01-21",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1846,
+   "cat": "vanhanh",
+   "title": "Thủy điện A Vương – hành trình 15 năm góp 10,15 tỷ kWh ánh sáng",
+   "url": "https://evngenco2.vn/vi/news/tin-nganh-dien/thuy-dien-a-vuong-hanh-trinh-15-nam-gop-10-15-ty-kwh-anh-sang-1846.html",
+   "image": "https://evngenco2.vn/uploads/news/2022_12/avc1.jpeg",
+   "date": "23/12/2022",
+   "iso": "2022-12-23",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1774,
+   "cat": "vanhanh",
+   "title": "Hiệu quả trong việc cắt giảm lũ của Thủy điện A Vương",
+   "url": "https://evngenco2.vn/vi/news/chuyen-doi-so/hieu-qua-trong-viec-cat-giam-lu-cua-thuy-dien-a-vuong-1774.html",
+   "image": "https://evngenco2.vn/uploads/news/2022_10/image-20221027095829-1.jpeg",
+   "date": "27/10/2022",
+   "iso": "2022-10-27",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1734,
+   "cat": "pctt",
+   "title": "Tình người trong bão tại Thủy điện A Vương",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/tinh-nguoi-trong-bao-tai-thuy-dien-a-vuong-1734.html",
+   "image": "https://evngenco2.vn/uploads/news/2022_10/image-20221001203518-1.jpeg",
+   "date": "01/10/2022",
+   "iso": "2022-10-01",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1699,
+   "cat": "ansinh",
+   "title": "Chăm lo năm học mới cho học sinh Trường Dân tộc bán trú xã Dang",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/cham-lo-nam-hoc-moi-cho-hoc-sinh-truong-dan-toc-ban-tru-xa-dang-1699.html",
+   "image": "https://evngenco2.vn/uploads/news/2022_09/sua-chua-he-thong-dien.jpg",
+   "date": "14/09/2022",
+   "iso": "2022-09-14",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1642,
+   "cat": "ansinh",
+   "title": "Khánh thành, bàn giao 4 nhà Đại đoàn kết, 10 công trình vệ sinh cho đồng bào vùng cao",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/khanh-thanh-ban-giao-4-nha-dai-doan-ket-10-cong-trinh-ve-sinh-cho-dong-bao-vung-cao-1642.html",
+   "image": "https://evngenco2.vn/uploads/news/2022_08/a-vuong.png",
+   "date": "08/08/2022",
+   "iso": "2022-08-08",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1553,
+   "cat": "pctt",
+   "title": "Tuyên truyền phòng, chống đuối nước cho trẻ em",
+   "url": "https://evngenco2.vn/vi/news/thong-tin-tuyen-truyen/tuyen-truyen-phong-chong-duoi-nuoc-cho-tre-em-1553.html",
+   "image": "https://evngenco2.vn/uploads/news/2022_05/image-20220530153946-1.jpeg",
+   "date": "30/05/2022",
+   "iso": "2022-05-30",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1461,
+   "cat": "ansinh",
+   "title": "Hỗ trợ xây dựng nhà Đại đoàn kết và công trình vệ sinh cho người dân",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/ho-tro-xay-dung-nha-dai-doan-ket-va-cong-trinh-ve-sinh-cho-nguoi-dan-1461.html",
+   "image": "https://evngenco2.vn/uploads/news/2022_03/image-20220330115244-1.jpeg",
+   "date": "30/03/2022",
+   "iso": "2022-03-30",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1397,
+   "cat": "ansinh",
+   "title": "Thủy điện A Vương tặng quà Tết cho đồng bào Cơ Tu, thăm chúc Tết Mẹ Việt Nam anh hùng",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/cong-ty-co-phan-thuy-dien-a-vuong-tang-qua-tet-cho-dong-bao-co-tu-tham-chuc-tet-me-viet-nam-anh-hung-1397.html",
+   "image": "https://evngenco2.vn/uploads/news/2022_01/avc1.png",
+   "date": "31/01/2022",
+   "iso": "2022-01-31",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1385,
+   "cat": "ansinh",
+   "title": "Công ty Cổ phần Thuỷ điện A Vương hỗ trợ kinh phí xây dựng nhà Đại đoàn kết",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/cong-ty-co-phan-thuy-dien-a-vuong-ho-tro-kinh-phi-xay-dung-nha-dai-doan-ket-1385.html",
+   "image": "https://evngenco2.vn/uploads/news/2022_01/avc.png",
+   "date": "21/01/2022",
+   "iso": "2022-01-21",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1266,
+   "cat": "vanhanh",
+   "title": "Thuỷ điện A Vương đã cắt được 79,6 triệu m³ nước lũ về hạ du",
+   "url": "https://evngenco2.vn/vi/news/thong-tin-tuyen-truyen/thuy-dien-a-vuong-da-cat-duoc-79-6-trieu-m3-nuoc-lu-ve-ha-du-1266.html",
+   "image": "https://evngenco2.vn/uploads/news/2021_10/a.png",
+   "date": "18/10/2021",
+   "iso": "2021-10-18",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1231,
+   "cat": "ansinh",
+   "title": "Thuỷ điện A Vương tiếp sức đến trường đầu năm học mới 2021 – 2022",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/cong-ty-co-phan-thuy-dien-a-vuong-tiep-suc-den-truong-dau-nam-hoc-moi-2021-2022-1231.html",
+   "image": "https://evngenco2.vn/uploads/news/2021_09/image-20210904104625-1.jpeg",
+   "date": "04/09/2021",
+   "iso": "2021-09-04",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1170,
+   "cat": "pctt",
+   "title": "Ứng dụng Công nghệ Số trong cảnh báo xả nước điều tiết hồ chứa và chạy máy từ xa",
+   "url": "https://evngenco2.vn/vi/news/chuyen-doi-so/ung-dung-cong-nghe-so-trong-canh-bao-xa-nuoc-dieu-tiet-ho-chua-va-chay-may-tu-xa-1170.html",
+   "image": "https://evngenco2.vn/uploads/news/2021_06/image-20210628160141-4.png",
+   "date": "06/2021",
+   "iso": "2021-06-01",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1133,
+   "cat": "vanhanh",
+   "title": "Thủy điện A Vương đảm bảo phát điện cấp nước hạ du trong mùa khô 2021",
+   "url": "https://evngenco2.vn/vi/news/thong-tin-tuyen-truyen/thuy-dien-a-vuong-dam-bao-phat-dien-cap-nuoc-ha-du-trong-mua-kho-2021-1133.html",
+   "image": "https://evngenco2.vn/uploads/news/2021_05/nha-may-thuy-dien-a-vuong_800_533.jpg",
+   "date": "27/05/2021",
+   "iso": "2021-05-27",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1077,
+   "cat": "ansinh",
+   "title": "Tết trồng cây và thả cá giống tái tạo nguồn lợi thủy sản hồ Thủy điện A Vương",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc-su-kien/thuy-dien-a-vuong-huong-ung-phong-trao-tet-trong-cay-va-tha-ca-giong-tai-tao-nguon-loi-thuy-san-ho-thuy-dien-a-vuong-1077.html",
+   "image": "https://evngenco2.vn/uploads/news/2021_04/4q5a4477.jpg",
+   "date": "03/04/2021",
+   "iso": "2021-04-03",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1029,
+   "cat": "ansinh",
+   "title": "Chăm lo Tết cho các hộ dân đồng bào Cơ Tu vùng dự án Thuỷ điện A Vương",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/cong-ty-co-phan-thuy-dien-a-vuong-cham-lo-tet-cho-cac-ho-dan-dong-bao-co-tu-vung-du-an-thuy-dien-a-vuong-1029.html",
+   "image": "https://evngenco2.vn/uploads/news/2021_02/apicture1.png",
+   "date": "04/02/2021",
+   "iso": "2021-02-04",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 1018,
+   "cat": "ansinh",
+   "title": "Công ty Cổ phần Thủy điện A Vương trao tặng nhà Đại đoàn kết tại tỉnh Quảng Nam",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/cong-ty-co-phan-thuy-dien-a-vuong-trao-tang-nha-dai-doan-ket-tai-tinh-quang-nam-1018.html",
+   "image": "https://evngenco2.vn/uploads/news/2021_01/nha-1a.jpg",
+   "date": "28/01/2021",
+   "iso": "2021-01-28",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 923,
+   "cat": "vanhanh",
+   "title": "Công ty CP Thuỷ điện A Vương đã cắt được 223,29 triệu m³ nước lũ về hạ du",
+   "url": "https://evngenco2.vn/vi/news/thong-tin-tuyen-truyen/cong-ty-cp-thuy-dien-a-vuong-da-cat-duoc-223-29-trieu-m3-nuoc-lu-ve-ha-du-923.html",
+   "image": "https://evngenco2.vn/uploads/news/2020_10/av_800_715.png",
+   "date": "16/10/2020",
+   "iso": "2020-10-16",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 922,
+   "cat": "vanhanh",
+   "title": "Điều tiết các hồ thủy điện để ứng phó áp thấp nhiệt đới",
+   "url": "https://evngenco2.vn/vi/news/thong-tin-tuyen-truyen/dieu-tiet-cac-ho-thuy-dien-de-ung-pho-ap-thap-nhiet-doi-922.html",
+   "image": "https://evngenco2.vn/uploads/news/2020_10/z2119609440578_e1cd973bb9c14e91c12cbc120f258321_800_600.jpg",
+   "date": "15/10/2020",
+   "iso": "2020-10-15",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 907,
+   "cat": "ansinh",
+   "title": "Đem Tết Trung thu đến với trẻ em vùng cao",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/dhem-tet-trung-thu-den-voi-tre-em-vung-cao-907.html",
+   "image": "https://evngenco2.vn/uploads/news/2020_10/av1_800_600.jpg",
+   "date": "01/10/2020",
+   "iso": "2020-10-01",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 905,
+   "cat": "ansinh",
+   "title": "Thuỷ điện A Vương hỗ trợ đồng bào bị thiệt hại do lũ lụt tại Tây Giang, Đông Giang",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/cong-ty-co-phan-thuy-dien-a-vuong-ho-tro-dong-bao-bi-thiet-hai-do-lu-lut-tai-huyen-tay-giang-va-dong-giang-tinh-quang-nam-905.html",
+   "image": "https://evngenco2.vn/uploads/news/2020_09/av1_1100_657_800_478.jpg",
+   "date": "29/09/2020",
+   "iso": "2020-09-29",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 596,
+   "cat": "ansinh",
+   "title": "Công ty Cổ phần Thủy điện A Vương tặng quà Tết nhân dịp xuân Canh Tý",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/cong-ty-co-phan-thuy-dien-a-vuong-tang-qua-tet-nhan-dip-xuan-canh-ty-596.html",
+   "image": "https://evngenco2.vn/uploads/news/2020_01/image-20200130083557-1.jpeg",
+   "date": "30/01/2020",
+   "iso": "2020-01-30",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 548,
+   "cat": "ansinh",
+   "title": "Công ty Cổ phần Thủy điện A Vương trao tặng nhà Đại đoàn kết",
+   "url": "https://evngenco2.vn/vi/news/van-hoa-evngenco2/cong-ty-co-phan-thuy-dien-a-vuong-trao-tang-nha-dai-doan-ket-548.html",
+   "image": "https://evngenco2.vn/uploads/news/2019_12/191217.1.jpg",
+   "date": "17/12/2019",
+   "iso": "2019-12-17",
+   "source": "EVNGENCO2"
+  },
+  {
+   "id": 450,
+   "cat": "vanhanh",
+   "title": "Đà Nẵng đề nghị hồ thủy điện A Vương và Đắk Mi 4 xả nước liên tục trong 24 giờ",
+   "url": "https://evngenco2.vn/vi/news/thong-tin-tuyen-truyen/da-nang-de-nghi-ho-thuy-dien-a-vuong-va-dak-mi-4-xa-nuoc-lien-tuc-trong-24-gio-450.html",
+   "image": "https://evngenco2.vn/uploads/news/2019_08/image-20190823101453-1.jpeg",
+   "date": "23/08/2019",
+   "iso": "2019-08-23",
+   "source": "EVNGENCO2"
+  }
+ ]
+}

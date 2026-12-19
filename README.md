@@ -1,6 +1,11 @@
 # Nâng cấp truyền thông cộng đồng — pctt.avuonghydro.com
 
-Gói v2.2 · 19/12/2026
+Gói v2.3 · 19/12/2026
+
+**v2.3 (V9.16):**
+- Tab **Hồ A Vương** (`hoavuong-tab.js`, `#hoavuong`, đứng sau Tổng quan): ảnh toàn cảnh `img/hoavuong-toancanh-*.jpg` gắn số liệu trực tiếp (mực nước hồ, lưu lượng về hồ, xả tràn, qua nhà máy, tổng xả hạ du), dung tích nội suy theo đường đặc tính lòng hồ, biểu đồ 24 giờ, thước mực nước, thông số công trình. Số liệu từ `/api/qt1865-compliance?mode=pctt-hydro`.
+- Tab **Truyền thông** (`truyenthong-tab.js`, `#truyenthong`, cuối thanh tab): 48 bài về A Vương trên evngenco2.vn, lọc theo chủ đề, tìm kiếm. Thêm/sửa bài trong `truyenthong.json`.
+- Thanh tab: tự co giãn, cuộn ngang khi chật (style `v916-nav-fit` trong index.html).
 
 **v2.2 (V9.16):** thêm tab **Bản đồ mưa** (`rain-tab.js`, link `#bandomua`, `#bandomua/24h|48h|72h`):
 - **Mưa thực đo hôm nay**: 92 trạm đo mưa VRAIN công khai trên địa bàn TP Đà Nẵng (gồm lưu vực Vu Gia – Thu Bồn), lấy qua API Vercel `av-monitor-reservoir.vercel.app/api/rain?source=vrain-public&city=32` (VRAIN chặn gọi trực tiếp từ trình duyệt nên phải qua máy chủ).
