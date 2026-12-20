@@ -38,8 +38,8 @@
   // Trạm thủy văn (mã Đài KTTV Trung Bộ); approx: vị trí gần đúng
   var STA = [
     { code: 'THANHMY', ttb: '553000', name: 'Thành Mỹ', river: 'Vu Gia', pos: [15.7667, 107.8291], a1: 15, a2: 19, a3: 22 },
-    { code: 'HOIKHACH', ttb: '553100', name: 'Hội Khách', river: 'Vu Gia', pos: [15.8395, 107.9340], a1: 14.5, a2: 15.5, a3: 16.5, approx: true },
-    { code: 'AINGHIA', ttb: '553300', name: 'Ái Nghĩa', river: 'Vu Gia', pos: [15.8875, 108.1145], a1: 6.5, a2: 8, a3: 9, approx: true },
+    { code: 'HOIKHACH', ttb: '553100', name: 'Hội Khách', river: 'Vu Gia', pos: [15.8211, 107.9104], a1: 14.5, a2: 15.5, a3: 16.5 },
+    { code: 'AINGHIA', ttb: '553300', name: 'Ái Nghĩa', river: 'Vu Gia', pos: [15.8807, 108.1105], a1: 6.5, a2: 8, a3: 9 },
     { code: 'NONGSON', ttb: '553600', name: 'Nông Sơn', river: 'Thu Bồn', pos: [15.7010, 108.0340], a1: 11, a2: 13, a3: 15, approx: true },
     { code: 'CAULAU', ttb: '553700', name: 'Câu Lâu', river: 'Thu Bồn', pos: [15.8624, 108.2731], a1: 2, a2: 3, a3: 4, ref: true }
   ];
@@ -209,7 +209,7 @@
       '<div class="rm-msg">Đang tải bản đồ…</div></div>' +
       '<aside class="rm-side"><div class="rm-side-h"><b data-k="lt">Hồ chứa và trạm thủy văn</b><input type="search" placeholder="Tìm hồ, trạm…" aria-label="Tìm hồ, trạm"></div><div class="rm-list" role="list"></div></aside></div>' +
       '<div class="rm-foot">Bấm vào biểu tượng trên bản đồ hoặc trong danh sách để xem chi tiết. <b>Hồ chứa:</b> số liệu vận hành từ hệ thống của Ban Chỉ huy PCTT Đà Nẵng (pctt.danang.gov.vn); A Vương, Đăk Mi 4, Sông Bung 4, Sông Tranh 2, Đăk Mi 3 cập nhật theo giờ, các hồ khác 6 giờ/lần (1h, 7h, 13h, 19h). ' +
-      '<b>Trạm thủy văn:</b> Đài Khí tượng Thủy văn khu vực Trung Bộ. Vị trí đập, nhà máy theo OpenStreetMap và Google Maps; vị trí trạm Hội Khách, Ái Nghĩa, Nông Sơn là gần đúng. Mũi tên nét đứt nối đập với nhà máy (đường hầm, kênh dẫn nước).</div>';
+      '<b>Trạm thủy văn:</b> Đài Khí tượng Thủy văn khu vực Trung Bộ. Vị trí đập, nhà máy theo OpenStreetMap và Google Maps; vị trí trạm Nông Sơn là gần đúng. Mũi tên nét đứt nối đập với nhà máy (đường hầm, kênh dẫn nước).</div>';
     root.addEventListener('click', function (e) {
       var l = e.target.closest('[data-ly]'); if (l) { show[l.dataset.ly] = !show[l.dataset.ly]; l.setAttribute('aria-pressed', String(show[l.dataset.ly])); draw(); renderList(); return; }
       var b = e.target.closest('[data-base]'); if (b) { setBase(b.dataset.base); return; }
