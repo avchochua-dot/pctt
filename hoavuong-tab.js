@@ -15,7 +15,8 @@
     id: 1,
     refreshMs: 5 * 60000,
     img: 'img/hoavuong-toancanh-2400.jpg',
-    imgSm: 'img/hoavuong-toancanh-1280.jpg'
+    imgSm: 'img/hoavuong-toancanh-1280.jpg',
+    cameras: 'cameras.json', camPlant: 'A Vương', camRefreshMs: 60000
   };
   // Thông số kỹ thuật hồ A Vương (theo số liệu kỹ thuật dùng trong trang)
   var R = {
@@ -140,6 +141,14 @@
     '.hv-specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;margin-top:10px}',
     '.hv-specs div{border:1px solid #23445e;border-radius:12px;padding:9px 11px;background:#0a2438}.hv-specs span{display:block;font-size:11px;color:#8fb0c4}.hv-specs b{font-size:14.5px;color:#fff}',
     '.hv-foot{margin-top:10px;font-size:12px;color:#8fb0c4;line-height:1.55;padding:0 4px}.hv-foot a{color:#8fd0ff}',
+    '.hv-cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}',
+    '.hv-cam{position:relative;border:1px solid #284b65;border-radius:12px;overflow:hidden;background:#06192a;cursor:zoom-in}',
+    '.hv-cam .im{position:relative;aspect-ratio:16/9;background:#0a2236}.hv-cam img{width:100%;height:100%;object-fit:cover;display:block}',
+    '.hv-cam .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;color:#8fb0c4;text-align:center;padding:10px}',
+    '.hv-cam .live{position:absolute;left:8px;top:8px;background:rgba(220,38,38,.92);color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.06em;border-radius:6px;padding:2px 7px}',
+    '.hv-cam .cap{padding:7px 10px;font-size:12.5px;display:flex;justify-content:space-between;gap:8px}.hv-cam .cap b{color:#fff}.hv-cam .cap span{color:#8fb0c4;font-size:11.5px;white-space:nowrap}',
+    '.hv-lb{position:fixed;inset:0;z-index:9999;background:rgba(2,10,18,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}',
+    '.hv-lb img{max-width:100%;max-height:82vh;border-radius:10px}.hv-lb .t{color:#fff;font-size:14px;margin-top:10px;text-align:center}.hv-lb button{position:absolute;right:16px;top:12px;border:0;background:#fff;color:#0b2a44;border-radius:50%;width:38px;height:38px;font-size:20px;font-weight:900;cursor:pointer}',
     '.hv-list{display:none}',
     '.hv-err{margin-top:8px;font-size:12.5px;color:#ffd7a8}',
     '@media(max-width:1000px){.hv-grid{grid-template-columns:1fr}.hv-specs{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}',
@@ -224,6 +233,8 @@
       '<div class="hv-lg"><span><i style="background:#ffd166"></i>Mực nước hồ (m, trục trái)</span><span><i style="background:#38bdf8"></i>Lưu lượng về hồ (m³/s)</span><span><i style="background:#a78bfa"></i>Tổng xả về hạ du (m³/s)</span></div></div>' +
       '<div class="hv-card"><h3>Thước mực nước <span>so với các mốc thiết kế</span></h3><div class="hv-gauge"><div data-k="gauge"></div><div class="hv-glist" data-k="glist"></div></div></div>' +
       '</div>' +
+      '<div class="hv-card" style="margin-top:10px" data-k="camcard" hidden><h3>Camera trực tiếp <span data-k="camupd">Ảnh tự làm mới mỗi phút</span></h3><div class="hv-cams" data-k="cams"></div>' +
+      '<div class="hv-foot" style="padding:6px 0 0">Ảnh từ hệ thống camera giám sát vận hành công trình thủy điện. Bấm vào ảnh để xem lớn.</div></div>' +
       '<div class="hv-card" style="margin-top:10px"><h3>Thông số chính của công trình</h3><div class="hv-specs">' +
       spec('Công suất lắp máy', '2 × 105 MW') + spec('Diện tích lưu vực', fm(R.basin, 0) + ' km²') + spec('Lưu lượng TB nhiều năm', fm(R.qMean, 1) + ' m³/s') + spec('Lưu lượng lớn nhất qua nhà máy', fm(R.qTurbine, 1) + ' m³/s') +
       spec('Mực nước dâng bình thường', fm(R.mndbt, 1) + ' m') + spec('Mực nước chết', fm(R.mnc, 1) + ' m') + spec('Dung tích toàn bộ', fm(R.wTotal, 2) + ' triệu m³') + spec('Dung tích hữu ích', fm(R.wActive, 2) + ' triệu m³') +
@@ -231,7 +242,11 @@
       '</div></div>' +
       '<div class="hv-foot">Số liệu vận hành (mực nước hồ, lưu lượng về hồ, lưu lượng qua nhà máy, xả qua tràn) lấy từ hệ thống của Ban Chỉ huy PCTT Đà Nẵng (<a href="https://pctt.danang.gov.vn/" target="_blank" rel="noopener">pctt.danang.gov.vn</a>), cập nhật theo giờ; trang tự làm mới mỗi 5 phút. ' +
       'Dung tích và diện tích mặt hồ được nội suy từ đường đặc tính lòng hồ. Tổng xả về hạ du = lưu lượng qua nhà máy + xả qua tràn. Khi có thông báo xả lũ, người dân theo dõi tab <b>An toàn hạ du</b> và hướng dẫn của chính quyền địa phương.</div>';
-    root.addEventListener('click', function (e) { if (e.target.closest('[data-act="reload"]')) load(); });
+    root.addEventListener('click', function (e) {
+      if (e.target.closest('[data-act="reload"]')) { load(); refreshCams(); return; }
+      var c = e.target.closest('.hv-cam'); if (c) openCam(c.dataset.id);
+    });
+    root.addEventListener('keydown', function (e) { var c = e.target.closest && e.target.closest('.hv-cam'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCam(c.dataset.id); } });
   }
   function spec(k, v) { return '<div><span>' + esc(k) + '</span><b>' + esc(v) + '</b></div>'; }
   function q(k) { return root.querySelector('[data-k="' + k + '"]'); }
@@ -331,6 +346,48 @@
       '<div style="border:0;color:#8fb0c4;font-size:11.5px;display:block">Cột phải: chênh lệch giữa mực nước hiện tại và từng mốc.</div>';
   }
 
+  /* ---------- Camera trực tiếp (cameras.json) ---------- */
+  var cams = null, camTimer = null;
+  function camSrc(c) { return c.url + (c.url.indexOf('?') > -1 ? '&' : '?') + 'NoCache=' + Date.now(); }
+  function loadCams() {
+    if (cams) return Promise.resolve();
+    return fetch(CFG.cameras + '?v=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' }).then(function (r) { return r.json(); })
+      .then(function (j) { cams = ((j && j.cameras) || []).filter(function (c) { return c && c.url && (!c.plant || c.plant === CFG.camPlant); }); })
+      .catch(function () { cams = []; });
+  }
+  function renderCams() {
+    var card = q('camcard'), box = q('cams'); if (!card || !cams) return;
+    card.hidden = !cams.length; if (!cams.length) return;
+    box.innerHTML = cams.map(function (c) {
+      return '<div class="hv-cam" data-id="' + esc(c.id) + '" role="button" tabindex="0" title="Xem lớn"><div class="im"><span class="ph">Đang tải hình camera…</span>' +
+        '<img alt="' + esc(c.name) + '" decoding="async" onload="this.previousSibling.style.display=\'none\'" onerror="this.style.display=\'none\';this.previousSibling.style.display=\'grid\';this.previousSibling.textContent=\'Camera tạm thời chưa có hình\'">' +
+        '<span class="live">● TRỰC TIẾP</span></div><div class="cap"><b>' + esc(c.name) + '</b><span data-t="' + esc(c.id) + '"></span></div></div>';
+    }).join('');
+    refreshCams();
+  }
+  function refreshCams() {
+    if (!cams || !root) return;
+    var now = new Date(Date.now() + 7 * 3600000), t = pad(now.getUTCHours()) + ':' + pad(now.getUTCMinutes());
+    cams.forEach(function (c) {
+      var im = root.querySelector('.hv-cam[data-id="' + c.id + '"] img'); if (!im) return;
+      var pre = new Image(); pre.onload = function () { im.src = pre.src; im.style.display = ''; var ts = root.querySelector('[data-t="' + c.id + '"]'); if (ts) ts.textContent = 'cập nhật ' + t; };
+      pre.onerror = function () { if (!im.src) im.onerror(); }; pre.src = camSrc(c);
+    });
+  }
+  function openCam(id) {
+    var c = (cams || []).filter(function (x) { return x.id === id; })[0]; if (!c) return;
+    var lb = document.createElement('div'); lb.className = 'hv-lb'; lb.setAttribute('role', 'dialog');
+    lb.innerHTML = '<button type="button" aria-label="Đóng">×</button><img alt="' + esc(c.name) + '" src="' + esc(camSrc(c)) + '"><div class="t"><b>' + esc(c.name) + '</b>' + (c.note ? ' · ' + esc(c.note) : '') + '</div>';
+    var close = function () { lb.remove(); document.removeEventListener('keydown', onKey); };
+    var onKey = function (e) { if (e.key === 'Escape') close(); };
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'BUTTON') close(); });
+    document.addEventListener('keydown', onKey); document.body.appendChild(lb);
+  }
+  function startCams() {
+    loadCams().then(renderCams);
+    if (!camTimer) camTimer = setInterval(function () { var v = document.getElementById(VIEW_ID); if (!document.hidden && v && !v.hidden) refreshCams(); }, CFG.camRefreshMs);
+  }
+
   function show(setHash) {
     var view = document.getElementById(VIEW_ID); if (!view) return;
     var views = document.querySelectorAll('.site-view');
@@ -341,6 +398,7 @@
     var me = document.getElementById(TAB_ID), bar = me && me.parentNode;
     if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = me.offsetLeft - bar.offsetLeft - 12;
     if (!latest || Date.now() - latest.ms > 60 * 60000) load(); else render();
+    startCams();
   }
   function boot() {
     if (!mount()) return;

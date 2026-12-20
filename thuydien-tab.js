@@ -59,6 +59,16 @@
   function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
 
+  /* ---------- Camera (cameras.json, ảnh công khai từ camera.thuydienvietnam.vn) ---------- */
+  var camsByPlant = {};
+  function loadCams() {
+    return fetch('cameras.json?v=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+      var m = {}; ((j && j.cameras) || []).forEach(function (c) { if (c && c.url && c.plant) (m[c.plant] = m[c.plant] || []).push(c); }); camsByPlant = m;
+    }).catch(function () { });
+  }
+  function camSrc(c) { return c.url + (c.url.indexOf('?') > -1 ? '&' : '?') + 'NoCache=' + Math.floor(Date.now() / 60000); }
+  function camsOf(rs) { return camsByPlant[rs.name] || []; }
+
   /* ---------- Số liệu ---------- */
   var resData = {}, staData = {}, loadedAt = 0, loading = false;
   function loadRes() {
@@ -122,7 +132,7 @@
   function refresh(force) {
     if (loading || (!force && Date.now() - loadedAt < 5 * 60000)) { render(); return Promise.resolve(); }
     loading = true; setMsg('Đang tải số liệu hồ chứa và trạm thủy văn…');
-    return Promise.all([loadRes().catch(function () { }), loadSta().catch(function () { })]).then(function () {
+    return Promise.all([loadRes().catch(function () { }), loadSta().catch(function () { }), loadCams()]).then(function () {
       loading = false; loadedAt = Date.now();
       if (Object.keys(resData).some(function (k) { return resData[k]; })) lsSet('td_cache_v1', { at: loadedAt, res: resData, sta: staData });
       else { var c = lsGet('td_cache_v1'); if (c) { resData = c.res || {}; staData = c.sta || {}; } }
@@ -152,6 +162,12 @@
     '.td-pop .tag{display:inline-block;border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:800;margin:4px 0}',
     '.td-pop small{display:block;color:#5b7a90;font-size:11px;margin-top:5px;line-height:1.35}',
     '.td-pop svg{display:block;width:100%;height:auto;margin-top:6px}',
+    '.td-cams{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px}.td-cams.one{grid-template-columns:1fr}',
+    '.td-cams a{position:relative;display:block;border-radius:7px;overflow:hidden;background:#0b2941;aspect-ratio:16/9;text-decoration:none}',
+    '.td-cams img{width:100%;height:100%;object-fit:cover;display:block}.td-cams span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:10.5px;font-weight:700;padding:8px 5px 3px;line-height:1.2}',
+    '.td-cams i{position:absolute;left:4px;top:4px;background:#dc2626;color:#fff;font-style:normal;font-size:9px;font-weight:900;border-radius:4px;padding:1px 4px}',
+    '.td-dam{position:relative}.td-dam .cam{position:absolute;left:14px;top:-9px;background:#dc2626;color:#fff;border:1.5px solid #fff;border-radius:6px;font:900 9px/1 Inter,system-ui,sans-serif;padding:2px 3px}.td-dam.main .cam{left:18px;top:-10px}',
+    '.td-item .cm{display:inline-block;margin-left:6px;background:#7f1d1d;color:#fecaca;border-radius:6px;padding:0 6px;font-size:10.5px;font-weight:800;vertical-align:1px}',
     '.td-grp{padding:7px 14px 5px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#7cc8ff;background:#0a2438;border-bottom:1px solid #1f4260;position:sticky;top:0;z-index:1}',
     '.td-item .mm small{display:block;font-size:11px;font-weight:700;color:#8fb0c4;text-align:right}',
     '@media(max-width:700px){.td-chips{margin-left:0;width:100%}.td-chips button{flex:1;justify-content:center;padding:6px 4px;font-size:12px}}'
@@ -205,11 +221,11 @@
       '<div class="rm-main"><div class="rm-map"><div class="rm-mapc" style="position:absolute;inset:0"></div>' +
       '<div class="rm-base" role="group" aria-label="Nền bản đồ"><button type="button" data-base="dark" aria-pressed="false">Nền tối</button><button type="button" data-base="light" aria-pressed="false">Nền sáng</button><button type="button" data-base="topo" aria-pressed="false">Địa hình</button></div>' +
       '<div class="rm-legend"><b>Chú giải</b><span><i style="background:#1d6fd8;border-radius:3px"></i>Hồ chứa – không xả tràn</span><span><i style="background:#ea580c;border-radius:3px"></i>Hồ chứa – đang xả tràn (≥10 m³/s)</span><span><i style="background:#64748b;border-radius:3px"></i>Chưa có / số liệu cũ</span>' +
-      '<span><i style="background:#7c3aed"></i>Nhà máy (- - đường dẫn nước)</span><span><i style="background:#16a34a"></i>Trạm TV dưới BĐ I</span><span><i style="background:#ca8a04"></i>Trên BĐ I</span><span><i style="background:#dc2626"></i>Trên BĐ II–III</span></div>' +
+      '<span><i style="background:#dc2626;border-radius:3px"></i>CAM: hồ có camera trực tiếp</span><span><i style="background:#7c3aed"></i>Nhà máy (- - đường dẫn nước)</span><span><i style="background:#16a34a"></i>Trạm TV dưới BĐ I</span><span><i style="background:#ca8a04"></i>Trên BĐ I</span><span><i style="background:#dc2626"></i>Trên BĐ II–III</span></div>' +
       '<div class="rm-msg">Đang tải bản đồ…</div></div>' +
       '<aside class="rm-side"><div class="rm-side-h"><b data-k="lt">Hồ chứa và trạm thủy văn</b><input type="search" placeholder="Tìm hồ, trạm…" aria-label="Tìm hồ, trạm"></div><div class="rm-list" role="list"></div></aside></div>' +
       '<div class="rm-foot">Bấm vào biểu tượng trên bản đồ hoặc trong danh sách để xem chi tiết. <b>Hồ chứa:</b> số liệu vận hành từ hệ thống của Ban Chỉ huy PCTT Đà Nẵng (pctt.danang.gov.vn); A Vương, Đăk Mi 4, Sông Bung 4, Sông Tranh 2, Đăk Mi 3 cập nhật theo giờ, các hồ khác 6 giờ/lần (1h, 7h, 13h, 19h). ' +
-      '<b>Trạm thủy văn:</b> Đài Khí tượng Thủy văn khu vực Trung Bộ. Vị trí đập, nhà máy theo OpenStreetMap và Google Maps; vị trí trạm Nông Sơn là gần đúng. Mũi tên nét đứt nối đập với nhà máy (đường hầm, kênh dẫn nước).</div>';
+      '<b>Trạm thủy văn:</b> Đài Khí tượng Thủy văn khu vực Trung Bộ. Vị trí đập, nhà máy theo OpenStreetMap và Google Maps; vị trí trạm Nông Sơn là gần đúng. Mũi tên nét đứt nối đập với nhà máy (đường hầm, kênh dẫn nước). <b>Camera:</b> ảnh camera giám sát vận hành công trình từ hệ thống camera.thuydienvietnam.vn.</div>';
     root.addEventListener('click', function (e) {
       var l = e.target.closest('[data-ly]'); if (l) { show[l.dataset.ly] = !show[l.dataset.ly]; l.setAttribute('aria-pressed', String(show[l.dataset.ly])); draw(); renderList(); return; }
       var b = e.target.closest('[data-base]'); if (b) { setBase(b.dataset.base); return; }
@@ -270,10 +286,16 @@
         '<div class="row"><span>Qua nhà máy</span><b>' + fq(L.qm) + ' m³/s</b></div>' +
         '<div class="row"><span>Xả qua tràn</span><b>' + fq(L.qx) + ' m³/s</b></div>' +
         '<div class="row"><span>Tổng xả về hạ du</span><b>' + fq((L.qm || 0) + (L.qx || 0)) + ' m³/s</b></div>' +
-        spark(d.series, 'z', '#1d6fd8', 'Mực nước 30 giờ qua') +
+        spark(d.series, 'z', '#1d6fd8', 'Mực nước 30 giờ qua') + camHTML(rs) +
         '<small>Số liệu lúc ' + fT(L.ms) + (rs.main ? ' · cập nhật theo giờ' : ' · cập nhật 6 giờ/lần') + (s.stale ? ' · <b style="color:#dc2626">số liệu cũ</b>' : '') + ' · Nguồn: PCTT Đà Nẵng</small>';
-    } else h += '<small>Hệ thống PCTT Đà Nẵng chưa có số liệu hồ này trong 30 giờ qua.</small>';
+    } else h += '<small>Hệ thống PCTT Đà Nẵng chưa có số liệu hồ này trong 30 giờ qua.</small>' + camHTML(rs);
     return h + '</div>';
+  }
+  function camHTML(rs) {
+    var cs = camsOf(rs); if (!cs.length) return '';
+    return '<div class="td-cams' + (cs.length === 1 ? ' one' : '') + '">' + cs.map(function (c) {
+      return '<a href="' + esc(camSrc(c)) + '" target="_blank" rel="noopener" title="Mở ảnh lớn: ' + esc(c.name) + '"><img src="' + esc(camSrc(c)) + '" alt="' + esc(c.name) + '" loading="lazy" onerror="this.style.opacity=.15"><i>● TRỰC TIẾP</i><span>' + esc(c.name) + '</span></a>';
+    }).join('') + '</div><small>Camera giám sát vận hành công trình (camera.thuydienvietnam.vn), ảnh cập nhật mỗi phút. Bấm ảnh để xem lớn.</small>';
   }
   function staPopup(st) {
     var d = staData[st.code], v = d && d.last ? d.last.v : null, lv = staLv(st, v);
@@ -299,8 +321,8 @@
       if (!rs.dam) return;
       var d = resData[rs.id], s = resState(rs), big = rs.main || rs.avc;
       var lab = (showLabel || big) ? '<span class="lb">' + esc(rs.name) + (d ? ' · <b>' + fm(d.last.z, 2) + ' m</b>' : '') + (s.key === 'spill' ? ' · <i>xả ' + fq(d.last.qx) + '</i>' : '') + '</span>' : '';
-      var m = L.marker(rs.dam, { icon: L.divIcon({ className: 'td-di', html: '<span class="td-dam' + (big ? ' main' : '') + (rs.avc ? ' avc' : '') + '"><span class="ic" style="background:' + s.color + '">' + IC_DAM + '</span>' + lab + '</span>', iconSize: [0, 0] }), title: 'Hồ thủy điện ' + rs.name, zIndexOffset: big ? 1000 : 0, riseOnHover: true });
-      m.bindPopup(function () { return resPopup(rs); }, { maxWidth: 300 });
+      var m = L.marker(rs.dam, { icon: L.divIcon({ className: 'td-di', html: '<span class="td-dam' + (big ? ' main' : '') + (rs.avc ? ' avc' : '') + '"><span class="ic" style="background:' + s.color + '">' + IC_DAM + '</span>' + (camsOf(rs).length ? '<span class="cam" title="Có camera">CAM</span>' : '') + lab + '</span>', iconSize: [0, 0] }), title: 'Hồ thủy điện ' + rs.name, zIndexOffset: big ? 1000 : 0, riseOnHover: true });
+      m.bindPopup(function () { return resPopup(rs); }, { maxWidth: 320, minWidth: camsOf(rs).length ? 280 : 50 });
       m.addTo(layer); markers['r' + rs.id] = m;
     });
     if (show.sta) STA.forEach(function (st) {
@@ -326,7 +348,7 @@
       rl.sort(function (a, b) { return (b.avc ? 2 : b.main ? 1 : 0) - (a.avc ? 2 : a.main ? 1 : 0); });
       if (rl.length) html += '<div class="td-grp">Hồ chứa – lưu vực ' + rv + '</div>' + rl.map(function (rs) {
         var d = resData[rs.id], s = resState(rs);
-        return '<div class="rm-item td-item" role="listitem"' + (rs.dam ? ' data-id="r' + rs.id + '"' : '') + '><div><div class="n">' + (rs.avc ? '⭐ ' : '') + esc(rs.name) + '</div><div class="a">' + esc(s.label) + '</div></div>' +
+        return '<div class="rm-item td-item" role="listitem"' + (rs.dam ? ' data-id="r' + rs.id + '"' : '') + '><div><div class="n">' + (rs.avc ? '⭐ ' : '') + esc(rs.name) + (camsOf(rs).length ? '<span class="cm">📷 ' + camsOf(rs).length + '</span>' : '') + '</div><div class="a">' + esc(s.label) + '</div></div>' +
           '<div class="mm" style="color:' + (s.key === 'spill' ? '#ff9b5a' : '#7cc8ff') + '">' + (d ? fm(d.last.z, 2) + ' m' : '—') + '<small>' + (d ? 'xả ' + fq((d.last.qm || 0) + (d.last.qx || 0)) + ' m³/s · ' + fT(d.last.ms) : '') + '</small></div></div>';
       }).join('');
     });
