@@ -63,9 +63,26 @@
   var resData = {}, staData = {}, loadedAt = 0, loading = false;
   function loadRes() {
     var e = new Date(), s = new Date(e.getTime() - 30 * 3600000);
-    var ids = RES.map(function (r) { return r.id; }).join(',');
-    return getJSON(API_RES + '&ids=' + ids + '&start=' + encodeURIComponent(s.toISOString()) + '&end=' + encodeURIComponent(e.toISOString()), 30000).then(function (j) {
-      var rows = (j && j.data ? j.data.slice() : []); if (j && j.latest) rows.push(j.latest);
+    // Máy chủ PCTT lỗi khi một lần hỏi quá nhiều mã hồ ("Invalid object name") → chia nhóm 8 mã, gộp theo thời điểm
+    var ids = RES.map(function (r) { return r.id; }).sort(function (a, b) { return a - b; }), groups = [];
+    for (var g = 0; g < ids.length; g += 8) groups.push(ids.slice(g, g + 8).join(','));
+    var qs = '&start=' + encodeURIComponent(s.toISOString()) + '&end=' + encodeURIComponent(e.toISOString());
+    return Promise.all(groups.map(function (grp) {
+      return getJSON(API_RES + '&ids=' + grp + qs, 30000).catch(function () { return null; });
+    })).then(function (list) {
+      var byT = {};
+      list.forEach(function (j) {
+        if (!j) return;
+        var rr = (j.data ? j.data.slice() : []); if (j.latest) rr.push(j.latest);
+        rr.forEach(function (row) {
+          var k = row.time; if (!k) return;
+          if (!byT[k]) byT[k] = { time: k, reservoirs: [], raw: {} };
+          byT[k].reservoirs = byT[k].reservoirs.concat(row.reservoirs || []);
+          var raw = row.raw || {}; for (var f in raw) if (raw[f] != null) byT[k].raw[f] = raw[f];
+        });
+      });
+      var rows = Object.keys(byT).map(function (k) { return byT[k]; });
+      if (!rows.length) throw new Error('Không có số liệu hồ chứa');
       var out = {};
       RES.forEach(function (rs) {
         var ser = [];
