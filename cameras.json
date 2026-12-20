@@ -2,9 +2,47 @@
  "_huong_dan": "Danh sách camera thủy điện. plant = tên hồ đúng như trên Bản đồ thủy điện (ví dụ 'A Vương', 'Za Hưng', 'Sông Bung 6'). Camera có plant 'A Vương' hiện ở tab Hồ A Vương; mọi camera hiện trong khung chi tiết hồ ở tab Bản đồ thủy điện. url = địa chỉ ảnh camera, bỏ phần &NoCache=... ở cuối. Ảnh từ hệ thống camera.thuydienvietnam.vn, tự làm mới mỗi phút.",
  "updated": "2026-12-20",
  "cameras": [
-  { "id": "zh-dap", "plant": "Za Hưng", "name": "Đập thủy điện Za Hưng", "url": "https://camera.thuydienvietnam.vn/GIM.aspx?req=3cf2098df1adfbca6570ceb68dacd6db-f60357444f0c8f5d7e201b802f2859a8&PAM=ABC" },
-  { "id": "zh-mucnuoc", "plant": "Za Hưng", "name": "Mực nước hồ Za Hưng", "url": "https://camera.thuydienvietnam.vn/GIM.aspx?req=3938e6727ca19553d1120b70bef785d0-c916a4498527fafb2c9dda5d5adf6d9d&PAM=ABC" },
-  { "id": "sb6", "plant": "Sông Bung 6", "name": "Thủy điện Sông Bung 6", "url": "https://camera.thuydienvietnam.vn/GIM.aspx?req=1592560821103d8097914f0478e86d2c-97d9db70ede4ba1fa670eb5ea8fc2fd9&PAM=ABC" },
-  { "id": "sb4a", "plant": "Sông Bung 4A", "name": "Thủy điện Sông Bung 4A", "url": "https://camera.thuydienvietnam.vn/GIM.aspx?req=296ae38d5dd325a8b6c7b86997d48f97-28a40bc11c4737785077d59c8818afe7&PAM=ABC" }
+  {
+   "id": "zh-hld",
+   "plant": "Za Hưng",
+   "name": "Za Hưng – Hạ lưu đập",
+   "url": "https://camera.thuydienvietnam.vn/GIM.aspx?req=3cf2098df1adfbca6570ceb68dacd6db-f60357444f0c8f5d7e201b802f2859a8&PAM=ABC"
+  },
+  {
+   "id": "zh-hlnm",
+   "plant": "Za Hưng",
+   "name": "Za Hưng – Hạ lưu nhà máy",
+   "url": "https://camera.thuydienvietnam.vn/GIM.aspx?req=48dc3f337e35aa519bedb0538560560d-98e774c5aac206333aaef01a7e828048&PAM=ABC"
+  },
+  {
+   "id": "zh-mn",
+   "plant": "Za Hưng",
+   "name": "Za Hưng – Mực nước hồ",
+   "url": "https://camera.thuydienvietnam.vn/GIM.aspx?req=3938e6727ca19553d1120b70bef785d0-c916a4498527fafb2c9dda5d5adf6d9d&PAM=ABC"
+  },
+  {
+   "id": "sb6-tl",
+   "plant": "Sông Bung 6",
+   "name": "Sông Bung 6 – Thượng lưu",
+   "url": "https://camera.thuydienvietnam.vn/GIM.aspx?req=1592560821103d8097914f0478e86d2c-97d9db70ede4ba1fa670eb5ea8fc2fd9&PAM=ABC"
+  },
+  {
+   "id": "sb4a-cnn1",
+   "plant": "Sông Bung 4A",
+   "name": "Sông Bung 4A – Cửa nhận nước 1",
+   "url": "https://camera.thuydienvietnam.vn/GIM.aspx?req=296ae38d5dd325a8b6c7b86997d48f97-28a40bc11c4737785077d59c8818afe7&PAM=ABC"
+  },
+  {
+   "id": "ad-tl",
+   "plant": "An Điềm",
+   "name": "An Điềm – Thượng lưu",
+   "url": "https://camera.thuydienvietnam.vn/GIM.aspx?req=d193bc9910f1caa29f9e54047edee8fa-4ca51a637b631f4d806a7ee2b6f4d195&PAM=ABC"
+  },
+  {
+   "id": "ad-dctt",
+   "plant": "An Điềm",
+   "name": "An Điềm – Dòng chảy tối thiểu",
+   "url": "https://camera.thuydienvietnam.vn/GIM.aspx?req=7f5959a094bf02ffebdc339053a871ef-9c52020164ee549057907cae85615821&PAM=ABC"
+  }
  ]
 }

@@ -33,7 +33,10 @@
     { id: 19, name: 'Đăk Mi 4C', river: 'Vu Gia', sub: 'sông Đăk Mi', dam: [15.4640, 107.9291], mndbt: 67.2 },
     { id: 12, name: 'Sông Tranh 3', river: 'Thu Bồn', sub: 'sông Tranh', dam: [15.4445, 108.1433], mndbt: 71.5 },
     { id: 17, name: 'Sông Tranh 4', river: 'Thu Bồn', sub: 'sông Tranh', dam: [15.5265, 108.1480] },
-    { id: 15, name: 'Khe Diên', river: 'Thu Bồn', sub: 'nhánh sông Thu Bồn', dam: [15.6883, 107.9434], plant: [15.6987, 107.9634], mndbt: 206.94 }
+    { id: 15, name: 'Khe Diên', river: 'Thu Bồn', sub: 'nhánh sông Thu Bồn', dam: [15.6883, 107.9434], plant: [15.6987, 107.9634], mndbt: 206.94 },
+    // Không có trên hệ thống PCTT Đà Nẵng (nopctt): chỉ hiện vị trí và camera. Toạ độ theo Google Maps do anh Phong gửi (12/2026)
+    { id: 'ad', name: 'An Điềm', river: 'Vu Gia', sub: 'thủy điện nhỏ', dam: [15.8874, 107.8779], nopctt: true },
+    { id: 'ad2', name: 'An Điềm 2', river: 'Vu Gia', sub: 'thủy điện nhỏ', dam: [15.9335, 107.9037], plant: [15.9035, 107.8888], nopctt: true }
   ];
   // Trạm thủy văn (mã Đài KTTV Trung Bộ); approx: vị trí gần đúng
   var STA = [
@@ -74,7 +77,7 @@
   function loadRes() {
     var e = new Date(), s = new Date(e.getTime() - 30 * 3600000);
     // Máy chủ PCTT lỗi khi một lần hỏi quá nhiều mã hồ ("Invalid object name") → chia nhóm 8 mã, gộp theo thời điểm
-    var ids = RES.map(function (r) { return r.id; }).sort(function (a, b) { return a - b; }), groups = [];
+    var ids = RES.filter(function (r) { return typeof r.id === 'number'; }).map(function (r) { return r.id; }).sort(function (a, b) { return a - b; }), groups = [];
     for (var g = 0; g < ids.length; g += 8) groups.push(ids.slice(g, g + 8).join(','));
     var qs = '&start=' + encodeURIComponent(s.toISOString()) + '&end=' + encodeURIComponent(e.toISOString());
     return Promise.all(groups.map(function (grp) {
@@ -179,7 +182,7 @@
   var root, map, layer, baseLayers = {}, mapPromise = null, markers = {}, show = { res: true, plant: true, sta: true }, filterText = '', fitted = false;
 
   function resState(rs) {
-    var d = resData[rs.id]; if (!d) return { key: 'none', color: '#64748b', label: 'Chưa có số liệu' };
+    var d = resData[rs.id]; if (!d) return { key: 'none', color: '#64748b', label: rs.nopctt ? (camsOf(rs).length ? 'Có camera · chưa có số liệu PCTT' : 'Chưa có số liệu PCTT') : 'Chưa có số liệu' };
     var L = d.last, stale = Date.now() - L.ms > 8 * 3600000;
     if ((L.qx || 0) >= SPILL_M3S) return { key: 'spill', color: '#ea580c', label: 'Đang xả qua tràn ' + fq(L.qx) + ' m³/s', stale: stale };
     var run = (L.qm || 0) > 0 ? 'Đang phát điện' : 'Tổ máy dừng';
@@ -288,7 +291,7 @@
         '<div class="row"><span>Tổng xả về hạ du</span><b>' + fq((L.qm || 0) + (L.qx || 0)) + ' m³/s</b></div>' +
         spark(d.series, 'z', '#1d6fd8', 'Mực nước 30 giờ qua') + camHTML(rs) +
         '<small>Số liệu lúc ' + fT(L.ms) + (rs.main ? ' · cập nhật theo giờ' : ' · cập nhật 6 giờ/lần') + (s.stale ? ' · <b style="color:#dc2626">số liệu cũ</b>' : '') + ' · Nguồn: PCTT Đà Nẵng</small>';
-    } else h += '<small>Hệ thống PCTT Đà Nẵng chưa có số liệu hồ này trong 30 giờ qua.</small>' + camHTML(rs);
+    } else h += '<small>' + (rs.nopctt ? 'Nhà máy này chưa báo cáo số liệu vận hành lên hệ thống PCTT Đà Nẵng.' : 'Hệ thống PCTT Đà Nẵng chưa có số liệu hồ này trong 30 giờ qua.') + '</small>' + camHTML(rs);
     return h + '</div>';
   }
   function camHTML(rs) {
@@ -363,7 +366,7 @@
     if (!root) return;
     var have = RES.filter(function (r) { return resData[r.id]; }), spill = have.filter(function (r) { return resState(r).key === 'spill'; });
     var sHave = STA.filter(function (s) { return staData[s.code]; }), over = sHave.filter(function (s) { return staData[s.code].last.v >= s.a1; });
-    q('s1').textContent = have.length || '—'; q('s1s').textContent = '/ ' + RES.length + ' hồ';
+    q('s1').textContent = have.length || '—'; q('s1s').textContent = '/ ' + RES.filter(function (r) { return !r.nopctt; }).length + ' hồ';
     q('s2').textContent = have.length ? spill.length : '—'; q('s2s').textContent = spill.length ? spill.map(function (r) { return r.name; }).slice(0, 3).join(', ') + (spill.length > 3 ? '…' : '') : 'hồ';
     q('s3').textContent = sHave.length || '—'; q('s3s').textContent = sHave.length ? (over.length ? over.length + ' trạm trên BĐ I' : 'đều dưới BĐ I') : '';
     if (!loading) setMsg(have.length || sHave.length ? '' : 'Chưa lấy được số liệu. Trang sẽ thử lại sau ít phút.');
