@@ -18,7 +18,37 @@
     { k: 'bd2', fill: '#7c2d12', stroke: '#fb923c', label: 'Trên BĐ II' },
     { k: 'bd3', fill: '#7f1d1d', stroke: '#f87171', label: 'Trên BĐ III' }
   ];
-  var data = null;
+  var data = null, sb6 = null;
+  // TĐ Sông Bung 6 (mã hồ 11 trên hệ thống PCTT Đà Nẵng, cập nhật 6 giờ/lần: 1h, 7h, 13h, 19h)
+  var RES_API = 'https://av-monitor-reservoir.vercel.app/api/qt1865-compliance?mode=pctt-hydro&ids=11';
+  function f2(v, d) { return v == null ? '—' : Number(v).toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function loadSb6() {
+    var e = new Date(), st = new Date(e.getTime() - 36 * 3600000);
+    return fetch(RES_API + '&start=' + encodeURIComponent(st.toISOString()) + '&end=' + encodeURIComponent(e.toISOString()), { cache: 'no-store' })
+      .then(function (r) { return r.json(); }).then(function (j) {
+        var rows = (j && j.data ? j.data.slice() : []); if (j && j.latest) rows.push(j.latest);
+        rows = rows.filter(function (d) { return d && d.raw && d.raw.htl11 != null; }).sort(function (a, b) { return Date.parse(b.time) - Date.parse(a.time); });
+        if (rows.length) { var r0 = rows[0].raw; sb6 = { t: rows[0].time, z: Number(r0.htl11), qin: r0.qvao11, qm: r0.luuluongnhamay11, qx: r0.qxaquacua11 }; drawSb6(); }
+      }).catch(function () { });
+  }
+  function drawSb6() {
+    var svg = document.getElementById('basinNetworkSVG'); if (!svg || !sb6) return;
+    var old = svg.querySelector('[data-live-res="SB6"]'); if (old) old.remove();
+    var x = 812, y = 372, w = 196, h = 74, out = (Number(sb6.qm) || 0) + (Number(sb6.qx) || 0);
+    var g = el('g', { 'data-live-res': 'SB6', 'class': 'b94-live-pill' });
+    var tp = new Date(Date.parse(sb6.t.length > 19 ? sb6.t : sb6.t + '+07:00') + 7 * 3600000);
+    var tt = ('0' + tp.getUTCHours()).slice(-2) + 'h ' + ('0' + tp.getUTCDate()).slice(-2) + '/' + ('0' + (tp.getUTCMonth() + 1)).slice(-2);
+    g.appendChild(el('title', {}, 'TĐ Sông Bung 6 (tràn tự do, MNDBT 31,8 m) · Mực nước hồ ' + f2(sb6.z, 2) + ' m · Q về ' + f2(sb6.qin, 2) + ' · Q máy ' + f2(sb6.qm, 2) + ' · Q tràn ' + f2(sb6.qx, 2) + ' m³/s · lúc ' + tt + ' · Nguồn: PCTT Đà Nẵng (cập nhật 6 giờ/lần)'));
+    g.appendChild(el('path', { d: 'M' + x + ' ' + (y + h / 2) + ' L780 468', stroke: '#9fd8ff', 'stroke-width': 1.4, 'stroke-dasharray': '4 3', fill: 'none' }));
+    g.appendChild(el('rect', { x: x, y: y, width: w, height: h, rx: 10, fill: '#0b2941', 'fill-opacity': '0.94', stroke: '#7cc8ff', 'stroke-width': 1.4 }));
+    var tx = function (dx, dy, size, weight, fill, text) { g.appendChild(el('text', { x: x + dx, y: y + dy, 'font-size': size, 'font-weight': weight, fill: fill, 'font-family': 'Inter,system-ui,sans-serif' }, text)); };
+    tx(10, 17, 12.5, 900, '#ffffff', 'TĐ Sông Bung 6');
+    tx(w - 52, 17, 10, 800, out > 0.5 ? '#ffd08a' : '#8fe3c0', out > 0.5 ? 'Đang xả' : 'Không xả');
+    tx(10, 39, 10, 800, '#9fc4dc', 'MNH'); tx(36, 40, 17, 900, '#7cc8ff', f2(sb6.z, 2) + ' m');
+    tx(10, 56, 10.5, 700, '#d7ecf7', 'Q về ' + f2(sb6.qin, 1) + ' · Q máy ' + f2(sb6.qm, 1) + ' · Q tràn ' + f2(sb6.qx, 1));
+    tx(10, 69, 9.5, 700, '#8fb0c4', 'PCTT Đà Nẵng · ' + tt + ' (6 giờ/lần)');
+    svg.appendChild(g);
+  }
 
   function fm(v) { return Number(v).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function hm(t) { var d = new Date(Date.parse(t) + 7 * 3600000); return ('0' + d.getUTCHours()).slice(-2) + 'h ' + ('0' + d.getUTCDate()).slice(-2) + '/' + ('0' + (d.getUTCMonth() + 1)).slice(-2); }
@@ -68,10 +98,10 @@
       .catch(function () { /* giữ nhãn cũ */ });
   }
   function boot() {
-    load();
-    setInterval(function () { if (!document.hidden) load(); }, 10 * 60000);
+    load(); loadSb6();
+    setInterval(function () { if (!document.hidden) { load(); loadSb6(); } }, 10 * 60000);
     // Sơ đồ có thể được vẽ lại khi đổi tab: kiểm tra và gắn lại nhãn
-    setInterval(function () { var svg = document.getElementById('basinNetworkSVG'); if (svg && data && !svg.querySelector('.b94-live-pill')) draw(); }, 3000);
+    setInterval(function () { var svg = document.getElementById('basinNetworkSVG'); if (!svg) return; if (data && !svg.querySelector('[data-live-st]')) draw(); if (sb6 && !svg.querySelector('[data-live-res]')) drawSb6(); }, 3000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

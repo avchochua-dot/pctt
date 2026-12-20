@@ -67,7 +67,8 @@
       { id: 1, name: 'A Vương', main: true },
       { id: 2, name: 'Đăk Mi 4' },
       { id: 3, name: 'Sông Bung 4' },
-      { id: 4, name: 'Sông Tranh 2' }
+      { id: 4, name: 'Sông Tranh 2' },
+      { id: 11, name: 'Sông Bung 6', note: 'cập nhật 6 giờ/lần' }
     ]
   };
   var CFG = mergeCfg(DEFAULTS, window.ND_CONFIG || {});
@@ -229,9 +230,9 @@
   }
 
   function loadRes() {
-    var end = new Date(), start = new Date(end.getTime() - 12 * 3600000);
+    var end = new Date(), start = new Date(end.getTime() - 26 * 3600000);
     var u = CFG.apiBase + '/api/qt1865-compliance?mode=pctt-hydro&start=' + encodeURIComponent(start.toISOString()) +
-      '&end=' + encodeURIComponent(end.toISOString()) + '&ids=1,2,3,4';
+      '&end=' + encodeURIComponent(end.toISOString()) + '&ids=' + CFG.reservoirs.map(function (r) { return r.id; }).join(',');
     return getJSON(u, { timeout: 20000 }).then(function (j) {
       var rows = (j && j.data ? j.data.slice() : []);
       if (j && j.latest) rows.push(j.latest);
@@ -240,6 +241,8 @@
       CFG.reservoirs.forEach(function (rs) {
         for (var i = 0; i < rows.length; i++) {
           var r = (rows[i].reservoirs || []).filter(function (x) { return Number(x.id) === rs.id; })[0];
+          var rw = rows[i].raw || {};
+          if (!r && rw['htl' + rs.id] != null) r = { waterLevel: rw['htl' + rs.id], inflow: rw['qvao' + rs.id], turbineFlow: rw['luuluongnhamay' + rs.id], spillwayFlow: rw['qxaquacua' + rs.id] };
           if (r && num(r.waterLevel) != null) {
             out[rs.id] = { level: num(r.waterLevel), inflow: num(r.inflow), turbine: num(r.turbineFlow),
               spill: num(r.spillwayFlow), ms: toMs(rows[i].time) };
